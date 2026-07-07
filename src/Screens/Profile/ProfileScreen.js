@@ -25,6 +25,7 @@ import { COLORS, METRICS } from '../../Config/AppStyling';
 import { VARIABLES } from '../../Config/Variables';
 import { logout } from '../../Redux/Slices/authSlice';
 import { app_logos } from '../../Assets/Icons';
+import { CONSTANTS } from '../../Config/Constants';
 
 const PROFILE_ACTIONS = [
   {
@@ -111,6 +112,7 @@ const ProfileScreen = ({ navigation }) => {
         onPress: async () => {
           await StoreToken.removeToken(token);
           dispatch(logout());
+          navigation.navigate('Auth');
         },
       },
     ]);
@@ -144,7 +146,7 @@ const ProfileScreen = ({ navigation }) => {
   );
 
   const renderContent = () => {
-    if (!isGuest) {
+    if (isGuest) {
       return (
         <View style={styles.body}>
           <Image
@@ -243,8 +245,10 @@ const ProfileScreen = ({ navigation }) => {
                   </Text>
                 </TouchableOpacity>
               ))}
-              {user && <Button text="Logout" onPress={handleLogout} />}
-              <Button text="Delete Account" onPress={handleDelete} />
+              {user && (
+                <Button text={CONSTANTS.LOGOUT} onPress={handleLogout} />
+              )}
+              <Button text={CONSTANTS.DELETE_ACC} onPress={handleDelete} />
             </View>
           </View>
         </>

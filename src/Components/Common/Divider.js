@@ -1,13 +1,14 @@
 import { StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 import { COLORS, METRICS } from '../../Config/AppStyling';
+import { CONSTANTS } from '../../Config/Constants';
 
 const Divider = () => {
   // TODO: Add Linear Gradient to lines, fading at the end
   return (
     <View style={styles.dividerContainer}>
       <View style={styles.dividerLine} />
-      <Text style={styles.dividerText}>OR</Text>
+      <Text style={styles.dividerText}>{CONSTANTS.OR}</Text>
       <View style={styles.dividerLine} />
     </View>
   );

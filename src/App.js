@@ -1,4 +1,4 @@
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Routes from './Routes';
 import { Provider } from 'react-redux';
 import { store } from './Redux/store';

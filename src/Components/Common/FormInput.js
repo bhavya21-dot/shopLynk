@@ -11,6 +11,7 @@ import FontAwesome from 'react-native-vector-icons/FontAwesome6';
 import { Dropdown } from 'react-native-element-dropdown';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { GradientIcon } from '../Common';
+import { CONSTANTS } from '../../Config/Constants';
 
 const FormInput = ({
   value,
@@ -26,6 +27,7 @@ const FormInput = ({
   onCalendarPress,
   isDropdown = false,
   dropdownData = [],
+  keyboardType = CONSTANTS.KEYBOARD.EMAIL,
   ...props
 }) => {
   return (
@@ -65,7 +67,7 @@ const FormInput = ({
             placeholderTextColor={COLORS.PLACEHOLDER}
             value={value}
             onChangeText={onChangeText}
-            keyboardType="email-address"
+            keyboardType={keyboardType}
             autoCapitalize="none"
             secureTextEntry={isPassword && !passwordVisible ? true : false}
             multiline={false}

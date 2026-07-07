@@ -27,6 +27,7 @@ import { resetForm, updateForm } from '../../Redux/Slices/productSlice';
 import { authService } from '../../Helpers';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { PickerModal } from '../../Components/Modals';
+import { CONSTANTS } from '../../Config/Constants';
 
 const AddProduct = ({ navigation, route }) => {
   const dispatch = useDispatch();
@@ -606,7 +607,7 @@ const AddProduct = ({ navigation, route }) => {
             }
           />
           <Button
-            text="Submit"
+            text={CONSTANTS.SUBMIT}
             style={styles.submitBtn}
             height={styles.height}
             onPress={handleSubmit}

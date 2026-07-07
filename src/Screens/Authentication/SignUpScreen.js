@@ -26,7 +26,7 @@ import { setAuthData, setGuest } from '../../Redux/Slices/authSlice';
 import ImageCropPicker from 'react-native-image-crop-picker';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 
-const SignUpScreen = ({ navigation, onLogin }) => {
+const SignUpScreen = ({ navigation }) => {
   const dispatch = useDispatch();
   const { user, isGuest } = useSelector(state => state.auth);
   const [name, setName] = useState('');
@@ -43,6 +43,23 @@ const SignUpScreen = ({ navigation, onLogin }) => {
     { label: 'Female', value: 'Female' },
     { label: 'Prefer Not To Say', value: 'Prefer Not To Say' },
   ];
+
+  const isEmailValid = () => {
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    const cleanEmail = email.trim();
+
+    if (!cleanEmail) {
+      return;
+    }
+    if (!emailRegex.test(cleanEmail)) {
+      Alert.alert(
+        'Invalid email',
+        'Please enter a valid email (e.g. user@example.com)',
+      );
+      return;
+    }
+    setEmail(cleanEmail);
+  };
 
   const handleBack = () => {
     navigation.goBack();
@@ -97,10 +114,25 @@ const SignUpScreen = ({ navigation, onLogin }) => {
   // };
 
   const handleRegister = async () => {
-    if (!email || !password || !name || !gender) {
+    if (!isEmailValid() || !password || !name || !gender) {
       Alert.alert('Missing Fields', 'Please fill in all the fields');
       return;
     }
+    if (!agreeTerms) {
+      Alert.alert(
+        'Agreement required',
+        'Please accept the Terms and Conditions',
+      );
+      return;
+    }
+    if (!isOver18) {
+      Alert.alert(
+        'Failed',
+        'Sorry! You cannot register if your age is less than 18 Years',
+      );
+      return;
+    }
+
     // if (!selectedImage) {
     //   Alert.alert(
     //     'Image not selected',
@@ -128,7 +160,6 @@ const SignUpScreen = ({ navigation, onLogin }) => {
           'Account created, please verify your phone number.',
         );
         console.log('Sign Up screen response: ', response);
-        onLogin(response.token ? response.token : null);
         navigation.navigate('Phone', { userToken: response.token });
       }
     } catch (error) {
@@ -161,9 +192,6 @@ const SignUpScreen = ({ navigation, onLogin }) => {
       console.log('SuignUp Response Token: ', response.token);
       dispatch(setAuthData({ user: user, token: response.token }));
       console.log('User in Redux: ', user);
-      if (response.token) {
-        onLogin(response.token ? response.token : null);
-      }
       return response;
     } catch (error) {
       if (error.status === 428) {

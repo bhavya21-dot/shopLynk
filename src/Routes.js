@@ -35,7 +35,7 @@ const Stack = createNativeStackNavigator();
 const Root = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
-const AuthStack = ({ onLogin, onGuest }) => {
+const AuthStack = () => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="Login" component={LoginScreen} />
@@ -47,7 +47,7 @@ const AuthStack = ({ onLogin, onGuest }) => {
   );
 };
 
-const TabStack = ({ isGuest }) => {
+const TabStack = () => {
   return (
     <Tab.Navigator
       screenOptions={{ headerShown: false }}

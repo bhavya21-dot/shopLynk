@@ -18,6 +18,7 @@ import {
 } from '../../Redux/Slices/addressSlice';
 import { authService } from '../../Helpers';
 import { METRICS, COLORS } from '../../Config/AppStyling';
+import { CONSTANTS } from '../../Config/Constants';
 
 const ManageAddressScreen = ({ navigation }) => {
   const dispatch = useDispatch();
@@ -135,7 +136,7 @@ const ManageAddressScreen = ({ navigation }) => {
           />
 
           <View style={styles.paddingScale}>
-            <Button text="Add Address" onPress={handleAdd} />
+            <Button text={CONSTANTS.ADD_ADDRESS} onPress={handleAdd} />
           </View>
         </>
       )}

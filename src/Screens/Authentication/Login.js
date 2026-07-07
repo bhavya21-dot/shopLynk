@@ -13,16 +13,22 @@ import React, { useEffect, useState } from 'react';
 import withGradientBG from '../../Components/HOC/withGradientBG';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
-import { Button, GradientIcon, Footer } from '../../Components/Common';
+import { Button, GradientIcon, Footer, Divider } from '../../Components/Common';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { VARIABLES } from '../../Config/Variables';
 import { app_logos } from '../../Assets/Icons';
 import { googleAuth, authService, StoreToken } from '../../Helpers';
 import { useDispatch, useSelector } from 'react-redux';
-import { setAuthData, setGuest } from '../../Redux/Slices/authSlice';
+import {
+  setAuthData,
+  setGuest,
+  updateProfile,
+} from '../../Redux/Slices/authSlice';
 import { COLORS, METRICS } from '../../Config/AppStyling';
+import { CONSTANTS } from '../../Config/Constants';
 
-const LoginScreen = ({ navigation, onLogin }) => {
+const LoginScreen = ({ navigation }) => {
+  const { token } = useSelector(state => state.auth);
   const isGuest = useSelector(state => state.auth.isGuest);
   console.log('isGuest: ', isGuest);
   const dispatch = useDispatch();
@@ -54,12 +60,14 @@ const LoginScreen = ({ navigation, onLogin }) => {
 
       const response = await authService.socialLogin(formData);
       Alert.alert('Success', 'You have been logged in socially using Google');
+      dispatch(setAuthData({ token: response.token }));
+      console.log('Token from Social Login: ', token);
+      navigation.replace('Main');
       console.log('Login Response: ', response);
-      onLogin(response.token ? response.token : null);
       return response;
     } catch (error) {
       Alert.alert('Failed', 'Unable to login socially');
-      console.log('Google Auth error: ', error.message);
+      console.log('Google Auth error: ', error);
       return;
     }
   };
@@ -133,7 +141,6 @@ const LoginScreen = ({ navigation, onLogin }) => {
               placeholderTextColor={COLORS.PLACEHOLDER}
               value={email}
               onChangeText={setEmial}
-              keyboardType="email-address"
               autoCapitalize="none"
             />
           </View>
@@ -199,12 +206,8 @@ const LoginScreen = ({ navigation, onLogin }) => {
             <Text style={styles.forgotText}>Forgot Password?</Text>
           </TouchableOpacity>
         </View>
-        <Button text="Login" onPress={handleLogin} />
-        <View style={styles.dividerContainer}>
-          <View style={styles.dividerLine} />
-          <Text style={styles.dividerText}>OR</Text>
-          <View style={styles.dividerLine} />
-        </View>
+        <Button text={CONSTANTS.LOGIN} onPress={handleLogin} />
+        <Divider />
         <View style={styles.socialContainer}>
           <TouchableOpacity style={styles.socialBtn} onPress={handleGoogle}>
             <Icon

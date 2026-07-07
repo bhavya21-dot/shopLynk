@@ -22,6 +22,7 @@ import { authService } from '../../Helpers';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { VARIABLES } from '../../Config/Variables';
 import ImageCropPicker from 'react-native-image-crop-picker';
+import { CONSTANTS } from '../../Config/Constants';
 
 const UpdateProfile = ({ navigation }) => {
   const IMAGE_URI = `${VARIABLES.BASE_URL}upload/users/`;
@@ -224,7 +225,7 @@ const UpdateProfile = ({ navigation }) => {
             selectedOption={selectedOption}
             setSelectedOption={setSelectedOption}
           />
-          <Button text="Save" onPress={handleSave} />
+          <Button text={CONSTANTS.SAVE} onPress={handleSave} />
         </ScrollView>
         <CalendarComp
           visible={calendarVisible}

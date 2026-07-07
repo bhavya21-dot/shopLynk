@@ -5,6 +5,7 @@ import { Header, FormInput, Button } from '../../Components/Common';
 import { authService } from '../../Helpers';
 import { METRICS } from '../../Config/AppStyling';
 import { useSelector } from 'react-redux';
+import { CONSTANTS } from '../../Config/Constants';
 
 const PhoneNumberScreen = ({ navigation, route }) => {
   const { userData, userToken } = route.params;
@@ -65,10 +66,11 @@ const PhoneNumberScreen = ({ navigation, route }) => {
           label="Phone"
           placeholder="Enter your number"
           iconName="phone"
+          keyboardType={CONSTANTS.KEYBOARD.PHONE}
         />
 
         <View style={styles.top}>
-          <Button text="Send" onPress={handlePress} />
+          <Button text={CONSTANTS.SEND} onPress={handlePress} />
         </View>
       </View>
     </>

@@ -14,6 +14,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useSelector } from 'react-redux';
+import { CONSTANTS } from '../../Config/Constants';
 
 const SubCategory = ({ navigation, route }) => {
   const { selectedCategory } = useSelector(state => state.product.form);
@@ -139,7 +140,7 @@ const SubCategory = ({ navigation, route }) => {
             }
           />
           <View style={styles.horizontal}>
-            <Button text="Continue" onPress={handleContinue} />
+            <Button text={CONSTANTS.CONTINUE} onPress={handleContinue} />
           </View>
         </>
       )}

@@ -15,6 +15,7 @@ import { CATEGORIES_DATA } from '../../Data/CATEGORY_DATA';
 import { authService } from '../../Helpers';
 import { VARIABLES } from '../../Config/Variables';
 import { COLORS } from '../../Config/AppStyling';
+import { CONSTANTS } from '../../Config/Constants';
 
 const CategoriesScreen = ({ navigation, route }) => {
   const fromScreen = route.params?.from;
@@ -153,7 +154,7 @@ const CategoriesScreen = ({ navigation, route }) => {
           onPress={handleContinue}
           activeOpacity={0.9}
         >
-          <Text style={styles.continueBtnText}>Continue</Text>
+          <Text style={styles.continueBtnText}>{CONSTANTS.CONTINUE}</Text>
         </TouchableOpacity>
       </View>
     </>

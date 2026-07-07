@@ -17,6 +17,7 @@ import { Button } from '../../Components/Common';
 import { formatTime, authService } from '../../Helpers';
 import { useNavigation } from '@react-navigation/native';
 import { COLORS, METRICS } from '../../Config/AppStyling';
+import { CONSTANTS } from '../../Config/Constants';
 
 export const EmailStep = ({ email, setEmail, onNext, back }) => {
   const handleSend = async () => {
@@ -28,13 +29,13 @@ export const EmailStep = ({ email, setEmail, onNext, back }) => {
       Alert.alert('Field Empty', 'Please fill in your email address');
       return;
     }
-    // if (!emailRegex.test(cleanEmail)) {
-    //   Alert.alert(
-    //     'Invalid email',
-    //     'Please enter a valid email (e.g. user@example.com',
-    //   );
-    //   return;
-    // }
+    if (!emailRegex.test(cleanEmail)) {
+      Alert.alert(
+        'Invalid email',
+        'Please enter a valid email (e.g. user@example.com',
+      );
+      return;
+    }
     setEmail(cleanEmail);
 
     const formData = new FormData();
@@ -43,6 +44,7 @@ export const EmailStep = ({ email, setEmail, onNext, back }) => {
 
     try {
       const response = await authService.forgotPasscode(formData);
+      console.log('Response for Email in Forget Password: ', response);
       if (response) {
         onNext();
       }
@@ -80,13 +82,12 @@ export const EmailStep = ({ email, setEmail, onNext, back }) => {
             placeholderTextColor={COLORS.PLACEHOLDER}
             value={email}
             onChangeText={setEmail}
-            keyboardType="email-address"
             autoCapitalize="none"
           />
         </View>
       </View>
       <View style={styles.buttonContainer}>
-        <Button text="Send" onPress={handleSend} />
+        <Button text={CONSTANTS.SEND} onPress={handleSend} />
       </View>
     </KeyboardAvoidingView>
   );
@@ -275,7 +276,7 @@ export const OtpStep = ({ onVerify, back, onResend }) => {
             <TextInput
               ref={el => (inputRef.current[index] = el)}
               style={styles.otpInput}
-              keyboardType="number-pad"
+              keyboardType={CONSTANTS.KEYBOARD.NUMBER}
               maxLength={1}
               value={digit}
               onChangeText={text => handleTextChange(text, index)}

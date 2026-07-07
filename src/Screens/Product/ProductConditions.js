@@ -11,6 +11,7 @@ import { Button, Header } from '../../Components/Common';
 import { withGradientBG } from '../../Components/HOC';
 import { authService } from '../../Helpers';
 import { COLORS, METRICS } from '../../Config/AppStyling';
+import { CONSTANTS } from '../../Config/Constants';
 
 const ProductConditions = ({ navigation }) => {
   const [conditions, setConditions] = useState([]);
@@ -102,7 +103,7 @@ const ProductConditions = ({ navigation }) => {
         contentContainerStyle={styles.listPadding}
       />
       <View style={styles.btnPadding}>
-        <Button text="Continue" onPress={handleContinue} />
+        <Button text={CONSTANTS.CONTINUE} onPress={handleContinue} />
       </View>
     </>
   );

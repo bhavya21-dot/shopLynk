@@ -5,6 +5,7 @@ import { OtpStep } from './ForgotPassword';
 import { authService } from '../../Helpers';
 import { useSelector, useDispatch } from 'react-redux';
 import { updateProfile } from '../../Redux/Slices/authSlice';
+import { CONSTANTS } from '../../Config/Constants';
 
 const OtpScreen = ({ navigation, route }) => {
   const dispatch = useDispatch();
@@ -63,7 +64,7 @@ const OtpScreen = ({ navigation, route }) => {
         }
         Alert.alert('Congratulations', 'Account registered successfully', [
           {
-            text: 'OK',
+            text: CONSTANTS.OK,
             onPress: () => {
               navigation.replace('Login');
             },
@@ -75,7 +76,7 @@ const OtpScreen = ({ navigation, route }) => {
         // );
         Alert.alert('Updated', 'Your profile has been updated successfullt', [
           {
-            text: 'Done',
+            text: CONSTANTS.DONE,
             onPress: () => {
               navigation.replace('Main');
             },

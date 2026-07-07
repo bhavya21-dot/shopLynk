@@ -15,6 +15,7 @@ import { METRICS, COLORS } from '../../Config/AppStyling';
 import { addAddress, updateAddress } from '../../Redux/Slices/addressSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { authService } from '../../Helpers';
+import { CONSTANTS } from '../../Config/Constants';
 
 const AddAddressScreen = ({ navigation, route }) => {
   const dispatch = useDispatch();
@@ -250,7 +251,7 @@ const AddAddressScreen = ({ navigation, route }) => {
           </View>
         </ScrollView>
         <Button
-          text="Submit"
+          text={CONSTANTS.SUBMIT}
           style={styles.submitBtn}
           btnHeight={styles.height}
           onPress={handleSave}
