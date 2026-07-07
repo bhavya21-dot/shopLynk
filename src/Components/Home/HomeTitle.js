@@ -1,0 +1,35 @@
+import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import React from 'react';
+import { COLORS, METRICS } from '../../Config/AppStyling';
+
+const HomeTitle = ({ titleText }) => {
+  return (
+    <View style={styles.categoryHeader}>
+      <Text style={styles.title}>{titleText}</Text>
+      <TouchableOpacity>
+        <Text style={styles.viewAll}>View All</Text>
+      </TouchableOpacity>
+    </View>
+  );
+};
+
+export default HomeTitle;
+
+const styles = StyleSheet.create({
+  categoryHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginVertical: METRICS.verticalScale(15),
+  },
+  title: {
+    fontSize: METRICS.moderateScale(16),
+    fontWeight: '700',
+    color: COLORS.SUBTITLE,
+  },
+  viewAll: {
+    fontSize: METRICS.moderateScale(13),
+    color: COLORS.TEXT_LIGHT,
+    fontWeight: '600',
+  },
+});

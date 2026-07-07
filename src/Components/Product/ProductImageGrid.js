@@ -1,0 +1,187 @@
+import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
+import React from 'react';
+import { METRICS, COLORS } from '../../Config/AppStyling';
+import Icon from 'react-native-vector-icons/Ionicons';
+
+const ProductImageGrid = ({
+  cover,
+  photos,
+  onPickCover,
+  onPickPhotos,
+  onRemoveCover,
+  onRemovePhoto,
+}) => {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.label}>Cover Photo</Text>
+
+      {cover ? (
+        <View style={styles.coverContainer}>
+          <Image
+            source={{ uri: cover }}
+            style={styles.coverImage}
+            resizeMode="cover"
+          />
+          <TouchableOpacity
+            activeOpacity={0.7}
+            style={styles.deleteIcon}
+            onPress={onRemoveCover}
+          >
+            <Icon
+              name="close-circle"
+              size={METRICS.moderateScale(24)}
+              color={COLORS.RED}
+            />
+          </TouchableOpacity>
+        </View>
+      ) : (
+        <TouchableOpacity
+          onPress={onPickCover}
+          style={[styles.coverContainer, styles.emptyBox]}
+        >
+          <Icon
+            name="image-outline"
+            size={METRICS.moderateScale(32)}
+            color={COLORS.GRAY_900}
+          />
+          <Text style={styles.uploadText}>Upload Cover Photo</Text>
+        </TouchableOpacity>
+      )}
+
+      <Text style={[styles.sectionLabel, styles.spaceVertical]}>Photos</Text>
+
+      <View style={styles.gridContainer}>
+        {(photos || []).map((uri, index) => (
+          <View key={`photo-${index}`} style={styles.gridWrapper}>
+            <Image source={{ uri: uri }} style={styles.gridImage} />
+            <TouchableOpacity
+              style={styles.gridDeleteIcon}
+              activeOpacity={0.8}
+              onPress={() => onRemovePhoto(index)}
+            >
+              <Icon
+                name="close-circle"
+                size={METRICS.moderateScale(20)}
+                color={COLORS.RED}
+              />
+            </TouchableOpacity>
+          </View>
+        ))}
+
+        {photos.length < 10 && (
+          <TouchableOpacity
+            style={styles.addButton}
+            onPress={onPickPhotos}
+            activeOpacity={0.7}
+          >
+            <Icon
+              name="images-outline"
+              size={METRICS.moderateScale(26)}
+              color={COLORS.TITLE}
+            />
+            <Text style={styles.addText}>Add Photo</Text>
+          </TouchableOpacity>
+        )}
+      </View>
+    </View>
+  );
+};
+
+export default ProductImageGrid;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    width: '100%',
+    marginTop: METRICS.verticalScale(15),
+    marginBottom: METRICS.verticalScale(40),
+  },
+  label: {
+    fontSize: METRICS.moderateScale(14),
+    fontWeight: '600',
+    color: COLORS.TITLE,
+    marginBottom: METRICS.verticalScale(10),
+  },
+  coverContainer: {
+    flex: 1,
+    width: '100%',
+    height: METRICS.verticalScale(190),
+    borderRadius: METRICS.moderateScale(24),
+    position: 'relative',
+    backgroundColor: COLORS.WHITE,
+    overflow: 'visible',
+  },
+  emptyBox: {
+    flex: 1,
+    backgroundColor: 'transparent',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderStyle: 'dashed',
+    borderColor: COLORS.GRAY_400,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  coverImage: {
+    flex: 1,
+    width: '100%',
+    height: '100%',
+    borderRadius: METRICS.moderateScale(24),
+  },
+  uploadText: {
+    fontSize: METRICS.moderateScale(13),
+    color: COLORS.GRAY_900,
+    fontWeight: '500',
+    marginTop: METRICS.verticalScale(6),
+  },
+  deleteIcon: {
+    position: 'absolute',
+    top: METRICS.verticalScale(8),
+    right: METRICS.scale(8),
+    backgroundColor: COLORS.WHITE,
+    borderRadius: METRICS.moderateScale(12),
+    zIndex: 3,
+  },
+  gridContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: METRICS.scale(16),
+    width: '100%',
+  },
+  gridWrapper: {
+    width: METRICS.PRODUCT_IMAGE,
+    height: METRICS.PRODUCT_IMAGE,
+    borderRadius: METRICS.moderateScale(18),
+    position: 'relative',
+  },
+  gridImage: {
+    width: '100%',
+    height: '100%',
+    borderRadius: METRICS.moderateScale(18),
+  },
+  gridDeleteIcon: {
+    position: 'absolute',
+    top: METRICS.verticalScale(-4),
+    right: METRICS.scale(-4),
+    backgroundColor: COLORS.WHITE,
+    borderRadius: METRICS.moderateScale(10),
+    zIndex: 3,
+  },
+  addButton: {
+    width: METRICS.PRODUCT_IMAGE,
+    height: METRICS.PRODUCT_IMAGE,
+    backgroundColor: COLORS.RED_DARK,
+    borderRadius: METRICS.moderateScale(18),
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: COLORS.RED_DARK_20,
+  },
+  addText: {
+    fontSize: METRICS.moderateScale(11),
+    fontWeight: '600',
+    color: COLORS.TITLE,
+    marginTop: METRICS.verticalScale(4),
+  },
+  spaceVertical: {
+    marginVertical: METRICS.verticalScale(16),
+  },
+});

@@ -1,0 +1,202 @@
+import {
+  StyleSheet,
+  Text,
+  View,
+  TouchableOpacity,
+  FlatList,
+  Alert,
+} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { authService } from '../../Helpers';
+import { Header, Button, LoadingIndicator } from '../../Components/Common/';
+import { withGradientBG } from '../../Components/HOC';
+import LinearGradient from 'react-native-linear-gradient';
+import { COLORS, METRICS } from '../../Config/AppStyling';
+import Icon from 'react-native-vector-icons/MaterialIcons';
+import { useSelector } from 'react-redux';
+
+const SubCategory = ({ navigation, route }) => {
+  const { selectedCategory } = useSelector(state => state.product.form);
+  console.log(
+    'Selected category in Sub Category screen: ',
+    selectedCategory.id,
+  );
+  const categoryId = route.params?.categoryId || selectedCategory.id;
+
+  const [subCategories, setSubCategories] = useState([]);
+  const [selectedSubCatId, setSelectedSubCatId] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchSubCAt = async () => {
+      if (!categoryId) {
+        Alert.alert('Error', 'No category ID found');
+        console.log('Category ID: ', categoryId);
+        return;
+      }
+      try {
+        const formData = new FormData();
+        formData.append('category_id', categoryId);
+
+        const response = await authService.fetchCategories(formData);
+        const subCategories = response?.Category || response?.data;
+
+        console.log(
+          'Response from master category: ',
+          response.Category || response.data,
+        );
+
+        const subCatList = subCategories.map(subCat => ({
+          id: subCat.id,
+          name: subCat.title_en,
+          image: subCat.image,
+        }));
+        setSubCategories(subCatList);
+        setLoading(false);
+      } catch (error) {
+        console.log('Error getting saub categories: ', error);
+        Alert.alert('Error', 'Unable to fetch sub categories for the category');
+      }
+    };
+    fetchSubCAt();
+  }, [categoryId]);
+
+  const handleSelect = id => {
+    setSelectedSubCatId(id);
+  };
+
+  const handleContinue = () => {
+    if (!selectedSubCatId) {
+      Alert.alert('Missing', 'Please Select a sub category');
+      return;
+    }
+    const chosenSubCat = subCategories.find(
+      subCat => subCat.id === selectedSubCatId,
+    );
+    console.log('Chosen Sub category: ', chosenSubCat);
+    navigation.replace(
+      'AddProduct',
+      { chosenSubCat: chosenSubCat },
+      { merge: true },
+    );
+  };
+  const handleBack = () => {
+    navigation.goBack();
+  };
+
+  const renderItem = ({ item }) => {
+    const isSelected = item.id === selectedSubCatId;
+    return (
+      <TouchableOpacity
+        style={styles.rowItem}
+        activeOpacity={0.7}
+        onPress={() => handleSelect(item.id)}
+      >
+        <Text style={[styles.rowText, isSelected && styles.selectedRowText]}>
+          {item.name}
+        </Text>
+        {isSelected ? (
+          <LinearGradient
+            colors={[COLORS.GRADIENT_1, COLORS.GRADIENT_2, COLORS.GRADIENT_3]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.circleSelected}
+          >
+            <Icon
+              name="check"
+              size={METRICS.moderateScale(22)}
+              color={COLORS.WHITE}
+            />
+          </LinearGradient>
+        ) : (
+          <View style={styles.circle} />
+        )}
+      </TouchableOpacity>
+    );
+  };
+  return (
+    <>
+      <Header
+        title="Sub Category"
+        back={handleBack}
+        styleForBottom={{ marginBottom: 0 }}
+      />
+      {loading ? (
+        <LoadingIndicator size="large" />
+      ) : (
+        <>
+          <FlatList
+            data={subCategories}
+            keyExtractor={item => String(item.id)}
+            renderItem={renderItem}
+            contentContainerStyle={styles.listContainer}
+            ListEmptyComponent={
+              <View style={styles.centered}>
+                <Text style={styles.emptyText}>
+                  No sub-categories found for this division.
+                </Text>
+              </View>
+            }
+          />
+          <View style={styles.horizontal}>
+            <Button text="Continue" onPress={handleContinue} />
+          </View>
+        </>
+      )}
+    </>
+  );
+};
+
+export default withGradientBG(SubCategory);
+
+const styles = StyleSheet.create({
+  centered: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: METRICS.moderateScale(20),
+  },
+  listContainer: {
+    paddingVertical: METRICS.verticalScale(10),
+  },
+  rowItem: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: METRICS.verticalScale(16),
+    paddingHorizontal: METRICS.scale(20),
+    borderBottomWidth: METRICS.verticalScale(1),
+    borderBottomColor: COLORS.GRAY_30,
+  },
+  rowText: {
+    fontSize: METRICS.moderateScale(15),
+    color: COLORS.ICON_BLACK,
+    fontWeight: '400',
+  },
+  selectedRowText: {
+    color: COLORS.GRADIENT_2,
+    fontWeight: '600',
+  },
+  circle: {
+    width: METRICS.scale(26),
+    height: METRICS.scale(26),
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: METRICS.scale(13),
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  circleSelected: {
+    width: METRICS.scale(26),
+    height: METRICS.scale(26),
+    borderRadius: METRICS.scale(13),
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  emptyText: {
+    color: COLORS.INACTIVE_ICON,
+    fontSize: METRICS.moderateScale(14),
+  },
+  horizontal: {
+    paddingHorizontal: METRICS.scale(30),
+  },
+});

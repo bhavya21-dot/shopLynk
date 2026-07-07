@@ -1,0 +1,717 @@
+import {
+  Alert,
+  FlatList,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { withGradientBG } from '../../Components/HOC';
+import { Header, FormInput, Button } from '../../Components/Common';
+import { ColorGrid } from '../../Components/RenderItems';
+import {
+  FormSelector,
+  ProductImageGrid,
+  RadioButton,
+  SizeSelector,
+} from '../../Components/Product';
+import LinearGradient from 'react-native-linear-gradient';
+import ImageCropPicker from 'react-native-image-crop-picker';
+import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
+import { SETTINGS_DUMMY_DATA } from '../../Data/AddProductSettingsData';
+import { useDispatch, useSelector } from 'react-redux';
+import { resetForm, updateForm } from '../../Redux/Slices/productSlice';
+import { authService } from '../../Helpers';
+import { COLORS, METRICS } from '../../Config/AppStyling';
+import { PickerModal } from '../../Components/Modals';
+
+const AddProduct = ({ navigation, route }) => {
+  const dispatch = useDispatch();
+  const productForm = useSelector(state => state.product.form);
+  console.log('Add Product Form: ', productForm);
+  const updateField = field => value =>
+    dispatch(updateForm({ [field]: value }));
+  const token = useSelector(state => state.auth.token);
+  const [picker, setPicker] = useState('cover');
+  const [visible, setVisible] = useState(false);
+
+  // ---------- Form States ---------
+  const [selectedCategory, setSelectedCategory] = useState(
+    productForm.selectedCategory,
+  );
+  const selectedCategoryId = route.params?.chosenCategoryId;
+  const [selectedSubCat, setSelectesSubCat] = useState(
+    productForm.selectedSubCategory,
+  );
+
+  const [condition, setCondition] = useState(productForm.condition);
+  const [offer, setOffer] = useState(productForm.offer);
+  const [chosenSize, setChosenSize] = useState(productForm.size);
+  const [coverPhoto, setCoverPhoto] = useState(productForm.coverPhoto);
+  console.log('Cover Photo: ', coverPhoto);
+  const [photos, setPhotos] = useState(productForm.photos);
+  const [sellMethod, setSellMethod] = useState(productForm.sellMethod);
+  const [productType, setProductType] = useState(productForm.productType);
+  const [gender, setGender] = useState(productForm.gender);
+
+  // ---------- IDs to send to API ----------
+  const sellMethodId = sellMethod === 'Buy Now' ? 0 : 1;
+  const genderId = gender === 'Men' ? 0 : gender === 'Women' ? 1 : 2;
+  const productTypeId = productType === 'Genuine' ? 1 : 0;
+
+  // ---------- Settings State ----------
+  const [settings, setSettings] = useState(SETTINGS_DUMMY_DATA);
+
+  useEffect(() => {
+    if (route.params?.chosenCategory) {
+      const chosenCategory = route.params?.chosenCategory;
+      console.log('Category received from Categories Screen: ', chosenCategory);
+      setSelectedCategory(route.params?.chosenCategory);
+      dispatch(updateForm({ selectedCategory: chosenCategory }));
+    }
+    if (route.params?.chosenSubCat) {
+      const chosenSubCat = route.params?.chosenSubCat?.name;
+      console.log('Received Sub Cat from Sub Cat screen: ', chosenSubCat);
+      setSelectesSubCat(route.params?.chosenSubCat?.name);
+      dispatch(updateForm({ selectedSubCategory: chosenSubCat }));
+    }
+    if (route.params?.id && route.params?.label) {
+      const conditionObj = { id: route.params?.id, label: route.params?.label };
+      setCondition(conditionObj);
+      dispatch(updateForm({ condition: conditionObj }));
+    }
+    if (route.params?.prodId && route.params?.prodLabel) {
+      const offerObj = {
+        id: route.params?.prodId,
+        label: route.params?.prodLabel,
+      };
+      setOffer(offerObj);
+      dispatch(updateForm({ offer: offerObj }));
+    }
+    if (chosenSize) {
+      dispatch(updateForm({ size: chosenSize }));
+    }
+  }, [
+    route.params?.chosenCategory,
+    route.params?.chosenSubCat,
+    route.params?.id,
+    chosenSize,
+  ]);
+
+  const handleNav = () => {
+    navigation.replace('Categories', { from: 'Add' });
+  };
+  const handleSubNav = () => {
+    navigation.replace('SubCategory', { categoryId: selectedCategoryId });
+  };
+  const handleBack = () => {
+    navigation.popToTop();
+    dispatch(resetForm());
+  };
+
+  const handleToggleSwitch = id => {
+    setSettings(prevSettings =>
+      prevSettings.map(item =>
+        item.id === id ? { ...item, value: !item.value } : item,
+      ),
+    );
+  };
+
+  const openModal = target => {
+    setPicker(target);
+    setVisible(true);
+  };
+
+  const handleCoverCamera = () => {
+    ImageCropPicker.openCamera({
+      width: 1200,
+      height: 600,
+      cropping: true,
+      mediaType: 'photo',
+    })
+      .then(image => {
+        const uri = image.path.startsWith('file://')
+          ? image.path
+          : `file://${image.path}`;
+        setCoverPhoto(uri);
+        dispatch(updateForm({ coverPhoto: uri }));
+        setVisible(false);
+        setPicker('cover');
+      })
+      .catch(error => {
+        console.log('Error opening camera for cover: ', error);
+      });
+  };
+  const handlePickCover = () => {
+    ImageCropPicker.openPicker({
+      width: 1200,
+      height: 600,
+      cropping: true,
+      mediaType: 'photo',
+    })
+      .then(image => {
+        const uri = image.path.startsWith('file://')
+          ? image.path
+          : `file://${image.path}`;
+        setCoverPhoto(uri);
+        dispatch(updateForm({ coverPhoto: uri }));
+        setVisible(false);
+        setPicker('cover');
+      })
+      .catch(error => {
+        if (error.message !== 'User cancelled image selection') {
+          console.log('Cover Pick Error: ', error.message);
+        }
+      });
+  };
+
+  const handlePhotoCamera = () => {
+    ImageCropPicker.openCamera({
+      width: 1200,
+      height: 600,
+      multiple: true,
+      mediaType: 'photo',
+    })
+      .then(image => {
+        const uris = image
+          .map(item =>
+            item.path.startsWith('file://') ? item.path : `file://${item.path}`,
+          )
+          .filter(Boolean);
+        const next = [...(productForm.photos || []), ...uris];
+        console.log('Next: ', next);
+        console.log('Uris: ', uris);
+        setPhotos(next);
+        dispatch(updateForm({ photos: next }));
+        setVisible(false);
+        setPicker('photos');
+      })
+      .catch(error => {
+        console.log('Error opening camera for photos: ', error);
+      });
+  };
+
+  const handlePickPhotos = () => {
+    ImageCropPicker.openPicker({
+      multiple: true,
+      mediaType: 'photo',
+    })
+      .then(selectedImage => {
+        const uris = selectedImage.map(image =>
+          image.path.startsWith('file://')
+            ? image.path
+            : `file://${image.path}`,
+        );
+        const next = [...(productForm.photos || []), ...uris];
+        setPhotos(next);
+        dispatch(updateForm({ photos: next }));
+        setVisible(false);
+        setPicker('photos');
+      })
+      .catch(error => {
+        if (error.message !== 'User cancelled image selection') {
+          console.log('Error while picking product photos: ', error.message);
+        }
+      });
+  };
+
+  const handleCameraSelection = () => {
+    if (picker === 'cover') {
+      handleCoverCamera();
+    } else {
+      handlePhotoCamera();
+    }
+  };
+
+  const handleGallerySelection = () => {
+    if (picker === 'cover') {
+      handlePickCover();
+    } else {
+      handlePickPhotos();
+    }
+  };
+
+  const handleRemovePhoto = index => {
+    const next = photos.filter((_, i) => i !== index);
+    setPhotos(next);
+    dispatch(updateForm({ photos: next }));
+  };
+
+  const handleGenderChange = value => {
+    setGender(value);
+    dispatch(updateForm({ gender: value }));
+  };
+
+  const handleProductType = value => {
+    setProductType(value);
+    dispatch(updateForm({ productType: value }));
+  };
+
+  const handleSellMethodChange = value => {
+    setSellMethod(value);
+    dispatch(updateForm({ sellMethod: value }));
+  };
+
+  const handleSubmit = async () => {
+    if (
+      !productForm.title ||
+      !productForm.price ||
+      !productForm.quantity ||
+      !chosenSize ||
+      !productForm.color
+    ) {
+      Alert.alert(
+        'Missing Fields',
+        'Please make sure to fill in all required fields (Title, Price, Color, Size, and Quantity etc.).',
+      );
+      return;
+    }
+
+    const formData = new FormData();
+
+    formData.append('product_title', productForm.title || '');
+    formData.append('product_description', productForm.description || '');
+    formData.append('product_brand', productForm.brand || '');
+    formData.append('product_style', productForm.style || '');
+    formData.append('product_occasion', productForm.occasion || '');
+    formData.append(
+      'product_care_instruction',
+      productForm.careInstructions || '',
+    );
+    formData.append('product_condition_id', condition?.id || 0);
+    formData.append('selling_method', sellMethodId);
+    formData.append('price', productForm.price || '0');
+    formData.append('product_type', productTypeId);
+    formData.append('product_for', genderId);
+
+    const outOfStock = settings.find(item => item.id === 'out_of_stock');
+    const cancelAvailable = settings.find(item => item.id === 'can_cancel');
+    const returnAvailable = settings.find(item => item.id === 'can_return');
+    formData.append('is_out_of_stock', outOfStock?.value ? 1 : 0);
+    formData.append(
+      'is_cancel_order_available',
+      cancelAvailable?.value ? 1 : 0,
+    );
+    formData.append(
+      'is_return_order_available',
+      returnAvailable?.value ? 1 : 0,
+    );
+
+    formData.append('latitude', '21.1702');
+    formData.append('longitude', '72.8311');
+    formData.append('platform_fees_id', 1);
+    formData.append('product_discount_id', 1);
+    formData.append('discounted_amount', 0);
+    formData.append('platform_fee', '5.5');
+    formData.append('shipping_fee', '5');
+    formData.append('tax', '5');
+    formData.append('total_amount', '2026.6');
+    formData.append('interested_people', '0');
+    formData.append('store_id', '1');
+    formData.append('store_location_id', '3');
+    formData.append('product_return_delivery_id', '1');
+    formData.append('bid_price', '0');
+    formData.append('bid_end_date', '');
+
+    const toFile = uri => {
+      if (!uri) return null;
+      return {
+        uri,
+        name: uri.split('/').pop() || 'photo.jpg',
+        type: 'image/jpeg',
+      };
+    };
+
+    const coverImgFile = toFile(productForm.coverPhoto);
+    if (coverImgFile) {
+      formData.append('product_cover_image', coverImgFile);
+    }
+
+    if (productForm.photos && Array.isArray(productForm.photos)) {
+      productForm.photos.forEach(uri => {
+        const file = toFile(uri);
+        if (file) formData.append('product_media', file);
+      });
+    }
+
+    const variety = {
+      color_id: String(productForm.color),
+      size_id: String(chosenSize),
+      quantity: productForm.quantity || 1,
+      height: '5',
+      height_unit_id: '2',
+      width: '5',
+      width_unit_id: '2',
+      length: '5',
+      length_unit_id: '2',
+      weight: '5',
+      weight_unit_id: '8',
+    };
+    formData.append('product_colors', JSON.stringify(variety));
+    formData.append(
+      'product_categories',
+      `{"master_category_id": "${productForm.selectedCategory}"}`,
+    );
+
+    try {
+      const response = await authService.addProduct(formData, token);
+      if (response) {
+        Alert.alert(
+          'Submitted',
+          'Product has been submitted, please wait for admin approval',
+        );
+      }
+    } catch (error) {
+      console.log('Server Error:', error?.response?.data || error.message);
+
+      Alert.alert(
+        'Submission Failed',
+        error?.response?.data?.message || 'Unable to contact endpoint service.',
+      );
+    }
+  };
+
+  // TODO: Add shadows for elevation effect on iOS
+  const renderSettingItem = ({ item }) => {
+    const showSubSelector = item.hasConditionalField && item.value;
+
+    return (
+      <LinearGradient
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 0 }}
+        colors={[
+          COLORS.BG_GRADIENT_1,
+          COLORS.BG_GRADIENT_2,
+          COLORS.BG_GRADIENT_3,
+        ]}
+      >
+        <View style={styles.pillContainer}>
+          <View style={styles.mainRow}>
+            <View style={styles.leftContent}>
+              <MCoIcon />
+              <Text style={styles.label}>{item.label}</Text>
+            </View>
+            <TouchableOpacity
+              style={styles.toggle}
+              activeOpacity={0.8}
+              onPress={() => handleToggleSwitch(item.id)}
+            >
+              <View
+                style={[
+                  styles.toggleContainer,
+                  item.value && styles.toggleActive,
+                ]}
+              >
+                <View style={styles.toggleCircle} />
+              </View>
+            </TouchableOpacity>
+          </View>
+          {showSubSelector && (
+            <View style={styles.conditionalWrapper}>
+              <View style={styles.dividerLine} />
+              <FormSelector
+                label=""
+                placeholder={item.conditionalLabel}
+                style={{ marginTop: 0 }}
+              />
+            </View>
+          )}
+        </View>
+      </LinearGradient>
+    );
+  };
+
+  return (
+    <>
+      <Header
+        title="Add Product"
+        styleForBottom={{ marginBottom: 0 }}
+        back={handleBack}
+      />
+      <>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          style={styles.bottom}
+        >
+          <FlatList
+            data={settings}
+            keyExtractor={item => item.id}
+            renderItem={renderSettingItem}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={styles.scroll}
+            ListHeaderComponent={
+              <>
+                <FormSelector
+                  label="Category"
+                  placeholder="Select a category"
+                  onPress={handleNav}
+                  value={selectedCategory ? selectedCategory.name : null}
+                />
+                <FormSelector
+                  label="Sub Category"
+                  placeholder="Select a sub-category"
+                  onPress={handleSubNav}
+                  value={selectedSubCat ? selectedSubCat : null}
+                />
+                <FormInput
+                  value={productForm.title}
+                  onChangeText={updateField('title')}
+                  label="Title"
+                  placeholder="Add Product Title"
+                />
+                <FormInput
+                  value={productForm.description}
+                  onChangeText={updateField('description')}
+                  label="Description"
+                  placeholder="Add Product Description"
+                  multiline={true}
+                />
+                <FormInput
+                  label="Brand"
+                  placeholder="e.g. Denim, cotton"
+                  value={productForm.brand}
+                  onChangeText={updateField('brand')}
+                />
+                <FormInput
+                  label="Style"
+                  placeholder="e.g. western, Indo-Western, traditional"
+                  value={productForm.style}
+                  onChangeText={updateField('style')}
+                />
+                <FormInput
+                  label="Occassion"
+                  placeholder="e.g. casual, meetings, weddings"
+                  value={productForm.occasion}
+                  onChangeText={updateField('occasion')}
+                />
+                <FormInput
+                  label="Care Instructions"
+                  placeholder="e.g. Don't dry clean"
+                  value={productForm.careInstructions}
+                  onChangeText={updateField('careInstructions')}
+                  multiline={true}
+                />
+                <FormSelector
+                  label="Condition"
+                  placeholder="Select the condition"
+                  onPress={() => navigation.replace('ProductCondition')}
+                  value={condition.label}
+                />
+
+                <ProductImageGrid
+                  cover={coverPhoto}
+                  photos={photos}
+                  onPickCover={() => openModal('cover')}
+                  onPickPhotos={() => openModal('photos')}
+                  onRemoveCover={() => setCoverPhoto(null)}
+                  onRemovePhoto={handleRemovePhoto}
+                />
+
+                <RadioButton
+                  label="Selling Method"
+                  selectedOption={sellMethod}
+                  onSelect={handleSellMethodChange}
+                  option1="Buy Now"
+                  option2="Auction"
+                />
+
+                <FormInput
+                  label="Price"
+                  placeholder="Set the price of the item"
+                  value={productForm.price}
+                  onChangeText={updateField('price')}
+                />
+
+                <RadioButton
+                  label="Product Type"
+                  option1="Genuine"
+                  option2="Copy"
+                  selectedOption={productType}
+                  onSelect={handleProductType}
+                />
+
+                <RadioButton
+                  label="For"
+                  option1="Men"
+                  option2="Women"
+                  option3="Unisex"
+                  selectedOption={gender}
+                  onSelect={handleGenderChange}
+                />
+
+                <Text style={styles.label}>Color</Text>
+                <ColorGrid
+                  selectedColorId={productForm.color}
+                  onSelectColor={updateField('color')}
+                />
+                <Text style={styles.label}>Size</Text>
+                <SizeSelector
+                  onSizeChange={size => setChosenSize(size)}
+                  selectedSize={chosenSize}
+                />
+
+                <FormInput
+                  label="Available Quantity"
+                  value={productForm.quantity}
+                  onChangeText={updateField('quantity')}
+                  placeholder="How many quantities are available?"
+                />
+
+                <FormSelector
+                  label="Offer"
+                  placeholder="Select the type of offer on this product"
+                  value={offer.label}
+                  onPress={() => navigation.navigate('ProductOffers')}
+                />
+                <PickerModal
+                  visible={visible}
+                  onClose={() => setVisible(false)}
+                  onCamera={handleCameraSelection}
+                  onGallery={handleGallerySelection}
+                />
+              </>
+            }
+            ListFooterComponent={
+              <View style={styles.top}>
+                <Text style={styles.label}>Summary</Text>
+
+                <View style={styles.summaryRow}>
+                  <Text style={styles.summaryText}>Product Price</Text>
+                  <Text style={styles.summaryText}>
+                    {productForm.price || '22'}
+                  </Text>
+                </View>
+                <View style={styles.summaryRow}>
+                  <Text style={styles.summaryText}>
+                    {offer.label || 'Offer'}
+                  </Text>
+                  <Text style={styles.summaryText}>Offer Price</Text>
+                </View>
+                <View style={styles.summaryRow}>
+                  <Text style={styles.summaryText}>Platform Fee</Text>
+                  <Text style={styles.summaryText}>5.5</Text>
+                </View>
+                <View style={styles.summaryRow}>
+                  <Text style={styles.summaryText}>Shipping Fee</Text>
+                  <Text style={styles.summaryText}>5</Text>
+                </View>
+                <View style={styles.summaryRow}>
+                  <Text style={styles.summaryText}>Tax</Text>
+                  <Text style={styles.summaryText}>5.6</Text>
+                </View>
+              </View>
+            }
+          />
+          <Button
+            text="Submit"
+            style={styles.submitBtn}
+            height={styles.height}
+            onPress={handleSubmit}
+          />
+        </KeyboardAvoidingView>
+      </>
+    </>
+  );
+};
+
+export default withGradientBG(AddProduct);
+
+const styles = StyleSheet.create({
+  scroll: {
+    paddingHorizontal: METRICS.scale(20),
+    paddingBottom: METRICS.verticalScale(50),
+  },
+  pillContainer: {
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: COLORS.BLUE_50,
+    borderRadius: METRICS.moderateScale(20),
+    marginBottom: METRICS.verticalScale(16),
+    paddingHorizontal: METRICS.scale(16),
+    paddingVertical: METRICS.verticalScale(14),
+    shadowColor: '#A89A92',
+    shadowOffset: { width: 2, height: 6 },
+    shadowOpacity: 0.6,
+    shadowRadius: 12,
+    elevation: 0,
+  },
+  mainRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  leftContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+    paddingRight: METRICS.scale(12),
+  },
+  iconPlaceholder: {
+    fontSize: METRICS.moderateScale(18),
+    marginRight: METRICS.scale(12),
+  },
+  label: {
+    fontSize: METRICS.moderateScale(12),
+    color: COLORS.GRAY_800,
+    marginBottom: METRICS.verticalScale(20),
+  },
+  conditionalWrapper: {
+    marginTop: METRICS.verticalScale(8),
+  },
+  dividerLine: {
+    height: 1,
+    backgroundColor: COLORS.GRAY_250,
+    marginBottom: METRICS.verticalScale(12),
+    width: '100%',
+  },
+  toggle: {
+    alignItems: 'center',
+    gap: METRICS.scale(4),
+  },
+  toggleContainer: {
+    width: METRICS.scale(30),
+    height: METRICS.scale(12),
+    borderRadius: METRICS.moderateScale(9),
+    backgroundColor: COLORS.GRAY_900,
+    justifyContent: 'center',
+    alignItems: 'flex-start',
+  },
+  toggleActive: {
+    backgroundColor: COLORS.GRADIENT_2,
+    alignItems: 'flex-end',
+  },
+  toggleCircle: {
+    width: METRICS.scale(18),
+    height: METRICS.scale(18),
+    borderRadius: METRICS.scale(9),
+    backgroundColor: COLORS.WHITE,
+    shadowColor: COLORS.BLACK,
+    shadowOpacity: 0.2,
+    shadowRadius: 2,
+    elevation: 0,
+  },
+  submitBtn: {
+    borderRadius: 0,
+    marginBottom: METRICS.verticalScale(-40),
+    marginHorizontal: METRICS.scale(0),
+  },
+  height: {
+    height: METRICS.verticalScale(0),
+  },
+  top: {
+    marginTop: METRICS.verticalScale(8),
+  },
+  bottom: {
+    flex: 1,
+  },
+  summaryRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  summaryText: {
+    marginVertical: METRICS.verticalScale(10),
+    color: COLORS.SUBTITLE,
+  },
+});

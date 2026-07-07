@@ -1,0 +1,120 @@
+import {
+  StyleSheet,
+  Text,
+  View,
+  TouchableOpacity,
+  FlatList,
+  Alert,
+} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import LinearGradient from 'react-native-linear-gradient';
+import { authService } from '../../Helpers';
+import { COLORS, METRICS } from '../../Config/AppStyling';
+
+const SizeSelector = ({ selectedSize, onSizeChange }) => {
+  const [sizes, setSizes] = useState([]);
+  //console.log('Sizes: ', sizes);
+
+  useEffect(() => {
+    const fetchSize = async () => {
+      try {
+        const response = await authService.fetchMasterDetails();
+        //console.log('Colors from API: ', response.Master.product_size);
+        const receivedSizes = response.Master.product_size;
+        setSizes(receivedSizes);
+        return response?.Master.product_color;
+      } catch (error) {
+        Alert.alert('Error', 'Unable to fetch sizes');
+        console.log('Sizes Error: ', error);
+      }
+    };
+    fetchSize();
+  }, []);
+
+  const renderSizeItem = ({ item }) => {
+    const isSelected = item.id === selectedSize;
+
+    return (
+      <TouchableOpacity
+        activeOpacity={0.8}
+        onPress={() => onSizeChange(item.id)}
+        style={styles.cardTouch}
+      >
+        {isSelected ? (
+          <LinearGradient
+            colors={[COLORS.GRADIENT_1, COLORS.GRADIENT_2, COLORS.GRADIENT_3]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.activeCard}
+          >
+            <Text style={styles.activeText}>{item.size_text_en}</Text>
+          </LinearGradient>
+        ) : (
+          <View style={styles.inactiveCard}>
+            <Text style={styles.inactiveText}>{item.size_text_en}</Text>
+          </View>
+        )}
+      </TouchableOpacity>
+    );
+  };
+  return (
+    <View style={styles.container}>
+      <FlatList
+        data={sizes}
+        keyExtractor={item => item.id}
+        renderItem={renderSizeItem}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.listPadding}
+      />
+    </View>
+  );
+};
+
+export default SizeSelector;
+
+const styles = StyleSheet.create({
+  container: {
+    paddingVertical: METRICS.verticalScale(10),
+    width: '100%',
+  },
+  listPadding: {
+    gap: METRICS.scale(12),
+  },
+  cardTouchTarget: {
+    overflow: 'hidden',
+    borderRadius: METRICS.moderateScale(14),
+  },
+  inactiveCard: {
+    width: METRICS.scale(56),
+    height: METRICS.verticalScale(45),
+    backgroundColor: COLORS.WHITE_OPACITY_99,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: COLORS.BLACK_14,
+    borderRadius: METRICS.moderateScale(14),
+  },
+  activeCard: {
+    width: METRICS.scale(56),
+    height: METRICS.verticalScale(45),
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: METRICS.moderateScale(8),
+    shadowColor: COLORS.GRADIENT_2,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  inactiveText: {
+    fontSize: METRICS.moderateScale(15),
+    fontWeight: '600',
+    color: COLORS.DARK_BLUE,
+  },
+  activeText: {
+    fontSize: METRICS.moderateScale(16),
+    fontWeight: '700',
+    color: COLORS.WHITE,
+  },
+});

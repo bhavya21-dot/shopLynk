@@ -1,0 +1,17 @@
+export const CATEGORIES_DATA = [
+  { id: '1', name: 'Apparel & Accessories', icon: '👜' },
+  { id: '2', name: 'Arts, Crafts & Sewing', icon: '🎨' },
+  { id: '3', name: 'Automotive', icon: '🚗' },
+  { id: '4', name: 'Baby', icon: '👶' },
+  { id: '5', name: 'Books', icon: '📚' },
+  { id: '6', name: 'Watch', icon: '⌚' },
+  { id: '7', name: 'Beauty & Personal Care', icon: '💅' },
+  { id: '8', name: 'Camera & Photo', icon: '📷' },
+  { id: '9', name: 'Cell Phone & Accessories', icon: '📱' },
+  { id: '10', name: 'Clothing & Shoes', icon: '👕' },
+  { id: '11', name: 'Collectibles & Fine Arts', icon: '🏺' },
+  { id: '12', name: 'Computers & Accessories', icon: '💻' },
+  { id: '13', name: 'Electronics', icon: '⚡' },
+  { id: '14', name: 'Entertainment Collections', icon: '🎬' },
+  { id: '15', name: 'Gift Cards', icon: '🎁' },
+];

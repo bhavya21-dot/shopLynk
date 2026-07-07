@@ -1,0 +1,203 @@
+import {
+  StyleSheet,
+  View,
+  FlatList,
+  TouchableOpacity,
+  Alert,
+  Image,
+  Text,
+} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import LinearGradient from 'react-native-linear-gradient';
+import { GlobalHeader, LoadingIndicator } from '../../Components/Common';
+import { withGradientBG } from '../../Components/HOC';
+import { ProductCard } from '../../Components/RenderItems';
+import { METRICS, COLORS } from '../../Config/AppStyling';
+import Icon from 'react-native-vector-icons/Ionicons';
+import { authService } from '../../Helpers';
+import { useSelector, useDispatch } from 'react-redux';
+import { app_logos } from '../../Assets/Icons';
+import { setGuest } from '../../Redux/Slices/authSlice';
+
+const SCREEN_PADDING = 20;
+const COLUMN_GAP = 12;
+const TARGET_CARD_WIDTH = (METRICS.WIDTH - SCREEN_PADDING * 2 - COLUMN_GAP) / 2;
+
+const Product = ({ navigation }) => {
+  const dispatch = useDispatch();
+  const { token, isGuest } = useSelector(state => state.auth);
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  {
+    !isGuest &&
+      useEffect(() => {
+        const fetchProducts = async () => {
+          try {
+            const formData = new FormData();
+
+            formData.append('product_type', '0');
+            formData.append('page', '1');
+            const response = await authService.fetchSellerProducts(
+              formData,
+              token,
+            );
+            console.log('Seller Products: ', response.product);
+            setProducts(response.product);
+            setLoading(false);
+            return response.data;
+          } catch (error) {
+            Alert.alert('Failure', 'Unable to fetch seeler products list');
+            console.log('Error fetching seller list: ', error);
+            return;
+          }
+        };
+        fetchProducts();
+      }, []);
+  }
+  const handleNav = () => {
+    navigation.navigate('AddProduct');
+  };
+  const handleLogin = () => {
+    dispatch(setGuest());
+    navigation.replace('Auth');
+  };
+  return (
+    <View style={styles.screenWrapper}>
+      <GlobalHeader title="Product" isSearch={true} isGrid={true} />
+
+      {isGuest ? (
+        <View style={styles.body}>
+          <Image
+            source={app_logos.emptyHome}
+            resizeMode="cover"
+            style={styles.emptyImage}
+          />
+          <Text style={styles.placeholderText}>
+            Oops! Looks like you are not logged in. Please{' '}
+            <Text
+              style={[
+                styles.placeholderText,
+                { color: 'blue', textDecorationLine: 'underline' },
+              ]}
+              onPress={handleLogin}
+            >
+              Login
+            </Text>{' '}
+            to browse your products.
+          </Text>
+        </View>
+      ) : loading ? (
+        <LoadingIndicator size="large" />
+      ) : (
+        <>
+          <FlatList
+            bounces={false}
+            numColumns={2}
+            columnWrapperStyle={styles.rowWrapper}
+            contentContainerStyle={styles.list}
+            showsVerticalScrollIndicator={false}
+            data={products}
+            keyExtractor={item => item.id}
+            renderItem={({ item }) => (
+              <View
+                style={{
+                  width: METRICS.moderateScale(TARGET_CARD_WIDTH),
+                  height: METRICS.moderateScale(TARGET_CARD_WIDTH),
+                }}
+              >
+                <ProductCard
+                  item={item}
+                  style={styles.productCard}
+                  isProductScreen={true}
+                  favouriteCount={item.interested_people}
+                />
+              </View>
+            )}
+          />
+
+          <TouchableOpacity
+            style={styles.floatingBtn}
+            activeOpacity={0.8}
+            onPress={handleNav}
+          >
+            <LinearGradient
+              colors={[COLORS.GRADIENT_1, COLORS.GRADIENT_2, COLORS.GRADIENT_3]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={styles.btnGradient}
+            >
+              <Icon
+                name="add"
+                size={METRICS.moderateScale(28)}
+                color={COLORS.WHITE}
+              />
+            </LinearGradient>
+          </TouchableOpacity>
+        </>
+      )}
+    </View>
+  );
+};
+
+export default withGradientBG(Product);
+
+const styles = StyleSheet.create({
+  screenWrapper: {
+    flex: 1,
+  },
+  list: {
+    paddingHorizontal: SCREEN_PADDING,
+    paddingTop: METRICS.verticalScale(12),
+    paddingBottom: METRICS.verticalScale(100),
+  },
+  rowWrapper: {
+    justifyContent: 'space-between',
+    marginBottom: METRICS.verticalScale(16),
+  },
+  floatingBtn: {
+    position: 'absolute',
+    bottom: METRICS.verticalScale(80),
+    right: METRICS.scale(30),
+    backgroundColor: COLORS.WHITE,
+    height: METRICS.scale(50),
+    width: METRICS.scale(50),
+    borderRadius: METRICS.scale(25),
+    shadowColor: COLORS.BLACK,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.8,
+    shadowRadius: 25,
+    elevation: 4,
+    overflow: 'hidden',
+  },
+  btnGradient: {
+    width: METRICS.scale(50),
+    height: METRICS.scale(50),
+    borderRadius: METRICS.scale(25),
+    paddingVertical: METRICS.verticalScale(1),
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  productCard: {
+    height: '100%',
+    width: '100%',
+  },
+  emptyImage: {
+    //TODO: Implement flexbox layout instead of hardcoded pixels
+    width: METRICS.scale(330),
+    height: METRICS.verticalScale(300),
+  },
+  placeholderText: {
+    fontSize: METRICS.moderateScale(13),
+    color: COLORS.PLACEHOLDER,
+    textAlign: 'center',
+    lineHeight: METRICS.verticalScale(18),
+    marginTop: METRICS.verticalScale(14),
+  },
+  body: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: METRICS.scale(40),
+    marginTop: METRICS.verticalScale(60),
+  },
+});

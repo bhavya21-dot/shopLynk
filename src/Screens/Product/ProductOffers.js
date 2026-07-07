@@ -1,0 +1,156 @@
+import {
+  StyleSheet,
+  Text,
+  View,
+  TouchableOpacity,
+  FlatList,
+  Alert,
+} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Button, Header } from '../../Components/Common';
+import { withGradientBG } from '../../Components/HOC';
+import { authService } from '../../Helpers';
+import { METRICS, COLORS } from '../../Config/AppStyling';
+
+const ProductOffers = ({ navigation }) => {
+  const [offers, setOffers] = useState([]);
+  const [selectedId, setSelectedId] = useState(null);
+
+  useEffect(() => {
+    const fetchOffers = async () => {
+      try {
+        const response = await authService.fetchMasterDetails();
+        console.log(
+          'Response from master API: ',
+          response.Master.product_discount,
+        );
+        const allOffers = response.Master.product_discount;
+        setOffers(allOffers);
+      } catch (error) {
+        Alert.alert('Error', 'Failed to get offers from the API');
+        console.log('Error for conditions: ', error);
+      }
+    };
+    fetchOffers();
+  }, []);
+
+  const handleBack = () => {
+    if (navigation.canGoBack()) {
+      navigation.goBack();
+    } else {
+      navigation.getParent()?.goBack();
+    }
+  };
+
+  const handleContinue = () => {
+    const selectedOffer = offers.find(item => item.id === selectedId);
+
+    navigation.replace('AddProduct', {
+      prodId: selectedOffer.id,
+      prodLabel: selectedOffer.discount_text_en,
+    });
+  };
+
+  const renderOfferItem = ({ item }) => {
+    const isSelected = item.id === selectedId;
+
+    return (
+      <TouchableOpacity
+        style={styles.itemContainer}
+        activeOpacity={0.8}
+        onPress={() => setSelectedId(item.id)}
+      >
+        <View style={styles.textContainer}>
+          <Text style={styles.itemTitle}>{item.discount_text_en}</Text>
+        </View>
+
+        <View style={styles.radioContainer}>
+          <View
+            style={[
+              styles.outerCircle,
+              isSelected && styles.outerCircleSelected,
+            ]}
+          >
+            {isSelected && <View style={styles.innerCircleCheck} />}
+          </View>
+        </View>
+      </TouchableOpacity>
+    );
+  };
+  return (
+    <>
+      <Header
+        title="Offers"
+        styleForBottom={{ marginBottom: 0 }}
+        onPress={handleBack}
+      />
+      <FlatList
+        showsVerticalScrollIndicator={false}
+        data={offers}
+        keyExtractor={item => item.id}
+        renderItem={renderOfferItem}
+        ItemSeparatorComponent={() => <View style={styles.separator} />}
+        contentContainerStyle={styles.listPadding}
+      />
+      <View style={styles.btnPadding}>
+        <Button text="Continue" onPress={handleContinue} />
+      </View>
+    </>
+  );
+};
+
+export default withGradientBG(ProductOffers);
+
+const styles = StyleSheet.create({
+  itemContainer: {
+    flexDirection: 'row',
+    paddingHorizontal: METRICS.scale(20),
+    paddingVertical: METRICS.verticalScale(16),
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  textContainer: {
+    flex: 1,
+    paddingRight: METRICS.scale(16),
+  },
+  itemTitle: {
+    fontSize: METRICS.moderateScale(16),
+    fontWeight: '600',
+    color: COLORS.PURPLE_TEXT,
+    marginBottom: METRICS.verticalScale(6),
+  },
+  itemDescription: {
+    fontSize: METRICS.moderateScale(13),
+    color: COLORS.GRAY_800,
+    lineHeight: METRICS.verticalScale(16),
+  },
+  radioContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  outerCircle: {
+    height: METRICS.scale(22),
+    width: METRICS.verticalScale(22),
+    borderRadius: METRICS.moderateScale(11),
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'transparent',
+  },
+  outerCircleSelected: {
+    borderColor: COLORS.PINK_80,
+    backgroundColor: COLORS.PINK_80,
+  },
+  innerCircleCheck: {
+    width: METRICS.scale(8),
+    height: METRICS.verticalScale(8),
+    borderRadius: METRICS.moderateScale(4),
+    backgroundColor: COLORS.WHITE,
+  },
+  separator: {
+    height: METRICS.verticalScale(1),
+    backgroundColor: COLORS.BLUE,
+  },
+  btnPadding: {
+    paddingHorizontal: METRICS.scale(20),
+  },
+});
