@@ -22,7 +22,7 @@ import { AddAddressScreen, ManageAddressScreen } from './Screens/Address';
 import Placeholder from './Screens/Placeholder';
 import { FloatingBottomNavBar } from './Components/Common';
 import { useEffect, useState } from 'react';
-import { BackHandler } from 'react-native';
+
 import { useDispatch, useSelector } from 'react-redux';
 import { setAuthData } from './Redux/Slices/authSlice';
 import { StoreToken } from './Helpers';
@@ -65,7 +65,6 @@ const TabStack = () => {
 const Routes = () => {
   const dispatch = useDispatch();
   const { token } = useSelector(state => state.auth);
-  const isLoggedIn = token;
   const [isGuest, setIsGuest] = useState(false);
   const [loading, setLoading] = useState(true);
   const access = !!token || isGuest;
@@ -97,7 +96,9 @@ const Routes = () => {
 
           try {
             const response = await authService.getUserAddress(savedToken);
+            console.log('');
             const addressData = response?.user_address || response || [];
+            console.log('Address Data: ', addressData);
 
             const formattedAddress = addressData.map(addr => ({
               id: addr.id,
@@ -112,6 +113,7 @@ const Routes = () => {
               latitude: Number(addr.latitude) || 0,
               longitude: Number(addr.longitude) || 0,
             }));
+            console.log('Formatted Address: ', formattedAddress);
             dispatch(setAddresses(formattedAddress));
             setLoading(false);
           } catch (error) {

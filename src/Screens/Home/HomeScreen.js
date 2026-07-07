@@ -19,6 +19,7 @@ import { COLORS, METRICS } from '../../Config/AppStyling';
 import { authService } from '../../Helpers';
 import { useSelector, useDispatch } from 'react-redux';
 import { logout, setGuest } from '../../Redux/Slices/authSlice';
+import { VARIABLES } from '../../Config/Variables';
 
 const CATEGORIES = [
   { id: '1', name: 'All', icon: 'apps-outline', type: 'ion' },
@@ -48,6 +49,8 @@ const HomeScreen = ({ navigation }) => {
   const [userPost, setUserPost] = useState([]);
   const [loading, setLoading] = useState(false);
   //console.log('Home Screen Stack: ', navigation.getParent?.());
+  const [categories, setCategories] = useState([]);
+  console.log('Categories on HomeScreen: ', categories);
 
   const handleLogin = () => {
     navigation.replace('Auth');
@@ -94,6 +97,29 @@ const HomeScreen = ({ navigation }) => {
         };
         fetchHomeProducts();
       }, [token]);
+
+    useEffect(() => {
+      const fetchCategories = async () => {
+        try {
+          const formData = new FormData();
+          formData.append('category_id', 0);
+          const response = await authService.fetchCategories(formData);
+          console.log('Response for master category: ', response?.Category);
+          const categoryArray = response?.Category || [];
+
+          const formattedCategories = categoryArray.map(item => ({
+            id: item.id,
+            name: item.title_en,
+            image: `${VARIABLES.BASE_URL}${item.image}`,
+          }));
+          setCategories(formattedCategories);
+        } catch (error) {
+          Alert.alert('Error', 'Error getting categories from master API');
+          console.log('Error for master API: ', error.message);
+        }
+      };
+      fetchCategories();
+    }, []);
   }
   const [search, setSearch] = useState('');
   //const username = route.params?.username;
@@ -174,7 +200,7 @@ const HomeScreen = ({ navigation }) => {
       <HomeTitle titleText="Categories" />
       <View style={styles.listWrapper}>
         <FlatList
-          data={CATEGORIES}
+          data={categories}
           keyExtractor={item => item.id}
           horizontal
           showsHorizontalScrollIndicator={false}

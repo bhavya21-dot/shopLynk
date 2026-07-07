@@ -61,7 +61,6 @@ const LoginScreen = ({ navigation }) => {
       const response = await authService.socialLogin(formData);
       Alert.alert('Success', 'You have been logged in socially using Google');
       dispatch(setAuthData({ token: response.token }));
-      console.log('Token from Social Login: ', token);
       navigation.replace('Main');
       console.log('Login Response: ', response);
       return response;
@@ -220,7 +219,7 @@ const LoginScreen = ({ navigation }) => {
         <Footer
           text="Don't have an account? "
           type="SignUp"
-          onPress={() => navigation.navigate('SignUp')}
+          onPress={() => navigation.replace('SignUp')}
           guestBtn={handleGuest}
         />
       </ScrollView>

@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import React from 'react';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { GradientIcon } from '../Common';
@@ -7,13 +7,7 @@ import { COLORS, METRICS } from '../../Config/AppStyling';
 const CategoryPills = ({ item }) => {
   return (
     <TouchableOpacity activeOpacity={0.8} style={[styles.categoryPill]}>
-      <View style={styles.pillContainer}>
-        <GradientIcon
-          name={item.icon}
-          size={METRICS.moderateScale(18)}
-          Library={Icon}
-        />
-      </View>
+      <View style={styles.pillContainer}>{/* <Image /> */}</View>
       <Text style={styles.categoryText} numberOfLines={2}>
         {item.name}
       </Text>

@@ -64,7 +64,7 @@ const ProfileScreen = ({ navigation }) => {
   const dispatch = useDispatch();
   const { user, token } = useSelector(state => state.auth);
   const [loading, setLoading] = useState(false);
-  console.log('Profile Screen Stack: ', navigation.getParent?.());
+  //console.log('Profile Screen Stack: ', navigation.getParent?.());
 
   {
     !isGuest &&
@@ -112,7 +112,7 @@ const ProfileScreen = ({ navigation }) => {
         onPress: async () => {
           await StoreToken.removeToken(token);
           dispatch(logout());
-          navigation.navigate('Auth');
+          navigation.replace('Auth');
         },
       },
     ]);

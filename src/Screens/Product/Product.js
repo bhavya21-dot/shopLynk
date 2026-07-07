@@ -46,7 +46,26 @@ const Product = ({ navigation }) => {
             setLoading(false);
             return response.data;
           } catch (error) {
-            Alert.alert('Failure', 'Unable to fetch seeler products list');
+            if (
+              error.status === 404 &&
+              error.message === 'No data was found.'
+            ) {
+              setLoading(false);
+              return (
+                <View style={styles.emptyContainer}>
+                  <Text
+                    style={{
+                      fontSize: 16,
+                      fontWeight: '600',
+                      textAlign: 'center',
+                    }}
+                  >
+                    No Products Found
+                  </Text>
+                </View>
+              );
+            }
+            Alert.alert('Failure', 'Unable to fetch seller products list');
             console.log('Error fetching seller list: ', error);
             return;
           }
@@ -199,5 +218,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: METRICS.scale(40),
     marginTop: METRICS.verticalScale(60),
+  },
+  emptyContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });

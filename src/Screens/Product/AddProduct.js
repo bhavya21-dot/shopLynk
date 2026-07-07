@@ -43,6 +43,7 @@ const AddProduct = ({ navigation, route }) => {
   const [selectedCategory, setSelectedCategory] = useState(
     productForm.selectedCategory,
   );
+  console.log('Selected Category: ', productForm.selectedCategory.id);
   const selectedCategoryId = route.params?.chosenCategoryId;
   const [selectedSubCat, setSelectesSubCat] = useState(
     productForm.selectedSubCategory,
@@ -75,9 +76,10 @@ const AddProduct = ({ navigation, route }) => {
     }
     if (route.params?.chosenSubCat) {
       const chosenSubCat = route.params?.chosenSubCat?.name;
+      const chosenSubCatId = route.params?.chosenSubCat?.id;
       console.log('Received Sub Cat from Sub Cat screen: ', chosenSubCat);
       setSelectesSubCat(route.params?.chosenSubCat?.name);
-      dispatch(updateForm({ selectedSubCategory: chosenSubCat }));
+      dispatch(updateForm({ selectedSubCategory: chosenSubCatId }));
     }
     if (route.params?.id && route.params?.label) {
       const conditionObj = { id: route.params?.id, label: route.params?.label };
@@ -354,7 +356,7 @@ const AddProduct = ({ navigation, route }) => {
     formData.append('product_colors', JSON.stringify(variety));
     formData.append(
       'product_categories',
-      `{"master_category_id": "${productForm.selectedCategory}"}`,
+      `{"master_category_id": "${productForm.selectedCategory.id}"}`,
     );
 
     try {
@@ -524,6 +526,7 @@ const AddProduct = ({ navigation, route }) => {
                   placeholder="Set the price of the item"
                   value={productForm.price}
                   onChangeText={updateField('price')}
+                  keyboardType={CONSTANTS.KEYBOARD.NUMBER}
                 />
 
                 <RadioButton
@@ -565,7 +568,7 @@ const AddProduct = ({ navigation, route }) => {
                   label="Offer"
                   placeholder="Select the type of offer on this product"
                   value={offer.label}
-                  onPress={() => navigation.navigate('ProductOffers')}
+                  onPress={() => navigation.replace('ProductOffers')}
                 />
                 <PickerModal
                   visible={visible}
