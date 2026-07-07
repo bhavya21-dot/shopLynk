@@ -9,4 +9,4 @@ export { default as GlobalHeader } from './GlobalHeader';
 export { default as SectionsTabs } from './SectionsTabs';
 export { default as GradientIcon } from './GradientIcon';
 export { default as LoadingIndicator } from './LoadingIndicator';
-export { default as CalendarComp } from './Calendar';
+export { default as CalendarComp } from '../Modals/Calendar';

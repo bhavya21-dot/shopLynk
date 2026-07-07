@@ -11,12 +11,8 @@ import {
 } from 'react-native';
 import React, { useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
-import {
-  Header,
-  FormInput,
-  Button,
-  CalendarComp,
-} from '../../Components/Common';
+import { Header, FormInput, Button } from '../../Components/Common';
+import { CalendarComp } from '../../Components/Modals';
 import { RadioButton } from '../../Components/Product';
 import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
