@@ -11,7 +11,12 @@ import {
 } from 'react-native';
 import React, { useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
-import { Header, FormInput, Button } from '../../Components/Common';
+import {
+  Header,
+  FormInput,
+  Button,
+  CalendarComp,
+} from '../../Components/Common';
 import { RadioButton } from '../../Components/Product';
 import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
@@ -30,12 +35,17 @@ const UpdateProfile = ({ navigation }) => {
   const [name, setName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
   const [phone, setPhone] = useState(user?.contact_number || '');
-  const [dob, setDob] = useState(user?.dob || '2026-11-12');
+  const [dob, setDob] = useState(user?.dob || '');
+  console.log('DOB: ', dob);
   const [profilePhoto, setProfilePhoto] = useState(user?.profile_picture);
-  console.log('Profile Photo: ', profilePhoto);
-  console.log('Redux profile photo object: ', user?.profile_picture);
-
+  // console.log('Profile Photo: ', profilePhoto);
+  // console.log('Redux profile photo object: ', user?.profile_picture);
   const gender = user?.gender;
+  const [calendarVisible, setCalendarVisible] = useState(false);
+
+  const openCalendar = () => {
+    setCalendarVisible(true);
+  };
 
   const goBack = () => {
     navigation.goBack();
@@ -65,7 +75,27 @@ const UpdateProfile = ({ navigation }) => {
       });
   };
 
+  const isEmailValid = () => {
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    const cleanEmail = email.trim();
+
+    if (!cleanEmail) {
+      Alert.alert('Field Empty', 'Please fill in all the fields');
+      return;
+    }
+    if (!emailRegex.test(cleanEmail)) {
+      Alert.alert(
+        'Invalid email',
+        'Please enter a valid email (e.g. user@example.com)',
+      );
+      return;
+    }
+    setEmail(cleanEmail);
+  };
   const handleSave = async () => {
+    if (!isEmailValid()) {
+      return;
+    }
     const formData = new FormData();
 
     formData.append('name', name);
@@ -165,14 +195,32 @@ const UpdateProfile = ({ navigation }) => {
           contentContainerStyle={styles.scroll}
           showsVerticalScrollIndicator={false}
         >
-          <FormInput label="Name" value={name} onChangeText={setName} />
-          <FormInput label="Email ID" value={email} onChangeText={setEmail} />
+          <FormInput
+            label="Name"
+            value={name}
+            onChangeText={setName}
+            placeholder="Enter your name"
+          />
+          <FormInput
+            label="Email ID"
+            value={email}
+            onChangeText={setEmail}
+            placeholder="Enter your email ID"
+          />
           <FormInput
             label="Phone Number"
             value={phone}
             onChangeText={setPhone}
+            placeholder="Enter your phone number"
           />
-          <FormInput label="Date Of Birth" value={dob} onChangeText={setDob} />
+          <FormInput
+            label="Date Of Birth"
+            value={dob}
+            onChangeText={setDob}
+            isCalendar={true}
+            onCalendarPress={openCalendar}
+            placeholder="Enter you birthdate"
+          />
           <Text style={styles.label}>Gender</Text>
           <RadioButton
             option1="Male"
@@ -182,6 +230,16 @@ const UpdateProfile = ({ navigation }) => {
           />
           <Button text="Save" onPress={handleSave} />
         </ScrollView>
+        <CalendarComp
+          visible={calendarVisible}
+          onClose={() => setCalendarVisible(false)}
+          onSelect={day => {
+            if (day && day.dateString) {
+              setDob(day.dateString);
+              setCalendarVisible(false);
+            }
+          }}
+        />
       </KeyboardAvoidingView>
     </>
   );

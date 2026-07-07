@@ -144,7 +144,7 @@ const ProfileScreen = ({ navigation }) => {
   );
 
   const renderContent = () => {
-    if (isGuest) {
+    if (!isGuest) {
       return (
         <View style={styles.body}>
           <Image

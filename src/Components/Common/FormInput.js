@@ -7,8 +7,10 @@ import {
 } from 'react-native';
 import React from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import FontAwesome from 'react-native-vector-icons/FontAwesome6';
 import { Dropdown } from 'react-native-element-dropdown';
 import { COLORS, METRICS } from '../../Config/AppStyling';
+import { GradientIcon } from '../Common';
 
 const FormInput = ({
   value,
@@ -20,6 +22,8 @@ const FormInput = ({
   passwordVisible,
   setPasswordVisible,
   isPassword = false,
+  isCalendar = false,
+  onCalendarPress,
   isDropdown = false,
   dropdownData = [],
   ...props
@@ -77,6 +81,15 @@ const FormInput = ({
               name={passwordVisible ? 'eye-outline' : 'eye-off-outline'}
               size={METRICS.moderateScale(20)}
               color={COLORS.BLACK_LIGHT}
+            />
+          </TouchableOpacity>
+        )}
+        {isCalendar && (
+          <TouchableOpacity onPress={onCalendarPress}>
+            <GradientIcon
+              name="calendar-days"
+              Library={FontAwesome}
+              size={20}
             />
           </TouchableOpacity>
         )}
