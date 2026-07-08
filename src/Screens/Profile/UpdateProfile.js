@@ -32,8 +32,8 @@ const UpdateProfile = ({ navigation }) => {
   const [name, setName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
   const [phone, setPhone] = useState(user?.contact_number || '');
-  const [dob, setDob] = useState(user?.dob || '');
-  console.log('DOB: ', dob);
+  const [birthdate, setBirthdate] = useState(user?.birthdate || '');
+  console.log('birthdate: ', birthdate);
   const [profilePhoto, setProfilePhoto] = useState(user?.profile_picture);
   // console.log('Profile Photo: ', profilePhoto);
   // console.log('Redux profile photo object: ', user?.profile_picture);
@@ -72,32 +72,34 @@ const UpdateProfile = ({ navigation }) => {
       });
   };
 
-  const isEmailValid = () => {
-    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    const cleanEmail = email.trim();
+  // const isEmailValid = () => {
+  //   // TODO: Change the email Regex
+  //   const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  //   const cleanEmail = email.trim();
 
-    if (!cleanEmail) {
-      Alert.alert('Field Empty', 'Please fill in all the fields');
-      return;
-    }
-    if (!emailRegex.test(cleanEmail)) {
-      Alert.alert(
-        'Invalid email',
-        'Please enter a valid email (e.g. user@example.com)',
-      );
-      return;
-    }
-    setEmail(cleanEmail);
-  };
+  //   if (!cleanEmail) {
+  //     Alert.alert('Field Empty', 'Please fill in all the fields');
+  //     return;
+  //   }
+  //   if (!emailRegex.test(cleanEmail)) {
+  //     Alert.alert(
+  //       'Invalid email',
+  //       'Please enter a valid email (e.g. user@example.com)',
+  //     );
+  //     return;
+  //   }
+  //   setEmail(cleanEmail);
+  // };
   const handleSave = async () => {
-    if (!isEmailValid()) {
-      return;
-    }
+    // if (!isEmailValid()) {
+    //   Alert.alert('Failure', 'Invalid Email');
+    //   return;
+    // }
     const formData = new FormData();
 
     formData.append('name', name);
     formData.append('contact_number', phone);
-    formData.append('birthdate', dob);
+    formData.append('birthdate', birthdate);
     formData.append('gender', gender);
     formData.append('is_new_phone', 1);
     formData.append('country_code', +91);
@@ -212,8 +214,8 @@ const UpdateProfile = ({ navigation }) => {
           />
           <FormInput
             label="Date Of Birth"
-            value={dob}
-            onChangeText={setDob}
+            value={birthdate}
+            onChangeText={setBirthdate}
             isCalendar={true}
             onCalendarPress={openCalendar}
             placeholder="Enter you birthdate"
@@ -232,7 +234,8 @@ const UpdateProfile = ({ navigation }) => {
           onClose={() => setCalendarVisible(false)}
           onSelect={day => {
             if (day && day.dateString) {
-              setDob(day.dateString);
+              setBirthdate(day.dateString);
+              console.log('Day String: ', day.dateString);
               setCalendarVisible(false);
             }
           }}

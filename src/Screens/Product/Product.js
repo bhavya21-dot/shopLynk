@@ -121,7 +121,7 @@ const Product = ({ navigation }) => {
               <View
                 style={{
                   width: METRICS.moderateScale(TARGET_CARD_WIDTH),
-                  height: METRICS.moderateScale(TARGET_CARD_WIDTH),
+                  height: METRICS.moderateScale(TARGET_CARD_WIDTH + 30),
                 }}
               >
                 <ProductCard

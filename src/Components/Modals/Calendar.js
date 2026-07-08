@@ -1,4 +1,11 @@
-import { StyleSheet, Text, TouchableOpacity, View, Modal } from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  Modal,
+  ScrollView,
+} from 'react-native';
 import React, { useState } from 'react';
 import { Calendar, CalendarList } from 'react-native-calendars';
 import Entypo from 'react-native-vector-icons/Entypo';
@@ -9,12 +16,23 @@ const CalendarComp = ({ visible, onClose, onSelect }) => {
   const today = todayDate();
   console.log('Today Date: ', today);
   const [selectedDate, setSelectedDate] = useState(today);
-  const currentMonth = today.substring(0, 7);
+  const [currentMonth, setCurrentMonth] = useState(today.substring(0, 7));
+  const [showYearPicker, setShowYearPicker] = useState(false);
 
   const handleSelect = () => {
     if (selectedDate) {
       onSelect({ dateString: selectedDate });
     }
+  };
+
+  const currentYear = new Date().getFullYear();
+  const years = Array.from({ length: 50 }, (_, i) => currentYear - i);
+
+  const handleYearSelect = year => {
+    const monthPart = currentMonth.slice(5, 7) || '01';
+    const nextMonth = `${year}-${monthPart}`;
+    setCurrentMonth(nextMonth);
+    setShowYearPicker(false);
   };
   return (
     <Modal
@@ -25,47 +43,104 @@ const CalendarComp = ({ visible, onClose, onSelect }) => {
     >
       <View style={styles.modalOverlay}>
         <View style={styles.container}>
-          <Calendar
-            maxDate={today}
-            current={today}
-            onDayPress={day => setSelectedDate(day.dateString)}
-            hideExtraDays={true}
-            enableSwipeMonths={true}
-            markedDates={{
-              [selectedDate]: {
-                selected: true,
-                selectedColor: COLORS.BLACK,
-                selectedTextColor: COLORS.WHITE,
-              },
-            }}
-            theme={{
-              backgroundColor: COLORS.WHITE,
-              calendarBackground: COLORS.BG_GRADIENT_2,
-              textSectionTitleColor: COLORS.TITLE,
-              selectedDayBackgroundColor: COLORS.WHITE,
-              selectedDayTextColor: COLORS.WHITE,
-              monthTextColor: COLORS.BLACK,
-              textMonthFontSize: 16,
-            }}
-            renderArrow={direction => (
-              <Entypo
-                name={
-                  direction === 'left'
-                    ? 'chevron-thin-left'
-                    : 'chevron-thin-right'
+          {showYearPicker ? (
+            <View style={styles.yearPickerContainer}>
+              <Text style={styles.yearPickerTitle}>Select Year</Text>
+              <ScrollView
+                contentContainerStyle={styles.yearGrid}
+                showsVerticalScrollIndicator={false}
+              >
+                {years.map(year => (
+                  <TouchableOpacity
+                    key={year}
+                    style={styles.yearButton}
+                    onPress={() => handleYearSelect(year)}
+                  >
+                    <Text style={styles.yearText}>{year}</Text>
+                  </TouchableOpacity>
+                ))}
+              </ScrollView>
+              <TouchableOpacity
+                style={styles.closeYearBtn}
+                onPress={() => setShowYearPicker(false)}
+              >
+                <Text style={styles.cancelText}>Back to Calendar</Text>
+              </TouchableOpacity>
+            </View>
+          ) : (
+            <>
+              <Calendar
+                maxDate={today}
+                current={currentMonth}
+                onDayPress={day => setSelectedDate(day.dateString)}
+                hideExtraDays={true}
+                enableSwipeMonths={true}
+                onMonthChange={month =>
+                  setCurrentMonth(month.dateString.slice(0, 7))
                 }
-                color={COLORS.BLACK}
+                renderHeader={date => {
+                  const month = date.toString('MMMM');
+                  console.log('Month: ', month);
+                  const year = date.getFullYear();
+                  const formattedMonth = `${month} ${year}`;
+                  console.log('Formatted Month: ', formattedMonth);
+                  return (
+                    <TouchableOpacity
+                      style={styles.headerTrigger}
+                      onPress={() => setShowYearPicker(true)}
+                    >
+                      <Text style={styles.headerText}>{formattedMonth}</Text>
+                      <Entypo
+                        name="chevron-small-down"
+                        size={18}
+                        color={COLORS.BLACK}
+                      />
+                    </TouchableOpacity>
+                  );
+                }}
+                hideArrows={false}
+                disableArrowLeft={false}
+                disableArrowRight={false}
+                markedDates={{
+                  [selectedDate]: {
+                    selected: true,
+                    selectedColor: COLORS.BLACK,
+                    selectedTextColor: COLORS.WHITE,
+                  },
+                }}
+                theme={{
+                  backgroundColor: COLORS.WHITE,
+                  calendarBackground: COLORS.BG_GRADIENT_2,
+                  textSectionTitleColor: COLORS.TITLE,
+                  selectedDayBackgroundColor: COLORS.WHITE,
+                  selectedDayTextColor: COLORS.WHITE,
+                  monthTextColor: COLORS.BLACK,
+                  textMonthFontSize: 16,
+                }}
+                renderArrow={direction => (
+                  <Entypo
+                    name={
+                      direction === 'left'
+                        ? 'chevron-thin-left'
+                        : 'chevron-thin-right'
+                    }
+                    color={COLORS.BLACK}
+                  />
+                )}
               />
-            )}
-          />
-          <View style={styles.buttonRow}>
-            <TouchableOpacity style={styles.cancelBtn} onPress={onClose}>
-              <Text style={styles.cancelText}>Cancel</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.selectBtn} onPress={handleSelect}>
-              <Text style={styles.selectText}>Select</Text>
-            </TouchableOpacity>
-          </View>
+              <View style={styles.buttonRow}>
+                <TouchableOpacity style={styles.cancelBtn} onPress={onClose}>
+                  <Text style={styles.cancelText}>Cancel</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.selectBtn}
+                  onPress={handleSelect}
+                >
+                  <Text style={styles.selectText}>Select</Text>
+                </TouchableOpacity>
+              </View>
+            </>
+          )}
         </View>
       </View>
     </Modal>
@@ -112,6 +187,50 @@ const styles = StyleSheet.create({
     color: COLORS.RED,
   },
   selectText: {
+    fontWeight: '600',
+    color: COLORS.BLACK,
+  },
+  yearPickerContainer: {
+    height: METRICS.verticalScale(340),
+    alignItems: 'center',
+    padding: METRICS.moderateScale(10),
+  },
+  yearPickerTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: METRICS.verticalScale(15),
+    color: COLORS.BLACK,
+  },
+  yearButton: {
+    width: METRICS.scale(70),
+    paddingVertical: METRICS.verticalScale(10),
+    alignItems: 'center',
+    backgroundColor: 'rgba(0,0,0,0.05)',
+    borderRadius: 8,
+  },
+  yearText: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: COLORS.BLACK,
+  },
+  yearGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: METRICS.scale(10),
+  },
+  closeYearBtn: {
+    marginTop: METRICS.verticalScale(15),
+    padding: METRICS.verticalScale(10),
+  },
+  headerTrigger: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingVertical: 5,
+  },
+  headerText: {
+    fontSize: 16,
     fontWeight: '600',
     color: COLORS.BLACK,
   },

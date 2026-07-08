@@ -9,7 +9,7 @@ const initialState = {
     phone: '',
     gender: '',
     balance: '',
-    dob: '',
+    birthdate: '',
     profile_picture: null,
   },
   token: null,
