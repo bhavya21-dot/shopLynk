@@ -14,7 +14,7 @@ const ProductCard = ({
   favouriteCount = 10,
 }) => {
   const IMAGE_URI = `${VARIABLES.BASE_URL}upload/product_cover/`;
-  console.log('Home Uri: ', IMAGE_URI);
+  //console.log('Home Uri: ', IMAGE_URI);
   return (
     <TouchableOpacity
       activeOpacity={0.9}
@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   timerPill: {
-    backgroundColor: COLORS.SUBTITLE,
+    backgroundColor: COLORS.OPAC_SUBTITILE,
     paddingVertical: METRICS.verticalScale(5),
     alignItems: 'center',
     justifyContent: 'center',

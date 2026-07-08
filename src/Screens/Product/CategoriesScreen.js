@@ -12,7 +12,7 @@ import { withGradientBG } from '../../Components/HOC';
 import { Header } from '../../Components/Common';
 import { METRICS } from '../../Config/AppStyling/Metrics';
 import { CATEGORIES_DATA } from '../../Data/CATEGORY_DATA';
-import { authService } from '../../Helpers';
+import { apiService } from '../../Helpers';
 import { VARIABLES } from '../../Config/Variables';
 import { COLORS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
@@ -50,7 +50,7 @@ const CategoriesScreen = ({ navigation, route }) => {
       try {
         const formData = new FormData();
         formData.append('category_id', 0);
-        const response = await authService.fetchCategories(formData);
+        const response = await apiService.fetchCategories(formData);
         console.log('Response for master category: ', response?.Category);
         const categoryArray = response?.Category || [];
 

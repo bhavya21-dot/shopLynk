@@ -24,7 +24,7 @@ import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { SETTINGS_DUMMY_DATA } from '../../Data/AddProductSettingsData';
 import { useDispatch, useSelector } from 'react-redux';
 import { resetForm, updateForm } from '../../Redux/Slices/productSlice';
-import { authService } from '../../Helpers';
+import { apiService } from '../../Helpers';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { PickerModal } from '../../Components/Modals';
 import { CONSTANTS } from '../../Config/Constants';
@@ -360,7 +360,7 @@ const AddProduct = ({ navigation, route }) => {
     );
 
     try {
-      const response = await authService.addProduct(formData, token);
+      const response = await apiService.addProduct(formData, token);
       if (response) {
         Alert.alert(
           'Submitted',

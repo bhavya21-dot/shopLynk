@@ -17,7 +17,7 @@ import { Button, GradientIcon, Footer, Divider } from '../../Components/Common';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { VARIABLES } from '../../Config/Variables';
 import { app_logos } from '../../Assets/Icons';
-import { googleAuth, authService, StoreToken } from '../../Helpers';
+import { googleAuth, apiService, StoreToken } from '../../Helpers';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   setAuthData,
@@ -58,7 +58,7 @@ const LoginScreen = ({ navigation }) => {
       formData.append('social_id', user.id);
       formData.append('login_type', '3');
 
-      const response = await authService.socialLogin(formData);
+      const response = await apiService.socialLogin(formData);
       Alert.alert('Success', 'You have been logged in socially using Google');
       dispatch(setAuthData({ token: response.token }));
       navigation.replace('Main');
@@ -85,7 +85,7 @@ const LoginScreen = ({ navigation }) => {
     loginFormData.append('password', password);
 
     try {
-      const response = await authService.login(loginFormData);
+      const response = await apiService.login(loginFormData);
       if (rememberMe === true) {
         await StoreToken.saveToken(response.token);
       }

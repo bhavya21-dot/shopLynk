@@ -7,7 +7,7 @@ import {
   ScrollView,
 } from 'react-native';
 import React, { useState } from 'react';
-import { Calendar, CalendarList } from 'react-native-calendars';
+import { Calendar } from 'react-native-calendars';
 import Entypo from 'react-native-vector-icons/Entypo';
 import { todayDate } from '../../Helpers';
 import { COLORS, METRICS } from '../../Config/AppStyling';

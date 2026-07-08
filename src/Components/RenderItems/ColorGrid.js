@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import React, { useEffect, useState } from 'react';
-import { authService } from '../../Helpers';
+import { apiService } from '../../Helpers';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 
 const ColorGrid = ({ selectedColorId, onSelectColor }) => {
@@ -9,7 +9,7 @@ const ColorGrid = ({ selectedColorId, onSelectColor }) => {
   useEffect(() => {
     const fetchColors = async () => {
       try {
-        const response = await authService.fetchMasterDetails();
+        const response = await apiService.fetchMasterDetails();
         //console.log('Colors from API: ', response.Master.product_color);
         const receivedColors = response.Master.product_color;
         setColors(receivedColors);

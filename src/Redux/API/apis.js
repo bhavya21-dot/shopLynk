@@ -30,15 +30,6 @@ apiClient.interceptors.request.use(config => {
   return config;
 });
 
-export const setAuthToken = token => {
-  if (token) {
-    apiClient.defaults.headers.common['x-access-token'] = token;
-    console.log('Token: ', token);
-  } else {
-    delete apiClient.defaults.headers.common['x-access-token'];
-  }
-};
-
 export default apiClient;
 
 export const APIs = {

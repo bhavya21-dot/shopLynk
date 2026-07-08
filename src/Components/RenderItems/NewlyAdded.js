@@ -6,7 +6,7 @@ import { VARIABLES } from '../../Config/Variables';
 
 const NewlyAdded = ({ item, isOutOfStock = true }) => {
   const IMAGE_URI = `${VARIABLES.BASE_URL}upload/product_cover/`;
-  console.log('Newly Added: ', IMAGE_URI);
+  //console.log('Newly Added: ', IMAGE_URI);
   return (
     <TouchableOpacity activeOpacity={0.9} style={styles.container}>
       <Image
@@ -60,10 +60,10 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     borderWidth: 1,
     borderColor: COLORS.RED_DARK_20,
-    shadowColor: COLORS.BLACK,
-    shadowOpacity: 0.03,
+    shadowColor: COLORS.SHADOW,
+    shadowOpacity: 0.1,
     shadowOffset: { width: 0, height: 4 },
-    shadowRadius: 8,
+    shadowRadius: 2,
     elevation: 2,
   },
   image: {

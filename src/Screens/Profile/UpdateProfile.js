@@ -18,7 +18,7 @@ import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateProfile } from '../../Redux/Slices/authSlice';
-import { authService } from '../../Helpers';
+import { apiService } from '../../Helpers';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { VARIABLES } from '../../Config/Variables';
 import ImageCropPicker from 'react-native-image-crop-picker';
@@ -114,7 +114,7 @@ const UpdateProfile = ({ navigation }) => {
     formData.append('profile_picture', profilePhoto);
 
     try {
-      const response = await authService.updateProfileDetails(formData, token);
+      const response = await apiService.updateProfileDetails(formData, token);
       if (response && response.user) {
         console.log('Response for Edit Profile: ', response.user);
         dispatch(updateProfile(response.user));

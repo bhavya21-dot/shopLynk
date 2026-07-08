@@ -1,6 +1,6 @@
-import apiClient, { APIs, setAuthToken } from '../Redux/API/apis';
+import apiClient, { APIs } from '../Redux/API/apis';
 
-export const authService = {
+export const apiService = {
   register: async formData => {
     try {
       const response = await apiClient.post(APIs.REGISTER, formData, {
@@ -16,8 +16,11 @@ export const authService = {
 
   sendOTP: async (formData, token) => {
     try {
-      setAuthToken(token);
-      const response = await apiClient.post(APIs.SEND_OTP, formData);
+      const response = await apiClient.post(APIs.SEND_OTP, formData, {
+        headers: {
+          'x-access-token': token,
+        },
+      });
       return response.data;
     } catch (error) {
       throw error.response ? error.response.data : error;

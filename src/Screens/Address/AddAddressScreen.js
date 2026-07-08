@@ -14,7 +14,7 @@ import MapView, { Marker } from 'react-native-maps';
 import { METRICS, COLORS } from '../../Config/AppStyling';
 import { addAddress, updateAddress } from '../../Redux/Slices/addressSlice';
 import { useDispatch, useSelector } from 'react-redux';
-import { authService } from '../../Helpers';
+import { apiService } from '../../Helpers';
 import { CONSTANTS } from '../../Config/Constants';
 
 const AddAddressScreen = ({ navigation, route }) => {
@@ -99,7 +99,7 @@ const AddAddressScreen = ({ navigation, route }) => {
 
     try {
       if (isEditing) {
-        const response = await authService.editAddress(formData, token);
+        const response = await apiService.editAddress(formData, token);
         if (response) {
           dispatch(
             updateAddress({
@@ -120,7 +120,7 @@ const AddAddressScreen = ({ navigation, route }) => {
           navigation.goBack();
         }
       } else {
-        const response = await authService.addAddress(formData, token);
+        const response = await apiService.addAddress(formData, token);
         if (response) {
           dispatch(
             addAddress({

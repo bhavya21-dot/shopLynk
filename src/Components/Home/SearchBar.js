@@ -17,20 +17,20 @@ const SearchBar = ({ search, setSearch, onFilter }) => {
         <TextInput
           style={styles.searchInput}
           placeholder="Search Products..."
-          placeholderTextColor={COLORS.PLACEHOLDER}
+          placeholderTextColor={COLORS.BLACK}
           value={search}
           onChangeText={setSearch}
         />
 
-        {search.length > 0 && (
-          <TouchableOpacity onPress={() => setSearch('')}>
-            <Icon
-              name="close-outline"
-              size={METRICS.moderateScale(18)}
-              color={COLORS.PLACEHOLDER}
-            />
-          </TouchableOpacity>
-        )}
+        {/* {search.length > 0 && ( */}
+        <TouchableOpacity onPress={() => setSearch('')}>
+          <Icon
+            name="close-outline"
+            size={METRICS.moderateScale(20)}
+            color={COLORS.ICON_BLACK}
+          />
+        </TouchableOpacity>
+        {/* )} */}
       </View>
       <TouchableOpacity
         style={styles.filterBtn}
@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     height: METRICS.verticalScale(48),
-    backgroundColor: COLORS.GRAY_250,
+    backgroundColor: '#42424221',
     borderRadius: METRICS.moderateScale(14),
     alignItems: 'center',
     paddingHorizontal: METRICS.scale(16),

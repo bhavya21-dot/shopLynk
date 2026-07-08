@@ -9,7 +9,7 @@ import {
 import React, { useEffect, useState } from 'react';
 import { Button, Header } from '../../Components/Common';
 import { withGradientBG } from '../../Components/HOC';
-import { authService } from '../../Helpers';
+import { apiService } from '../../Helpers';
 import { METRICS, COLORS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 
@@ -20,7 +20,7 @@ const ProductOffers = ({ navigation }) => {
   useEffect(() => {
     const fetchOffers = async () => {
       try {
-        const response = await authService.fetchMasterDetails();
+        const response = await apiService.fetchMasterDetails();
         console.log(
           'Response from master API: ',
           response.Master.product_discount,

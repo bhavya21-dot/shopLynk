@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import LinearGradient from 'react-native-linear-gradient';
-import { authService } from '../../Helpers';
+import { apiService } from '../../Helpers';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 
 const SizeSelector = ({ selectedSize, onSizeChange }) => {
@@ -18,7 +18,7 @@ const SizeSelector = ({ selectedSize, onSizeChange }) => {
   useEffect(() => {
     const fetchSize = async () => {
       try {
-        const response = await authService.fetchMasterDetails();
+        const response = await apiService.fetchMasterDetails();
         //console.log('Colors from API: ', response.Master.product_size);
         const receivedSizes = response.Master.product_size;
         setSizes(receivedSizes);

@@ -16,31 +16,14 @@ import ProductCard from '../../Components/RenderItems/ProductCard';
 import NewlyAdded from '../../Components/RenderItems/NewlyAdded';
 import { app_logos } from '../../Assets/Icons';
 import { COLORS, METRICS } from '../../Config/AppStyling';
-import { authService } from '../../Helpers';
+import { apiService } from '../../Helpers';
 import { useSelector, useDispatch } from 'react-redux';
 import { logout, setGuest } from '../../Redux/Slices/authSlice';
 import { VARIABLES } from '../../Config/Variables';
 
-const CATEGORIES = [
-  { id: '1', name: 'All', icon: 'apps-outline', type: 'ion' },
-  {
-    id: '2',
-    name: 'Apparel &\nAccessories',
-    icon: 'shirt',
-    type: 'ion',
-  },
-  {
-    id: '3',
-    name: 'Arts, Crafts\n& Sewing',
-    icon: 'brush',
-    type: 'ion',
-  },
-  { id: '4', name: 'Automotive', icon: 'car', type: 'ion' },
-];
-
 const HomeScreen = ({ navigation }) => {
   const isGuest = useSelector(state => state.auth.isGuest);
-  console.log('isGuest on Home: ', isGuest);
+  //console.log('isGuest on Home: ', isGuest);
   const dispatch = useDispatch();
   const { token } = useSelector(state => state.auth);
   console.log('Token in Home Screen: ', token);
@@ -50,7 +33,7 @@ const HomeScreen = ({ navigation }) => {
   const [loading, setLoading] = useState(false);
   //console.log('Home Screen Stack: ', navigation.getParent?.());
   const [categories, setCategories] = useState([]);
-  console.log('Categories on HomeScreen: ', categories);
+  //console.log('Categories on HomeScreen: ', categories);
 
   const handleLogin = () => {
     navigation.replace('Auth');
@@ -67,14 +50,11 @@ const HomeScreen = ({ navigation }) => {
 
             formData.append('category_ids', '0');
 
-            const response = await authService.fetchHomeProducts(
+            const response = await apiService.fetchHomeProducts(
               formData,
               token,
             );
-            // console.log(
-            //   'Response for Home Products: ',
-            //   response.home.trending_products,
-            // );
+            console.log('Response for Home Products: ', response);
             const trending = response.home.trending_products;
             setTrendingProducts(trending);
 
@@ -103,7 +83,7 @@ const HomeScreen = ({ navigation }) => {
         try {
           const formData = new FormData();
           formData.append('category_id', 0);
-          const response = await authService.fetchCategories(formData);
+          const response = await apiService.fetchCategories(formData);
           console.log('Response for master category: ', response?.Category);
           const categoryArray = response?.Category || [];
 
@@ -186,30 +166,34 @@ const HomeScreen = ({ navigation }) => {
   return loading ? (
     <LoadingIndicator size="large" />
   ) : (
-    <ScrollView
-      contentContainerStyle={styles.container}
-      showsVerticalScrollIndicator={false}
-      bounces={!isGuest}
-    >
-      <HomeHeader isGuest={isGuest} />
-      <SearchBar
-        search={search}
-        setSearch={setSearch}
-        onFilter={() => navigation.navigate('Filter')}
-      />
-      <HomeTitle titleText="Categories" />
-      <View style={styles.listWrapper}>
-        <FlatList
-          data={categories}
-          keyExtractor={item => item.id}
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          renderItem={({ item }) => <CategoryPills item={item} />}
-          contentContainerStyle={styles.contentContainerStyle}
+    <>
+      <View style={styles.headerContainer}>
+        <HomeHeader isGuest={isGuest} />
+        <SearchBar
+          search={search}
+          setSearch={setSearch}
+          onFilter={() => navigation.navigate('Filter')}
         />
       </View>
-      {renderGuestPlaceholder()}
-    </ScrollView>
+      <ScrollView
+        contentContainerStyle={styles.container}
+        showsVerticalScrollIndicator={false}
+        bounces={!isGuest}
+      >
+        <HomeTitle titleText="Categories" />
+        <View style={styles.listWrapper}>
+          <FlatList
+            data={categories}
+            keyExtractor={item => item.id}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            renderItem={({ item }) => <CategoryPills item={item} />}
+            contentContainerStyle={styles.contentContainerStyle}
+          />
+        </View>
+        {renderGuestPlaceholder()}
+      </ScrollView>
+    </>
   );
 };
 
@@ -293,5 +277,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: METRICS.moderateScale(23),
+  },
+  headerContainer: {
+    paddingHorizontal: 20,
   },
 });

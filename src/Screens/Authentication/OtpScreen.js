@@ -2,7 +2,7 @@ import { Alert, StyleSheet } from 'react-native';
 import React from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import { OtpStep } from './ForgotPassword';
-import { authService } from '../../Helpers';
+import { apiService } from '../../Helpers';
 import { useSelector, useDispatch } from 'react-redux';
 import { updateProfile } from '../../Redux/Slices/authSlice';
 import { CONSTANTS } from '../../Config/Constants';
@@ -32,7 +32,7 @@ const OtpScreen = ({ navigation, route }) => {
     otpFormData.append('otp_code', '0000');
 
     try {
-      const response = await authService.verifyOTP(
+      const response = await apiService.verifyOTP(
         otpFormData,
         userToken ? userToken : token,
       );
@@ -48,7 +48,7 @@ const OtpScreen = ({ navigation, route }) => {
             formData.append('social_id', userData.id);
             formData.append('login_type', '3');
 
-            const response = await authService.socialLogin(formData);
+            const response = await apiService.socialLogin(formData);
             Alert.alert(
               'Success',
               'You have been registered socially using Google',

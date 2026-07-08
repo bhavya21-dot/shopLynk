@@ -15,7 +15,7 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import LinearGradient from 'react-native-linear-gradient';
 import { useSelector, useDispatch } from 'react-redux';
 import { updateProfile, setGuest } from '../../Redux/Slices/authSlice';
-import { authService, StoreToken } from '../../Helpers';
+import { apiService, StoreToken } from '../../Helpers';
 import {
   Button,
   GradientIcon,
@@ -78,7 +78,7 @@ const ProfileScreen = ({ navigation }) => {
             return;
           }
           try {
-            const response = await authService.getProfileDetails(token);
+            const response = await apiService.getProfileDetails(token);
             if (response && response.user && isMounted) {
               dispatch(updateProfile(response.user));
               console.log('User in Redux: ', user);
@@ -120,7 +120,7 @@ const ProfileScreen = ({ navigation }) => {
 
   const handleDelete = async () => {
     try {
-      const result = await authService.deleteUser(token);
+      const result = await apiService.deleteUser(token);
       Alert.alert('Deleted', 'Your account has been deleted');
       await StoreToken.removeToken(token);
       dispatch(logout());
@@ -376,9 +376,9 @@ const styles = StyleSheet.create({
     borderColor: COLORS.RED_DARK_20,
     marginBottom: METRICS.verticalScale(20),
     shadowColor: COLORS.GRADIENT_2,
-    shadowOpacity: 0.04,
+    shadowOpacity: 0.3,
     shadowOffset: { width: 0, height: 4 },
-    shadowRadius: 10,
+    shadowRadius: 12,
     elevation: 2,
   },
   balanceRow: {
@@ -411,6 +411,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'space-around',
     width: '100%',
+    gap: METRICS.scale(12),
   },
   pill: {
     width: METRICS.PROFILE_PILL_WIDTH,
@@ -420,10 +421,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.RED_DARK_20,
     marginBottom: METRICS.verticalScale(16),
-    overflow: 'hidden',
     shadowColor: COLORS.GRADIENT_2,
-    shadowOpacity: 0.08,
-    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.3,
+    shadowOffset: { width: 0, height: 4 },
     shadowRadius: 12,
     elevation: 1,
   },
@@ -447,7 +447,6 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   emptyImage: {
-    //TODO: Implement flexbox layout instead of hardcoded pixels
     width: METRICS.scale(330),
     height: METRICS.verticalScale(300),
   },

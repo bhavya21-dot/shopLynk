@@ -14,7 +14,7 @@ import { withGradientBG } from '../../Components/HOC';
 import { ProductCard } from '../../Components/RenderItems';
 import { METRICS, COLORS } from '../../Config/AppStyling';
 import Icon from 'react-native-vector-icons/Ionicons';
-import { authService } from '../../Helpers';
+import { apiService } from '../../Helpers';
 import { useSelector, useDispatch } from 'react-redux';
 import { app_logos } from '../../Assets/Icons';
 import { setGuest } from '../../Redux/Slices/authSlice';
@@ -37,7 +37,7 @@ const Product = ({ navigation }) => {
 
             formData.append('product_type', '0');
             formData.append('page', '1');
-            const response = await authService.fetchSellerProducts(
+            const response = await apiService.fetchSellerProducts(
               formData,
               token,
             );
@@ -177,16 +177,15 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: METRICS.verticalScale(80),
     right: METRICS.scale(30),
-    backgroundColor: COLORS.WHITE,
     height: METRICS.scale(50),
     width: METRICS.scale(50),
+    borderColor: COLORS.RED_DARK,
     borderRadius: METRICS.scale(25),
-    shadowColor: COLORS.BLACK,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.8,
-    shadowRadius: 25,
+    shadowColor: COLORS.SHADOW,
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.3,
+    shadowRadius: 5,
     elevation: 4,
-    overflow: 'hidden',
   },
   btnGradient: {
     width: METRICS.scale(50),

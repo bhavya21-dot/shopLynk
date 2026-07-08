@@ -2,7 +2,7 @@ import { Alert, StyleSheet, View } from 'react-native';
 import React, { useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import { Header, FormInput, Button } from '../../Components/Common';
-import { authService } from '../../Helpers';
+import { apiService } from '../../Helpers';
 import { METRICS } from '../../Config/AppStyling';
 import { useSelector } from 'react-redux';
 import { CONSTANTS } from '../../Config/Constants';
@@ -35,7 +35,7 @@ const PhoneNumberScreen = ({ navigation, route }) => {
     phoneFormData.append('contact_number', contactNumber.trim());
 
     try {
-      const response = await authService.sendOTP(phoneFormData, userToken);
+      const response = await apiService.sendOTP(phoneFormData, userToken);
       Alert.alert('OTP Sent');
       navigation.navigate('OTP', {
         countryCode: countryCode.trim(),

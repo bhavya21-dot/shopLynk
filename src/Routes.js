@@ -26,7 +26,7 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { setAuthData } from './Redux/Slices/authSlice';
 import { StoreToken } from './Helpers';
-import { authService } from './Helpers';
+import { apiService } from './Helpers';
 import { setAddresses } from './Redux/Slices/addressSlice';
 import { Alert } from 'react-native';
 import { LoadingIndicator } from './Components/Common';
@@ -95,7 +95,7 @@ const Routes = () => {
           );
 
           try {
-            const response = await authService.getUserAddress(savedToken);
+            const response = await apiService.getUserAddress(savedToken);
             console.log('');
             const addressData = response?.user_address || response || [];
             console.log('Address Data: ', addressData);

@@ -16,7 +16,7 @@ import {
   deleteAddress,
   selectDefaultAddress,
 } from '../../Redux/Slices/addressSlice';
-import { authService } from '../../Helpers';
+import { apiService } from '../../Helpers';
 import { METRICS, COLORS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 
@@ -43,7 +43,7 @@ const ManageAddressScreen = ({ navigation }) => {
       const formData = new FormData();
 
       formData.append('address_id', id);
-      const response = await authService.setAddressAsDefault(formData, token);
+      const response = await apiService.setAddressAsDefault(formData, token);
       dispatch(selectDefaultAddress(id));
       return response.data;
     } catch (error) {
@@ -70,7 +70,7 @@ const ManageAddressScreen = ({ navigation }) => {
               const formData = new FormData();
               formData.append('address_id', id);
 
-              const response = await authService.deleteAddress(formData, token);
+              const response = await apiService.deleteAddress(formData, token);
               if (response) {
                 dispatch(deleteAddress(selectedAddressId));
                 setLoading(true);

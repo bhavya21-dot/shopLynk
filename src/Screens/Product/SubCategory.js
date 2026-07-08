@@ -7,7 +7,7 @@ import {
   Alert,
 } from 'react-native';
 import React, { useEffect, useState } from 'react';
-import { authService } from '../../Helpers';
+import { apiService } from '../../Helpers';
 import { Header, Button, LoadingIndicator } from '../../Components/Common/';
 import { withGradientBG } from '../../Components/HOC';
 import LinearGradient from 'react-native-linear-gradient';
@@ -39,7 +39,7 @@ const SubCategory = ({ navigation, route }) => {
         const formData = new FormData();
         formData.append('category_id', categoryId);
 
-        const response = await authService.fetchCategories(formData);
+        const response = await apiService.fetchCategories(formData);
         const subCategories = response?.Category || response?.data;
 
         console.log(

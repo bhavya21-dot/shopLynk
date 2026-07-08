@@ -20,7 +20,7 @@ import {
   Footer,
   Button,
 } from '../../Components/Common';
-import { googleAuth, authService } from '../../Helpers';
+import { googleAuth, apiService } from '../../Helpers';
 import { useDispatch, useSelector } from 'react-redux';
 import { setAuthData, setGuest } from '../../Redux/Slices/authSlice';
 import ImageCropPicker from 'react-native-image-crop-picker';
@@ -152,7 +152,7 @@ const SignUpScreen = ({ navigation }) => {
     signupFormdata.append('gender', genderId);
 
     try {
-      const response = await authService.register(signupFormdata);
+      const response = await apiService.register(signupFormdata);
 
       if (response && response.token) {
         Alert.alert(
@@ -186,7 +186,7 @@ const SignUpScreen = ({ navigation }) => {
       formData.append('social_id', user.id);
       formData.append('login_type', '3');
 
-      const response = await authService.socialLogin(formData);
+      const response = await apiService.socialLogin(formData);
       Alert.alert('Success', 'You have been registered socially using Google');
       console.log('SignUp Response: ', response);
       console.log('SuignUp Response Token: ', response.token);

@@ -14,7 +14,7 @@ import { withGradientBG } from '../../Components/HOC';
 import Icon from 'react-native-vector-icons/Ionicons';
 import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { Button } from '../../Components/Common';
-import { formatTime, authService } from '../../Helpers';
+import { formatTime, apiService } from '../../Helpers';
 import { useNavigation } from '@react-navigation/native';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
@@ -43,7 +43,7 @@ export const EmailStep = ({ email, setEmail, onNext, back }) => {
     formData.append('email', email);
 
     try {
-      const response = await authService.forgotPasscode(formData);
+      const response = await apiService.forgotPasscode(formData);
       console.log('Response for Email in Forget Password: ', response);
       if (response) {
         onNext();
