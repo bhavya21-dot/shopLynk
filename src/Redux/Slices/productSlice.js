@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { ProductReducer } from '../Reducers';
+import { PRODUCT_REDUCER } from './SliceKey';
 
 const initialState = {
   form: {
@@ -30,7 +31,7 @@ const initialState = {
 };
 
 const productSlice = createSlice({
-  name: 'product',
+  name: PRODUCT_REDUCER,
   initialState,
   reducers: {
     ...ProductReducer,
@@ -38,4 +39,5 @@ const productSlice = createSlice({
 });
 
 export const { updateForm, resetForm } = productSlice.actions;
-export default productSlice.reducer;
+const productReducer = productSlice.reducer;
+export default productReducer;

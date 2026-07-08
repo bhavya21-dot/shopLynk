@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { AddressReducer } from '../Reducers';
+import { ADDRESS_REDUCER } from './SliceKey';
 
 const initialState = {
   addresses: [
@@ -19,7 +20,7 @@ const initialState = {
 };
 
 const addressSlice = createSlice({
-  name: 'address',
+  name: ADDRESS_REDUCER,
   initialState,
   reducers: {
     ...AddressReducer,
@@ -33,4 +34,5 @@ export const {
   addAddress,
   setAddresses,
 } = addressSlice.actions;
-export default addressSlice.reducer;
+const addressReducer = addressSlice.reducer;
+export default addressReducer;

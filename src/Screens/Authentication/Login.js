@@ -16,7 +16,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import { Button, GradientIcon, Footer, Divider } from '../../Components/Common';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { VARIABLES } from '../../Config/Variables';
-import { app_logos } from '../../Assets/Icons';
+import { app_icons } from '../../Config/Icons';
 import { googleAuth, apiService, StoreToken } from '../../Helpers';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -120,7 +120,7 @@ const LoginScreen = ({ navigation }) => {
         contentContainerStyle={styles.scroll}
       >
         <Image
-          source={app_logos.main}
+          source={app_icons.main}
           resizeMode="contain"
           style={styles.logo}
         />

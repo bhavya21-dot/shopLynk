@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { AuthReducer } from '../Reducers/authReducer';
+import { AUTH_REDUCER } from './SliceKey';
 
 const initialState = {
   user: {
@@ -18,7 +19,7 @@ const initialState = {
 };
 
 const authSlice = createSlice({
-  name: 'auth',
+  name: AUTH_REDUCER,
   initialState,
   reducers: {
     ...AuthReducer,
@@ -26,4 +27,6 @@ const authSlice = createSlice({
 });
 export const { setAuthData, updateProfile, logout, setGuest } =
   authSlice.actions;
-export default authSlice.reducer;
+
+const authReducer = authSlice.reducer;
+export default authReducer;

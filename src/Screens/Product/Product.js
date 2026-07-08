@@ -16,7 +16,7 @@ import { METRICS, COLORS } from '../../Config/AppStyling';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { apiService } from '../../Helpers';
 import { useSelector, useDispatch } from 'react-redux';
-import { app_logos } from '../../Assets/Icons';
+import { app_icons } from '../../Config/Icons';
 import { setGuest } from '../../Redux/Slices/authSlice';
 
 const SCREEN_PADDING = 20;
@@ -87,7 +87,7 @@ const Product = ({ navigation }) => {
       {isGuest ? (
         <View style={styles.body}>
           <Image
-            source={app_logos.emptyHome}
+            source={app_icons.emptyHome}
             resizeMode="cover"
             style={styles.emptyImage}
           />

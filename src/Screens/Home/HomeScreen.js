@@ -14,7 +14,7 @@ import { HomeHeader, SearchBar, HomeTitle } from '../../Components/Home';
 import CategoryPills from '../../Components/RenderItems/CategoryPills';
 import ProductCard from '../../Components/RenderItems/ProductCard';
 import NewlyAdded from '../../Components/RenderItems/NewlyAdded';
-import { app_logos } from '../../Assets/Icons';
+import { app_icons } from '../../Config/Icons';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { apiService } from '../../Helpers';
 import { useSelector, useDispatch } from 'react-redux';
@@ -109,7 +109,7 @@ const HomeScreen = ({ navigation }) => {
       return (
         <View style={styles.body}>
           <Image
-            source={app_logos.emptyHome}
+            source={app_icons.emptyHome}
             resizeMode="cover"
             style={styles.emptyImage}
           />

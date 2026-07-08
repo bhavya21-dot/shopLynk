@@ -64,7 +64,7 @@ const CalendarComp = ({ visible, onClose, onSelect }) => {
                 style={styles.closeYearBtn}
                 onPress={() => setShowYearPicker(false)}
               >
-                <Text style={styles.cancelText}>Back to Calendar</Text>
+                <Text style={styles.cancelText}>Back</Text>
               </TouchableOpacity>
             </View>
           ) : (

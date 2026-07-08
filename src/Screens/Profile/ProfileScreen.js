@@ -24,7 +24,7 @@ import {
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { VARIABLES } from '../../Config/Variables';
 import { logout } from '../../Redux/Slices/authSlice';
-import { app_logos } from '../../Assets/Icons';
+import { app_icons } from '../../Config/Icons';
 import { CONSTANTS } from '../../Config/Constants';
 
 const PROFILE_ACTIONS = [
@@ -150,7 +150,7 @@ const ProfileScreen = ({ navigation }) => {
       return (
         <View style={styles.body}>
           <Image
-            source={app_logos.emptyHome}
+            source={app_icons.emptyHome}
             resizeMode="cover"
             style={styles.emptyImage}
           />

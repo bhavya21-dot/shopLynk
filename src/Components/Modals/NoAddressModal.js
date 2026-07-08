@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import React from 'react';
 import { METRICS, COLORS } from '../../Config/AppStyling';
-import { app_logos } from '../../Assets/Icons';
+import { app_icons } from '../../Config/Icons';
 
 const NoAddressModal = ({ visible, onClose, onManage }) => {
   return (
@@ -22,7 +22,7 @@ const NoAddressModal = ({ visible, onClose, onManage }) => {
         <View style={styles.container}>
           <View style={styles.imageContainer}>
             <Image
-              source={app_logos.modal}
+              source={app_icons.modal}
               style={styles.image}
               resizeMode="cover"
             />
