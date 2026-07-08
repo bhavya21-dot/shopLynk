@@ -5,40 +5,45 @@ import LinearGradient from 'react-native-linear-gradient';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 
 const SectionsTabs = ({
+  option1 = 'Filter',
+  option2 = 'Sort',
   activeTab,
   setActiveTab,
   filterCount = 0,
   sortCount = 0,
+  icon = true,
 }) => {
   return (
     <View style={styles.tabsContainer}>
       <TouchableOpacity
         style={[
           styles.tabButton,
-          activeTab === 'Filter' ? styles.activeTab : styles.inactiveTab,
+          activeTab === option1 ? styles.activeTab : styles.inactiveTab,
           styles.leftTabRadius,
         ]}
         activeOpacity={0.9}
-        onPress={() => setActiveTab('Filter')}
+        onPress={() => setActiveTab(option1)}
       >
         <View style={styles.tabContentRow}>
-          <Icon
-            name="tune"
-            size={METRICS.moderateScale(18)}
-            color={
-              activeTab === 'Filter' ? COLORS.GRADIENT_2 : COLORS.INACTIVE_ICON
-            }
-            style={styles.iconSpacing}
-          />
+          {icon === true && (
+            <Icon
+              name="tune"
+              size={METRICS.moderateScale(18)}
+              color={
+                activeTab === option1 ? COLORS.GRADIENT_2 : COLORS.INACTIVE_ICON
+              }
+              style={styles.iconSpacing}
+            />
+          )}
           <Text
             style={[
               styles.tabText,
-              activeTab === 'Filter'
+              activeTab === option1
                 ? styles.activeTabText
                 : styles.inactiveTabText,
             ]}
           >
-            Filter
+            {option1}
           </Text>
 
           {filterCount > 0 && (
@@ -57,30 +62,32 @@ const SectionsTabs = ({
       <TouchableOpacity
         style={[
           styles.tabButton,
-          activeTab === 'Sort' ? styles.activeTab : styles.inactiveTab,
+          activeTab === option2 ? styles.activeTab : styles.inactiveTab,
           styles.rightTabRadius,
         ]}
         activeOpacity={0.9}
-        onPress={() => setActiveTab('Sort')}
+        onPress={() => setActiveTab(option2)}
       >
         <View style={styles.tabContentRow}>
-          <Icon
-            name="sort"
-            size={METRICS.moderateScale(18)}
-            color={
-              activeTab === 'Sort' ? COLORS.GRADIENT_2 : COLORS.INACTIVE_ICON
-            }
-            style={styles.iconSpacing}
-          />
+          {icon === true && (
+            <Icon
+              name="sort"
+              size={METRICS.moderateScale(18)}
+              color={
+                activeTab === option2 ? COLORS.GRADIENT_2 : COLORS.INACTIVE_ICON
+              }
+              style={styles.iconSpacing}
+            />
+          )}
           <Text
             style={[
               styles.tabText,
-              activeTab === 'Sort'
+              activeTab === option2
                 ? styles.activeTabText
                 : styles.inactiveTabText,
             ]}
           >
-            Sort
+            {option2}
           </Text>
 
           {sortCount > 0 && (
@@ -120,10 +127,14 @@ const styles = StyleSheet.create({
   leftTabRadius: {
     borderTopLeftRadius: METRICS.moderateScale(13),
     borderBottomLeftRadius: METRICS.scale(13),
+    borderTopRightRadius: METRICS.moderateScale(13),
+    borderBottomRightRadius: METRICS.moderateScale(13),
   },
   rightTabRadius: {
     borderTopRightRadius: METRICS.scale(13),
     borderBottomRightRadius: METRICS.scale(13),
+    borderTopLeftRadius: METRICS.scale(13),
+    borderBottomLeftRadius: METRICS.scale(13),
   },
   activeTab: {
     backgroundColor: COLORS.WHITE,

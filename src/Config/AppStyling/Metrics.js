@@ -23,6 +23,11 @@ const CATEGORY_COLUMN_COUNT = 3;
 const CATEGORY_ITEM_WIDTH = Math.round(
   (WIDTH - GRID_PADDING * 2) / CATEGORY_COLUMN_COUNT,
 );
+const SCREEN_PADDING = 20;
+const COLUMN_GAP = 12;
+const TARGET_CARD_WIDTH = scale(WIDTH - SCREEN_PADDING * 2 - COLUMN_GAP) / 2;
+const TARGET_CARD_HEIGHT =
+  verticalScale(WIDTH - SCREEN_PADDING * 2 - COLUMN_GAP) / 2;
 const PRODUCT_CARD_WIDTH = WIDTH * 0.8;
 const PRODUCT_IMAGE = (WIDTH - GRID_PADDING * 2 - scale(32)) / 3;
 const PROFILE_PILL_WIDTH = (WIDTH - scale(52)) / 2;
@@ -43,6 +48,10 @@ export const METRICS = {
   CATEGORY_COLUMN_COUNT,
   CATEGORY_ITEM_WIDTH,
   PROFILE_PILL_WIDTH,
+  SCREEN_PADDING,
+  COLUMN_GAP,
+  TARGET_CARD_WIDTH,
+  TARGET_CARD_HEIGHT,
 
   scale,
   verticalScale,
@@ -51,3 +60,4 @@ export const METRICS = {
 };
 
 console.log('Metrics: ', METRICS);
+console.log('Target Height: ', TARGET_CARD_HEIGHT);

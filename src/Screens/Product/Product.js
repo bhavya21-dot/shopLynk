@@ -9,7 +9,11 @@ import {
 } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import LinearGradient from 'react-native-linear-gradient';
-import { GlobalHeader, LoadingIndicator } from '../../Components/Common';
+import {
+  GlobalHeader,
+  LoadingIndicator,
+  SectionsTabs,
+} from '../../Components/Common';
 import { withGradientBG } from '../../Components/HOC';
 import { ProductCard } from '../../Components/RenderItems';
 import { METRICS, COLORS } from '../../Config/AppStyling';
@@ -19,15 +23,12 @@ import { useSelector, useDispatch } from 'react-redux';
 import { app_icons } from '../../Config/Icons';
 import { setGuest } from '../../Redux/Slices/authSlice';
 
-const SCREEN_PADDING = 20;
-const COLUMN_GAP = 12;
-const TARGET_CARD_WIDTH = (METRICS.WIDTH - SCREEN_PADDING * 2 - COLUMN_GAP) / 2;
-
 const Product = ({ navigation }) => {
   const dispatch = useDispatch();
   const { token, isGuest } = useSelector(state => state.auth);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState('Active');
   {
     !isGuest &&
       useEffect(() => {
@@ -73,6 +74,17 @@ const Product = ({ navigation }) => {
         fetchProducts();
       }, []);
   }
+
+  const toggleSection = section => {
+    setActiveTab(prev => ({ ...prev, [section]: !prev[section] }));
+  };
+  const handleSection = () => {
+    if (activeTab === 'Active') {
+      setActiveTab('Sold');
+    } else if (activeTab === 'Sold') {
+      setActiveTab('Active');
+    }
+  };
   const handleNav = () => {
     navigation.navigate('AddProduct');
   };
@@ -83,6 +95,13 @@ const Product = ({ navigation }) => {
   return (
     <View style={styles.screenWrapper}>
       <GlobalHeader title="Product" isSearch={true} isGrid={true} />
+      <SectionsTabs
+        option1="Active"
+        option2="Sold"
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        icon={false}
+      />
 
       {isGuest ? (
         <View style={styles.body}>
@@ -120,8 +139,8 @@ const Product = ({ navigation }) => {
             renderItem={({ item }) => (
               <View
                 style={{
-                  width: METRICS.moderateScale(TARGET_CARD_WIDTH),
-                  height: METRICS.moderateScale(TARGET_CARD_WIDTH + 30),
+                  width: METRICS.TARGET_CARD_WIDTH,
+                  height: METRICS.TARGET_CARD_HEIGHT + 50,
                 }}
               >
                 <ProductCard
@@ -165,7 +184,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   list: {
-    paddingHorizontal: SCREEN_PADDING,
+    paddingHorizontal: METRICS.scale(20),
     paddingTop: METRICS.verticalScale(12),
     paddingBottom: METRICS.verticalScale(100),
   },
