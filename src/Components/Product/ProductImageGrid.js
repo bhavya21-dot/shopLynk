@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
   gridContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: METRICS.scale(16),
+    gap: METRICS.moderateScale(16),
     width: '100%',
   },
   gridWrapper: {

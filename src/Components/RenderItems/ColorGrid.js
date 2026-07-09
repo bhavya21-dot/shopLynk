@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
   gridWrapper: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: METRICS.scale(12),
+    gap: METRICS.moderateScale(12),
   },
   colorCircle: {
     width: METRICS.scale(34),

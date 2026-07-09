@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
     right: METRICS.scale(12),
     flexDirection: 'row',
     alignItems: 'center',
-    gap: METRICS.scale(8),
+    gap: METRICS.moderateScale(8),
     zIndex: 2,
   },
   icon: {

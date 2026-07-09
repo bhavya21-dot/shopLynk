@@ -672,7 +672,7 @@ const styles = StyleSheet.create({
   },
   toggle: {
     alignItems: 'center',
-    gap: METRICS.scale(4),
+    gap: METRICS.moderateScale(4),
   },
   toggleContainer: {
     width: METRICS.scale(30),

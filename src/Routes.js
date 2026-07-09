@@ -25,8 +25,7 @@ import { useEffect, useState } from 'react';
 
 import { useDispatch, useSelector } from 'react-redux';
 import { setAuthData } from './Redux/Slices/authSlice';
-import { StoreToken } from './Helpers';
-import { apiService } from './Helpers';
+import { apiService, StoreToken } from './Helpers';
 import { setAddresses } from './Redux/Slices/addressSlice';
 import { Alert } from 'react-native';
 import { LoadingIndicator } from './Components/Common';
@@ -102,9 +101,9 @@ const Routes = () => {
 
             const formattedAddress = addressData.map(addr => ({
               id: addr.id,
-              name: addr.full_name || '',
-              houseNo: addr.house_number || '',
-              street: addr.address || '',
+              full_namename: addr.full_name || '',
+              house_number: addr.house_number || '',
+              address: addr.address || '',
               landmark: addr.landmark || '',
               city: addr.city || '',
               state: addr.state || '',

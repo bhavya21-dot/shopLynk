@@ -411,7 +411,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'space-around',
     width: '100%',
-    gap: METRICS.scale(12),
+    gap: METRICS.moderateScale(12),
   },
   pill: {
     width: METRICS.PROFILE_PILL_WIDTH,

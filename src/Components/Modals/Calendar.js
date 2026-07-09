@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
   },
   buttonRow: {
     flexDirection: 'row',
-    gap: METRICS.scale(12),
+    gap: METRICS.moderateScale(12),
     justifyContent: 'center',
     marginTop: METRICS.verticalScale(12),
   },
@@ -217,7 +217,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center',
-    gap: METRICS.scale(10),
+    gap: METRICS.moderateScale(10),
   },
   closeYearBtn: {
     marginTop: METRICS.verticalScale(15),
@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
   headerTrigger: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    gap: METRICS.moderateScale(4),
     paddingVertical: 5,
   },
   headerText: {

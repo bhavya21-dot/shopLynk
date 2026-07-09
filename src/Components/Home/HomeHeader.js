@@ -59,7 +59,7 @@ const HomeHeader = ({ isGuest }) => {
           >
             {currentAddress ? (
               <Text style={styles.addressText} numberOfLines={1}>
-                {currentAddress.houseNo}, {currentAddress.street}{' '}
+                {currentAddress.house_number}, {currentAddress.address},{' '}
                 {currentAddress.landmark} {currentAddress.city}{' '}
                 {currentAddress.state} {currentAddress.country}{' '}
                 {currentAddress.zipCode}

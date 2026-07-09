@@ -6,11 +6,12 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
+  PermissionsAndroid,
 } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import { Header, FormInput, Button } from '../../Components/Common';
-import MapView, { Marker } from 'react-native-maps';
+import MapView, { Marker, PROVIDER_DEFAULT } from 'react-native-maps';
 import { METRICS, COLORS } from '../../Config/AppStyling';
 import { addAddress, updateAddress } from '../../Redux/Slices/addressSlice';
 import { useDispatch, useSelector } from 'react-redux';
@@ -23,17 +24,18 @@ const AddAddressScreen = ({ navigation, route }) => {
 
   const isEditing = route.params?.isEditing || false;
   const existingAddress = route.params?.addressData || null;
+  console.log('Existing Addresses: ', existingAddress);
   const [region, setRegion] = useState({
     latitude: 21.2010451584459,
     longitude: 72.77599662124814,
     latitudeDelta: 0.005,
     longitudeDelta: 0.005,
   });
-  const [fullname, setFullname] = useState(existingAddress?.name || '');
+  const [fullname, setFullname] = useState(existingAddress?.full_name || '');
   const [houseNumber, sethouseNumber] = useState(
-    existingAddress?.houseNumber || '',
+    existingAddress?.house_number || '',
   );
-  const [streetName, setstreetName] = useState(existingAddress?.street || '');
+  const [streetName, setstreetName] = useState(existingAddress?.address || '');
   const [landmark, setLandmark] = useState(existingAddress?.landmark || '');
   const [city, setCity] = useState(existingAddress?.city || '');
   const [state, setState] = useState(existingAddress?.state || '');
@@ -45,14 +47,27 @@ const AddAddressScreen = ({ navigation, route }) => {
   };
 
   useEffect(() => {
+    if (Platform.OS === 'android') {
+      PermissionsAndroid.request(
+        PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+      );
+    }
     if (route.params?.addressData) {
-      const { id, name, street, landmark, houseNo, zipCode, country, city } =
-        route.params?.addressData;
+      const {
+        id,
+        full_name,
+        address,
+        landmark,
+        house_number,
+        zipCode,
+        country,
+        city,
+      } = route.params?.addressData;
 
-      setFullname(name);
-      setstreetName(street);
+      setFullname(full_name);
+      setstreetName(address);
       setLandmark(landmark);
-      sethouseNumber(houseNo);
+      sethouseNumber(house_number);
       setZipCode(zipCode);
       setCountry(country);
       setCity(city);
@@ -62,11 +77,11 @@ const AddAddressScreen = ({ navigation, route }) => {
 
   const handleRegionChange = newRegion => {
     setRegion(newRegion);
-    console.log(
-      'Active coordinates upgraded: ',
-      newRegion.latitude,
-      newRegion.longitude,
-    );
+    // console.log(
+    //   'Active coordinates upgraded: ',
+    //   newRegion.latitude,
+    //   newRegion.longitude,
+    // );
   };
   const handleSave = async () => {
     if (
@@ -125,9 +140,9 @@ const AddAddressScreen = ({ navigation, route }) => {
           dispatch(
             addAddress({
               id: response.address.id,
-              name: fullname,
-              houseNo: houseNumber,
-              street: streetName,
+              full_name: fullname,
+              house_number: houseNumber,
+              address: streetName,
               landmark: landmark,
               city: city,
               state: state,
@@ -163,6 +178,7 @@ const AddAddressScreen = ({ navigation, route }) => {
         <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false}>
           <View style={styles.mapContainer}>
             <MapView
+              provider={PROVIDER_DEFAULT}
               style={styles.map}
               initialRegion={region}
               onRegionChangeComplete={handleRegionChange}
@@ -271,7 +287,7 @@ const styles = StyleSheet.create({
     marginTop: METRICS.verticalScale(10),
   },
   mapContainer: {
-    height: METRICS.HEIGHT * 0.35,
+    height: METRICS.MAP_CONTAINER,
     width: '100%',
     position: 'relative',
     overflow: 'hidden',

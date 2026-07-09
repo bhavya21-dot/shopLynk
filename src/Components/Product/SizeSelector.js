@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   listPadding: {
-    gap: METRICS.scale(12),
+    gap: METRICS.moderateScale(12),
   },
   cardTouchTarget: {
     overflow: 'hidden',

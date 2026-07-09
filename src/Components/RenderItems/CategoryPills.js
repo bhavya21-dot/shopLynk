@@ -1,7 +1,5 @@
 import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import React from 'react';
-import Icon from 'react-native-vector-icons/Ionicons';
-import { GradientIcon } from '../Common';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 
 const CategoryPills = ({ item }) => {

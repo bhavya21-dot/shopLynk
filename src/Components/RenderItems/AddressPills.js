@@ -71,10 +71,10 @@ const AddressPills = ({
           </TouchableOpacity>
           <View style={styles.addressInfoWrapper}>
             <Text style={styles.nameText} numberOfLines={1}>
-              {item.name}
+              {item.full_name}
             </Text>
             <Text style={styles.subText} numberOfLines={1}>
-              {item.houseNo}, {item.street}, {item.landmark}
+              {item.house_number}, {item.address}, {item.landmark}
             </Text>
             <Text style={styles.subText} numberOfLines={2}>
               {item.city}, {item.state}, {item.zipCode}, {item.country}
@@ -166,10 +166,10 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.2,
     shadowRadius: 5,
-    elevation: 2,
+    elevation: 1,
   },
   selectedBorder: {
-    borderBottomWidth: 1.5,
+    borderBottomWidth: 0.5,
   },
   radioClickZone: {
     paddingRight: METRICS.scale(12),
@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
   actionButtonsColumn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: METRICS.scale(8),
+    gap: METRICS.moderateScale(8),
   },
   circleButton: {
     width: METRICS.scale(32),
