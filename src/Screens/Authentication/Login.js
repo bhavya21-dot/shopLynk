@@ -292,7 +292,7 @@ const styles = StyleSheet.create({
   checkboxGradient: {
     width: METRICS.scale(20),
     height: METRICS.verticalScale(20),
-    borderRadius: METRICS.moderateScale(6),
+    borderRadius: METRICS.scale(6),
     marginRight: METRICS.scale(8),
   },
   checkboxLabel: {

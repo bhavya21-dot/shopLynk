@@ -162,8 +162,8 @@ const styles = StyleSheet.create({
     top: METRICS.verticalScale(10),
     right: METRICS.scale(11),
     width: METRICS.scale(7),
-    height: METRICS.verticalScale(7),
-    borderRadius: 3.5,
+    height: METRICS.scale(7),
+    borderRadius: METRICS.scale(3.5),
     backgroundColor: COLORS.GOOGLE_ICON,
   },
   spaceLeft: {

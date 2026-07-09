@@ -245,11 +245,9 @@ const ProfileScreen = ({ navigation }) => {
                   </Text>
                 </TouchableOpacity>
               ))}
-              {user && (
-                <Button text={CONSTANTS.LOGOUT} onPress={handleLogout} />
-              )}
-              <Button text={CONSTANTS.DELETE_ACC} onPress={handleDelete} />
             </View>
+            {user && <Button text={CONSTANTS.LOGOUT} onPress={handleLogout} />}
+            <Button text={CONSTANTS.DELETE_ACC} onPress={handleDelete} />
           </View>
         </>
       );
