@@ -21,6 +21,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { logout, setGuest } from '../../Redux/Slices/authSlice';
 import { VARIABLES } from '../../Config/Variables';
 import { CONSTANTS } from '../../Config/Constants';
+import { navigate, replace } from '../../Helpers/Navigation';
 
 const HomeScreen = ({ navigation }) => {
   const isGuest = useSelector(state => state.auth.isGuest);
@@ -37,7 +38,7 @@ const HomeScreen = ({ navigation }) => {
   //console.log('Categories on HomeScreen: ', categories);
 
   const handleLogin = () => {
-    navigation.replace('Auth');
+    replace(CONSTANTS.NAV.AUTH);
     dispatch(setGuest());
   };
 
@@ -65,7 +66,7 @@ const HomeScreen = ({ navigation }) => {
         } catch (error) {
           if (error.status === 401) {
             dispatch(logout());
-            navigation.replace(CONSTANTS.NAV.LOGIN);
+            replace(CONSTANTS.NAV.LOGIN);
           } else {
             Alert.alert('Failure', 'Unable to load home products');
             console.log('Error on Home screen: ', error.message);
@@ -102,7 +103,7 @@ const HomeScreen = ({ navigation }) => {
 
   const handleFilter = () => {
     if (!isGuest) {
-      navigation.navigate(CONSTANTS.NAV.FILTER);
+      navigate(CONSTANTS.NAV.FILTER);
     }
   };
 
@@ -119,17 +120,14 @@ const HomeScreen = ({ navigation }) => {
             style={styles.emptyImage}
           />
           <Text style={styles.placeholderText}>
-            Data not shown as you are not logged in. Please{' '}
+            {CONSTANTS.PLACEHOLDER_3}
             <Text
-              style={[
-                styles.placeholderText,
-                { color: 'blue', textDecorationLine: 'underline' },
-              ]}
+              style={[styles.placeholderText, styles.link]}
               onPress={handleLogin}
             >
-              add an account
+              {CONSTANTS.ADD_ACCOUNT}
             </Text>{' '}
-            to use the app
+            {CONSTANTS.USE_APP}
           </Text>
         </View>
       );
@@ -169,7 +167,7 @@ const HomeScreen = ({ navigation }) => {
     }
   };
   return loading ? (
-    <LoadingIndicator size="large" />
+    <LoadingIndicator />
   ) : (
     <>
       <View style={styles.headerContainer}>
@@ -185,7 +183,7 @@ const HomeScreen = ({ navigation }) => {
         showsVerticalScrollIndicator={false}
         bounces={!isGuest}
       >
-        <HomeTitle titleText="Categories" />
+        <HomeTitle titleText={CONSTANTS.TITLES.CATEGORIES} />
         <View style={styles.listWrapper}>
           <FlatList
             data={categories}
@@ -285,5 +283,9 @@ const styles = StyleSheet.create({
   },
   headerContainer: {
     paddingHorizontal: 20,
+  },
+  link: {
+    color: 'blue',
+    textDecorationLine: 'underline',
   },
 });

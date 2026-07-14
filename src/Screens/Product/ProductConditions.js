@@ -7,27 +7,36 @@ import {
   Alert,
 } from 'react-native';
 import React, { useEffect, useState } from 'react';
-import { Button, Header } from '../../Components/Common';
+import { Button, Header, LoadingIndicator } from '../../Components/Common';
 import { withGradientBG } from '../../Components/HOC';
 import { apiService } from '../../Helpers';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
-import { goBack } from '../../Helpers/Navigation';
+import { goBack, replace } from '../../Helpers/Navigation';
+import { useSelector } from 'react-redux';
 
 const ProductConditions = ({ navigation }) => {
+  const { condition } = useSelector(state => state.product.form);
+  //console.log('Condition: ', condition);
   const [conditions, setConditions] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    setLoading(true);
+    if (condition) {
+      setSelectedId(condition.id);
+    }
     const fetchConditions = async () => {
       try {
         const response = await apiService.fetchMasterDetails();
-        console.log(
-          'Response from master API: ',
-          response.Master.product_conditions,
-        );
+        // console.log(
+        //   'Response from master API: ',
+        //   response.Master.product_conditions,
+        // );
         const allConditions = response.Master.product_conditions;
         setConditions(allConditions);
+        setLoading(false);
       } catch (error) {
         Alert.alert('Error', 'Failed to get conditions from the API');
         console.log('Error for conditions: ', error);
@@ -47,7 +56,7 @@ const ProductConditions = ({ navigation }) => {
       return;
     }
 
-    navigation.replace('AddProduct', {
+    replace(CONSTANTS.NAV.ADD_PRODUCT, {
       id: selectedCondition.id,
       label: selectedCondition.title_en,
     });
@@ -80,12 +89,14 @@ const ProductConditions = ({ navigation }) => {
       </TouchableOpacity>
     );
   };
-  return (
+  return loading ? (
+    <LoadingIndicator />
+  ) : (
     <>
       <Header
-        title="Conditions"
+        title={CONSTANTS.TITLES.CONDITIONS}
         styleForBottom={{ marginBottom: 0 }}
-        onPress={goBack}
+        back={goBack}
       />
       <FlatList
         showsVerticalScrollIndicator={false}

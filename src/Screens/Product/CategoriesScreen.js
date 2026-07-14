@@ -16,16 +16,18 @@ import { apiService } from '../../Helpers';
 import { VARIABLES } from '../../Config/Variables';
 import { COLORS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
-import { goBack } from '../../Helpers/Navigation';
+import { goBack, replace } from '../../Helpers/Navigation';
+import { useSelector } from 'react-redux';
 
 const CategoriesScreen = ({ navigation, route }) => {
+  const { selectedCategory } = useSelector(state => state.product.form);
   const fromScreen = route.params?.from;
   const multiSelect = fromScreen === 'Filter';
-  console.log('Screen calling Categories screen: ', fromScreen);
+  //console.log('Screen calling Categories screen: ', fromScreen);
   const [selectedCategoryId, setSelectedCategoryId] = useState(
     multiSelect ? [] : null,
   );
-  console.log('Selected Category ID: ', selectedCategoryId);
+  //console.log('Selected Category ID: ', selectedCategoryId);
   const [categories, setCategories] = useState([]);
 
   const handleSelectedCategory = id => {
@@ -47,12 +49,15 @@ const CategoriesScreen = ({ navigation, route }) => {
   };
 
   useEffect(() => {
+    if (selectedCategory) {
+      setSelectedCategoryId(selectedCategory.id);
+    }
     const fetchCategories = async () => {
       try {
         const formData = new FormData();
         formData.append('category_id', 0);
         const response = await apiService.fetchCategories(formData);
-        console.log('Response for master category: ', response?.Category);
+        //console.log('Response for master category: ', response?.Category);
         const categoryArray = response?.Category || [];
 
         const formattedCategories = categoryArray.map(item => ({
@@ -78,7 +83,7 @@ const CategoriesScreen = ({ navigation, route }) => {
       const selectedCategories = CATEGORIES_DATA.filter(category =>
         selectedCategoryId.includes(category.id),
       );
-      navigation.replace(
+      replace(
         CONSTANTS.NAV.FILTER,
         { chosenCategory: selectedCategories },
         { merge: true },
@@ -87,7 +92,7 @@ const CategoriesScreen = ({ navigation, route }) => {
       const selectedCategory = categories.find(
         category => category.id === selectedCategoryId,
       );
-      navigation.replace(CONSTANTS.NAV.ADD_PRODUCT, {
+      replace(CONSTANTS.NAV.ADD_PRODUCT, {
         chosenCategory: selectedCategory,
         chosenCategoryId: selectedCategoryId,
         from: 'AddProduct',

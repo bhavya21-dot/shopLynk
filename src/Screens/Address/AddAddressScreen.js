@@ -21,13 +21,13 @@ import { apiService } from '../../Helpers';
 import { CONSTANTS } from '../../Config/Constants';
 import { goBack } from '../../Helpers/Navigation';
 
-const AddAddressScreen = ({ navigation, route }) => {
+const AddAddressScreen = ({ route }) => {
   const dispatch = useDispatch();
   const token = useSelector(state => state.auth.token);
 
   const isEditing = route.params?.isEditing || false;
   const existingAddress = route.params?.addressData || null;
-  console.log('Existing Addresses: ', existingAddress);
+  //console.log('Existing Addresses: ', existingAddress);
   const [region, setRegion] = useState({
     latitude: 21.2010451584459,
     longitude: 72.77599662124814,

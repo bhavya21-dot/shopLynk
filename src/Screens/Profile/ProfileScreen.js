@@ -26,6 +26,7 @@ import { VARIABLES } from '../../Config/Variables';
 import { logout } from '../../Redux/Slices/authSlice';
 import { app_icons } from '../../Config/Icons';
 import { CONSTANTS } from '../../Config/Constants';
+import { navigate, replace } from '../../Helpers/Navigation';
 
 const PROFILE_ACTIONS = [
   {
@@ -111,7 +112,7 @@ const ProfileScreen = ({ navigation }) => {
         onPress: async () => {
           await StoreToken.removeToken(token);
           dispatch(logout());
-          navigation.replace('Auth');
+          replace(CONSTANTS.NAV.AUTH);
         },
       },
     ]);
@@ -131,7 +132,7 @@ const ProfileScreen = ({ navigation }) => {
     }
   };
   const handleLogin = () => {
-    navigation.replace(CONSTANTS.NAV.AUTH);
+    replace(CONSTANTS.NAV.AUTH);
     dispatch(setGuest());
   };
 
@@ -237,7 +238,7 @@ const ProfileScreen = ({ navigation }) => {
                 <TouchableOpacity
                   key={item.id}
                   activeOpacity={0.85}
-                  onPress={() => navigation.navigate(item.targetRoute)}
+                  onPress={() => navigate(item.targetRoute)}
                   style={styles.pill}
                 >
                   <View style={styles.innerPill}>{renderIcon(item)}</View>
@@ -256,7 +257,7 @@ const ProfileScreen = ({ navigation }) => {
   };
 
   const handleUpdateProfile = () => {
-    navigation.navigate(CONSTANTS.NAV.UPDATE_PROFILE);
+    navigate(CONSTANTS.NAV.UPDATE_PROFILE);
   };
   return (
     <>

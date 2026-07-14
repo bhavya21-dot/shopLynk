@@ -15,14 +15,17 @@ import { COLORS, METRICS } from '../../Config/AppStyling';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useSelector } from 'react-redux';
 import { CONSTANTS } from '../../Config/Constants';
-import { goBack } from '../../Helpers/Navigation';
+import { goBack, replace } from '../../Helpers/Navigation';
 
 const SubCategory = ({ navigation, route }) => {
-  const { selectedCategory } = useSelector(state => state.product.form);
-  console.log(
-    'Selected category in Sub Category screen: ',
-    selectedCategory.id,
+  const { selectedSubCategory, selectedCategory } = useSelector(
+    state => state.product.form,
   );
+  //console.log('Sub Cat from Redux: ', selectedSubCategory);
+  // console.log(
+  //   'Selected category in Sub Category screen: ',
+  //   selectedCategory.id,
+  // );
   const categoryId = route.params?.categoryId || selectedCategory.id;
 
   const [subCategories, setSubCategories] = useState([]);
@@ -30,6 +33,10 @@ const SubCategory = ({ navigation, route }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    setLoading(true);
+    if (selectedSubCategory) {
+      setSelectedSubCatId(selectedSubCategory);
+    }
     const fetchSubCAt = async () => {
       if (!categoryId) {
         Alert.alert('Error', 'No category ID found');
@@ -43,10 +50,10 @@ const SubCategory = ({ navigation, route }) => {
         const response = await apiService.fetchCategories(formData);
         const subCategories = response?.Category || response?.data;
 
-        console.log(
-          'Response from master category: ',
-          response.Category || response.data,
-        );
+        // console.log(
+        //   'Response from master category: ',
+        //   response.Category || response.data,
+        // );
 
         const subCatList = subCategories.map(subCat => ({
           id: subCat.id,
@@ -61,6 +68,7 @@ const SubCategory = ({ navigation, route }) => {
       }
     };
     fetchSubCAt();
+    setLoading(false);
   }, [categoryId]);
 
   const handleSelect = id => {
@@ -76,8 +84,8 @@ const SubCategory = ({ navigation, route }) => {
       subCat => subCat.id === selectedSubCatId,
     );
     console.log('Chosen Sub category: ', chosenSubCat);
-    navigation.replace(
-      'AddProduct',
+    replace(
+      CONSTANTS.NAV.ADD_PRODUCT,
       { chosenSubCat: chosenSubCat },
       { merge: true },
     );
@@ -116,12 +124,12 @@ const SubCategory = ({ navigation, route }) => {
   return (
     <>
       <Header
-        title="Sub Category"
+        title={CONSTANTS.TITLES.SUB_CATEGORY}
         back={goBack}
         styleForBottom={{ marginBottom: 0 }}
       />
       {loading ? (
-        <LoadingIndicator size="large" />
+        <LoadingIndicator />
       ) : (
         <>
           <FlatList

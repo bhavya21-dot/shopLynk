@@ -28,6 +28,7 @@ import ImageCropPicker from 'react-native-image-crop-picker';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { LoaderModal, PickerModal, StatusModal } from '../../Components/Modals';
+import { navigate, replace } from '../../Helpers/Navigation';
 
 const SignUpScreen = ({ navigation }) => {
   const dispatch = useDispatch();
@@ -55,27 +56,10 @@ const SignUpScreen = ({ navigation }) => {
     { label: 'Prefer Not To Say', value: 'Prefer Not To Say' },
   ];
 
-  const isEmailValid = () => {
-    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    const cleanEmail = email.trim();
-
-    if (!cleanEmail) {
-      return;
-    }
-    if (!emailRegex.test(cleanEmail)) {
-      Alert.alert(
-        'Invalid email',
-        'Please enter a valid email (e.g. user@example.com)',
-      );
-      return;
-    }
-    setEmail(cleanEmail);
-  };
-
   const handleGuest = () => {
     if (!isGuest) {
       dispatch(setGuest());
-      navigation.replace(CONSTANTS.NAV.MAIN);
+      replace(CONSTANTS.NAV.MAIN);
     }
   };
 
@@ -132,23 +116,6 @@ const SignUpScreen = ({ navigation }) => {
       });
   };
 
-  // const handleUpload = () => {
-  //   if (!selectedImage) {
-  //     Alert.alert('No image selected', 'Please select a image to upload');
-  //     return;
-  //   }
-  //   const imageData = new FormData();
-
-  //   imageData.append('name', 'Product Name Example');
-
-  //   const imageFile = {
-  //     uri: selectedImage.path,
-  //     name: selectedImage.path.split('/').pop || 'image_file.png',
-  //     type: selectedImage.mime,
-  //   };
-  //   imageData.append('image', imageFile);
-  // };
-
   const handleRegister = async () => {
     if (!email || !password || !name || !gender) {
       Alert.alert('Missing Fields', 'Please fill in all the fields');
@@ -169,13 +136,6 @@ const SignUpScreen = ({ navigation }) => {
       return;
     }
 
-    // if (!selectedImage) {
-    //   Alert.alert(
-    //     'Image not selected',
-    //     'Please select a profile photo to upload',
-    //   );
-    //   return;
-    // }
     const signupFormdata = new FormData();
     signupFormdata.append('email', email.trim());
     signupFormdata.append('password', password);
@@ -197,7 +157,7 @@ const SignUpScreen = ({ navigation }) => {
           'Account created, please verify your phone number.',
         );
         console.log('Sign Up screen response: ', response);
-        navigation.navigate(CONSTANTS.NAV.PHONE, { userToken: response.token });
+        navigate(CONSTANTS.NAV.PHONE, { userToken: response.token });
         setVisible(false);
       }
     } catch (error) {
@@ -234,7 +194,7 @@ const SignUpScreen = ({ navigation }) => {
       return response;
     } catch (error) {
       if (error.status === 428) {
-        navigation.replace(CONSTANTS.NAV.PHONE, {
+        replace(CONSTANTS.NAV.PHONE, {
           userData: user,
           userToken: error.token,
         });
@@ -307,37 +267,37 @@ const SignUpScreen = ({ navigation }) => {
           </View>
 
           <FormInput
-            label="Name"
+            label={CONSTANTS.LABELS.NAME}
             value={name}
             onChangeText={setName}
-            placeholder="e.g. abcdef"
+            placeholder={CONSTANTS.FORM_PLACEHOLDERS.NAME}
             autoFocus
             onSubmitEditing={() => emailRef.current?.focus()}
             returnKeyType="next"
           />
           <FormInput
             ref={emailRef}
-            label="Email ID"
+            label={CONSTANTS.LABELS.EMAIL}
             value={email}
             onChangeText={setEmail}
-            placeholder="e.g. abc@gmail.com"
+            placeholder={CONSTANTS.FORM_PLACEHOLDERS.EMAIL}
             onSubmitEditing={() => passwordRef.current?.focus()}
             returnKeyType="next"
           />
           <FormInput
-            label="Gender"
+            label={CONSTANTS.LABELS.GENDER}
             value={gender}
             onChangeText={setGender}
-            placeholder="e.g. Male / Female"
+            placeholder={CONSTANTS.FORM_PLACEHOLDERS.GENDER}
             isDropdown={true}
             dropdownData={genderOptions}
           />
           <FormInput
             ref={passwordRef}
-            label="Passowrd"
+            label={CONSTANTS.PASSWORD}
             value={password}
             onChangeText={setPassowrd}
-            placeholder="e.g. password123"
+            placeholder={CONSTANTS.FORM_PLACEHOLDERS.PASSWORD}
             isPassword={true}
             passwordVisible={passwordVisible}
             setPasswordVisible={setPasswordVisible}
@@ -421,9 +381,9 @@ const SignUpScreen = ({ navigation }) => {
             message={message}
           />
           <Footer
-            text="Already have an account?"
-            type="Login"
-            onPress={() => navigation.navigate(CONSTANTS.NAV.LOGIN)}
+            text={CONSTANTS.NO_ACC}
+            type={CONSTANTS.LOGIN}
+            onPress={() => navigate(CONSTANTS.NAV.LOGIN)}
             guestBtn={handleGuest}
           />
         </View>

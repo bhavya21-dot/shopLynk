@@ -7,25 +7,33 @@ import {
   Alert,
 } from 'react-native';
 import React, { useEffect, useState } from 'react';
-import { Button, Header } from '../../Components/Common';
+import { Button, Header, LoadingIndicator } from '../../Components/Common';
 import { withGradientBG } from '../../Components/HOC';
 import { apiService } from '../../Helpers';
 import { METRICS, COLORS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
-import { goBack } from '../../Helpers/Navigation';
+import { goBack, replace } from '../../Helpers/Navigation';
+import { useSelector } from 'react-redux';
 
 const ProductOffers = ({ navigation }) => {
+  const { offer } = useSelector(state => state.product.form);
+  console.log('Offer: ', offer);
   const [offers, setOffers] = useState([]);
-  const [selectedId, setSelectedId] = useState(null);
+  const [selectedId, setSelectedId] = useState(0);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    setLoading(true);
+    if (offer) {
+      setSelectedId(offer.id);
+    }
     const fetchOffers = async () => {
       try {
         const response = await apiService.fetchMasterDetails();
-        console.log(
-          'Response from master API: ',
-          response.Master.product_discount,
-        );
+        // console.log(
+        //   'Response from master API: ',
+        //   response.Master.product_discount,
+        // );
         const allOffers = response.Master.product_discount;
         setOffers(allOffers);
       } catch (error) {
@@ -34,12 +42,13 @@ const ProductOffers = ({ navigation }) => {
       }
     };
     fetchOffers();
+    setLoading(false);
   }, []);
 
   const handleContinue = () => {
     const selectedOffer = offers.find(item => item.id === selectedId);
 
-    navigation.replace('AddProduct', {
+    replace(CONSTANTS.NAV.ADD_PRODUCT, {
       prodId: selectedOffer.id,
       prodLabel: selectedOffer.discount_text_en,
     });
@@ -71,12 +80,14 @@ const ProductOffers = ({ navigation }) => {
       </TouchableOpacity>
     );
   };
-  return (
+  return loading ? (
+    <LoadingIndicator />
+  ) : (
     <>
       <Header
-        title="Offers"
+        title={CONSTANTS.TITLES.OFFER}
         styleForBottom={{ marginBottom: 0 }}
-        onPress={goBack}
+        back={goBack}
       />
       <FlatList
         showsVerticalScrollIndicator={false}

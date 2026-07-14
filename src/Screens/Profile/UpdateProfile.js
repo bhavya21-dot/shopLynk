@@ -23,6 +23,7 @@ import { COLORS, METRICS } from '../../Config/AppStyling';
 import { VARIABLES } from '../../Config/Variables';
 import ImageCropPicker from 'react-native-image-crop-picker';
 import { CONSTANTS } from '../../Config/Constants';
+import { navigate } from '../../Helpers/Navigation';
 
 const UpdateProfile = ({ navigation }) => {
   const IMAGE_URI = `${VARIABLES.BASE_URL}upload/users/`;
@@ -138,7 +139,7 @@ const UpdateProfile = ({ navigation }) => {
       // }
       if (error.status === 428 && error.Otp) {
         setLoaderVisible(false);
-        navigation.navigate(CONSTANTS.NAV.PROFILE_OTP, {
+        navigate(CONSTANTS.NAV.PROFILE_OTP, {
           countryCode: error.Otp.country_code,
           contactNumber: error.Otp.mobile_no,
           from: 'update',

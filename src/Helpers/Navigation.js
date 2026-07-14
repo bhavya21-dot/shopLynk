@@ -6,6 +6,17 @@ import {
 
 export const navigationRef = createNavigationContainerRef();
 
+export const navigate = (name, params, merge = { merge: true }) => {
+  if (navigationRef.isReady()) {
+    navigationRef.navigate(name, params, merge);
+  }
+};
+
+export const replace = (name, params) => {
+  if (navigationRef.isReady()) {
+    navigationRef.dispatch(StackActions.replace(name, params));
+  }
+};
 export const goBack = () => {
   if (navigationRef.isReady()) {
     navigationRef.dispatch(CommonActions.goBack());
@@ -20,4 +31,6 @@ export const popToTop = () => {
 export default {
   goBack,
   popToTop,
+  navigate,
+  replace,
 };

@@ -18,7 +18,7 @@ const FormInput = ({
   value,
   onChangeText,
   label,
-  placeholder = 'Placeholder',
+  placeholder = CONSTANTS.PLACEHOLDER,
   iconName,
   multiline = false,
   passwordVisible,

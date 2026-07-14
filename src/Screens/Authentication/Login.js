@@ -24,6 +24,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { setAuthData, setGuest } from '../../Redux/Slices/authSlice';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
+import { navigate, replace } from '../../Helpers/Navigation';
 
 const LoginScreen = ({ navigation }) => {
   const isGuest = useSelector(state => state.auth.isGuest);
@@ -68,7 +69,7 @@ const LoginScreen = ({ navigation }) => {
       const response = await apiService.socialLogin(formData);
       Alert.alert('Success', 'You have been logged in socially using Google');
       dispatch(setAuthData({ token: response.token }));
-      navigation.replace(CONSTANTS.NAV.MAIN);
+      replace(CONSTANTS.NAV.MAIN);
       setVisible(false);
       console.log('Login Response: ', response);
       return response;
@@ -104,7 +105,7 @@ const LoginScreen = ({ navigation }) => {
             isGuest: false,
           }),
         );
-        navigation.replace(CONSTANTS.NAV.MAIN);
+        replace(CONSTANTS.NAV.MAIN);
         setVisible(false);
       }
     } catch (error) {
@@ -116,7 +117,7 @@ const LoginScreen = ({ navigation }) => {
   const handleGuest = () => {
     if (!isGuest) {
       dispatch(setGuest());
-      navigation.replace('Main');
+      replace(CONSTANTS.NAV.MAIN);
     }
   };
   return (
@@ -144,7 +145,7 @@ const LoginScreen = ({ navigation }) => {
             />
             <TextInput
               style={styles.textInput}
-              placeholder="Enter your email"
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.EMAIL}
               placeholderTextColor={COLORS.PLACEHOLDER}
               value={email}
               onChangeText={text => {
@@ -160,7 +161,7 @@ const LoginScreen = ({ navigation }) => {
             />
           </View>
           {showError && (
-            <Text style={styles.errorText}>* This field is required</Text>
+            <Text style={styles.errorText}>{CONSTANTS.REQUIRED}</Text>
           )}
         </View>
         <View style={styles.inputContainer}>
@@ -183,7 +184,7 @@ const LoginScreen = ({ navigation }) => {
                 }
               }}
               secureTextEntry={!passwordVisible}
-              placeholder="Enter your password"
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.PASSWORD}
               onSubmitEditing={() => Keyboard.dismiss()}
             />
             <TouchableOpacity
@@ -197,7 +198,7 @@ const LoginScreen = ({ navigation }) => {
             </TouchableOpacity>
           </View>
           {showError && (
-            <Text style={styles.errorText}>* This field is required</Text>
+            <Text style={styles.errorText}>{CONSTANTS.REQUIRED}</Text>
           )}
         </View>
         <View style={styles.rowContainer}>
@@ -228,7 +229,7 @@ const LoginScreen = ({ navigation }) => {
             <Text style={styles.checkboxLabel}>{CONSTANTS.REMEMBER}</Text>
           </TouchableOpacity>
           <TouchableOpacity
-            onPress={() => navigation.navigate('ForgotPass')}
+            onPress={() => navigate(CONSTANTS.NAV.FORGOT_PASS)}
             activeOpacity={0.8}
           >
             <Text style={styles.forgotText}>
@@ -252,9 +253,9 @@ const LoginScreen = ({ navigation }) => {
           message={CONSTANTS.LOADER_MESSAGES.LOGIN}
         />
         <Footer
-          text="Don't have an account? "
-          type="SignUp"
-          onPress={() => navigation.navigate(CONSTANTS.NAV.SIGNUP)}
+          text={CONSTANTS.NO_ACC}
+          type={CONSTANTS.SIGNUP}
+          onPress={() => navigate(CONSTANTS.NAV.SIGNUP)}
           guestBtn={handleGuest}
         />
       </ScrollView>

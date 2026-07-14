@@ -3,10 +3,11 @@ import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import LinearGradient from 'react-native-linear-gradient';
 import { COLORS, METRICS } from '../../Config/AppStyling';
+import { CONSTANTS } from '../../Config/Constants';
 
 const SectionsTabs = ({
-  option1 = 'Filter',
-  option2 = 'Sort',
+  option1 = CONSTANTS.TITLES.FILTER,
+  option2 = CONSTANTS.TITLES.SORT,
   activeTab,
   setActiveTab,
   filterCount = 0,

@@ -29,7 +29,7 @@ import { apiService } from '../../Helpers';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { PickerModal, LoaderModal, StatusModal } from '../../Components/Modals';
 import { CONSTANTS } from '../../Config/Constants';
-import { goBack, popToTop } from '../../Helpers/Navigation';
+import { goBack, popToTop, navigate } from '../../Helpers/Navigation';
 
 const AddProduct = ({ navigation, route }) => {
   const dispatch = useDispatch();
@@ -133,10 +133,10 @@ const AddProduct = ({ navigation, route }) => {
   }, []);
 
   const handleNav = () => {
-    navigation.replace(CONSTANTS.NAV.CATEGORIES, { from: 'Add' });
+    navigate(CONSTANTS.NAV.CATEGORIES, { from: 'Add' });
   };
   const handleSubNav = () => {
-    navigation.replace(CONSTANTS.NAV.SUB_CATEGORY, {
+    navigate(CONSTANTS.NAV.SUB_CATEGORY, {
       categoryId: selectedCategoryId,
     });
   };
@@ -403,14 +403,9 @@ const AddProduct = ({ navigation, route }) => {
       }
     } catch (error) {
       setError(true);
-      setMessage(error?.message);
+      setMessage(error?.message || error?.response?.data);
 
       console.log('Server Error:', error?.response?.data || error.message);
-
-      Alert.alert(
-        'Submission Failed',
-        error?.response?.data?.message || 'Unable to contact endpoint service.',
-      );
     }
   };
 
@@ -556,9 +551,7 @@ const AddProduct = ({ navigation, route }) => {
                 <FormSelector
                   label={CONSTANTS.LABELS.CONDITION}
                   placeholder={CONSTANTS.FORM_PLACEHOLDERS.CONDITION}
-                  onPress={() =>
-                    navigation.replace(CONSTANTS.NAV.PRODUCT_CONDITION)
-                  }
+                  onPress={() => navigate(CONSTANTS.NAV.PRODUCT_CONDITION)}
                   value={condition.label}
                 />
 
@@ -575,8 +568,8 @@ const AddProduct = ({ navigation, route }) => {
                   label={CONSTANTS.LABELS.SELL_METHOD}
                   selectedOption={sellMethod}
                   onSelect={handleSellMethodChange}
-                  option1="Buy Now"
-                  option2="Auction"
+                  option1={CONSTANTS.RADIO_OPTIONS.BUY}
+                  option2={CONSTANTS.RADIO_OPTIONS.AUCTION}
                 />
 
                 <FormInput
@@ -589,17 +582,17 @@ const AddProduct = ({ navigation, route }) => {
 
                 <RadioButton
                   label={CONSTANTS.LABELS.PROD_TYPE}
-                  option1="Genuine"
-                  option2="Copy"
+                  option1={CONSTANTS.RADIO_OPTIONS.GENUINE}
+                  option2={CONSTANTS.RADIO_OPTIONS.COPY}
                   selectedOption={productType}
                   onSelect={handleProductType}
                 />
 
                 <RadioButton
                   label={CONSTANTS.LABELS.FOR}
-                  option1="Men"
-                  option2="Women"
-                  option3="Unisex"
+                  option1={CONSTANTS.RADIO_OPTIONS.MEN}
+                  option2={CONSTANTS.RADIO_OPTIONS.WOMEN}
+                  option3={CONSTANTS.RADIO_OPTIONS.UNI}
                   selectedOption={gender}
                   onSelect={handleGenderChange}
                 />
@@ -627,9 +620,7 @@ const AddProduct = ({ navigation, route }) => {
                   label={CONSTANTS.LABELS.OFFER}
                   placeholder={CONSTANTS.FORM_PLACEHOLDERS.OFFER}
                   value={offer.label}
-                  onPress={() =>
-                    navigation.replace(CONSTANTS.NAV.PRODUCT_OFFERS)
-                  }
+                  onPress={() => navigate(CONSTANTS.NAV.PRODUCT_OFFERS)}
                 />
                 <PickerModal
                   visible={visible}

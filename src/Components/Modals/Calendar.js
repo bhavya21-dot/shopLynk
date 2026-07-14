@@ -173,14 +173,12 @@ const styles = StyleSheet.create({
   },
   cancelBtn: {
     width: METRICS.scale(120),
-    //backgroundColor: COLORS.GRAY_250,
     paddingVertical: METRICS.verticalScale(12),
     borderRadius: 12,
     alignItems: 'center',
   },
   selectBtn: {
     width: METRICS.scale(120),
-    //backgroundColor: COLORS.GRAY_250,
     paddingVertical: METRICS.verticalScale(12),
     borderRadius: 12,
     alignItems: 'center',
@@ -208,7 +206,7 @@ const styles = StyleSheet.create({
     width: METRICS.scale(70),
     paddingVertical: METRICS.verticalScale(10),
     alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.05)',
+    backgroundColor: COLORS.BLACK,
     borderRadius: 8,
   },
   yearText: {

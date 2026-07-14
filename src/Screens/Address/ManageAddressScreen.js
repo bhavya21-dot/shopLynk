@@ -20,7 +20,7 @@ import { apiService } from '../../Helpers';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { app_icons } from '../../Config/Icons';
-import { goBack } from '../../Helpers/Navigation';
+import { goBack, navigate } from '../../Helpers/Navigation';
 
 const ManageAddressScreen = ({ navigation }) => {
   const dispatch = useDispatch();
@@ -35,7 +35,7 @@ const ManageAddressScreen = ({ navigation }) => {
   const [loading, setLoading] = useState(false);
 
   const handleAdd = () => {
-    navigation.navigate(CONSTANTS.NAV.ADD_ADDRESS);
+    navigate(CONSTANTS.NAV.ADD_ADDRESS);
   };
 
   const handleSelectedAddress = async id => {
@@ -53,7 +53,7 @@ const ManageAddressScreen = ({ navigation }) => {
   };
 
   const handleEditAddress = item => {
-    navigation.navigate(CONSTANTS.NAV.ADD_ADDRESS, {
+    navigate(CONSTANTS.NAV.ADD_ADDRESS, {
       addressData: item,
       isEditing: true,
     });
@@ -112,7 +112,7 @@ const ManageAddressScreen = ({ navigation }) => {
         back={goBack}
       />
       {loading ? (
-        <LoadingIndicator size="large" />
+        <LoadingIndicator />
       ) : isGuest ? (
         <View style={styles.body}>
           <Image

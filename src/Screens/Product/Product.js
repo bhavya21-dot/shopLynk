@@ -22,6 +22,8 @@ import { apiService } from '../../Helpers';
 import { useSelector, useDispatch } from 'react-redux';
 import { app_icons } from '../../Config/Icons';
 import { setGuest } from '../../Redux/Slices/authSlice';
+import { CONSTANTS } from '../../Config/Constants';
+import { navigate, replace } from '../../Helpers/Navigation';
 
 const Product = ({ navigation }) => {
   const dispatch = useDispatch();
@@ -29,6 +31,20 @@ const Product = ({ navigation }) => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('Active');
+
+  const renderEmpty = () => (
+    <View style={styles.emptyContainer}>
+      <Text
+        style={{
+          fontSize: 16,
+          fontWeight: '600',
+          textAlign: 'center',
+        }}
+      >
+        No Products Found
+      </Text>
+    </View>
+  );
   useEffect(() => {
     if (!isGuest) {
       const fetchProducts = async () => {
@@ -46,23 +62,10 @@ const Product = ({ navigation }) => {
           setLoading(false);
           return response.data;
         } catch (error) {
-          if (error.status === 404 && error.message === 'No data was found.') {
+          if (error?.status == 404 && error?.message == 'No data was found.') {
+            renderEmpty();
             setLoading(false);
-            return (
-              <View style={styles.emptyContainer}>
-                <Text
-                  style={{
-                    fontSize: 16,
-                    fontWeight: '600',
-                    textAlign: 'center',
-                  }}
-                >
-                  No Products Found
-                </Text>
-              </View>
-            );
           }
-          Alert.alert('Failure', 'Unable to fetch seller products list');
           console.log('Error fetching seller list: ', error);
           return;
         }
@@ -71,26 +74,20 @@ const Product = ({ navigation }) => {
     }
   }, []);
 
-  const toggleSection = section => {
-    setActiveTab(prev => ({ ...prev, [section]: !prev[section] }));
-  };
-  const handleSection = () => {
-    if (activeTab === 'Active') {
-      setActiveTab('Sold');
-    } else if (activeTab === 'Sold') {
-      setActiveTab('Active');
-    }
-  };
   const handleNav = () => {
-    navigation.navigate('AddProduct');
+    navigate(CONSTANTS.NAV.ADD_PRODUCT);
   };
   const handleLogin = () => {
     dispatch(setGuest());
-    navigation.replace('Auth');
+    replace(CONSTANTS.NAV.AUTH);
   };
   return (
     <View style={styles.screenWrapper}>
-      <GlobalHeader title="Product" isSearch={true} isGrid={true} />
+      <GlobalHeader
+        title={CONSTANTS.TITLES.PRODUCT}
+        isSearch={true}
+        isGrid={true}
+      />
 
       {isGuest ? (
         <View style={styles.body}>
@@ -100,32 +97,28 @@ const Product = ({ navigation }) => {
             style={styles.emptyImage}
           />
           <Text style={styles.placeholderText}>
-            Oops! Looks like you are not logged in. Please{' '}
+            {CONSTANTS.PLACEHOLDER_1}
             <Text
-              style={[
-                styles.placeholderText,
-                { color: 'blue', textDecorationLine: 'underline' },
-              ]}
+              style={[styles.placeholderText, styles.link]}
               onPress={handleLogin}
             >
-              Login
+              {CONSTANTS.LOGIN}
             </Text>{' '}
-            to browse your products.
+            {CONSTANTS.USE_APP}
           </Text>
         </View>
       ) : loading ? (
-        <LoadingIndicator size="large" />
+        <LoadingIndicator />
       ) : (
         <>
           <SectionsTabs
-            option1="Active"
-            option2="Sold"
+            option1={CONSTANTS.RADIO_OPTIONS.ACTIVE}
+            option2={CONSTANTS.RADIO_OPTIONS.SOLD}
             activeTab={activeTab}
             setActiveTab={setActiveTab}
             icon={false}
           />
           <FlatList
-            bounces={false}
             numColumns={2}
             columnWrapperStyle={styles.rowWrapper}
             contentContainerStyle={styles.list}
@@ -237,5 +230,9 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  link: {
+    color: COLORS.BLUE,
+    textDecorationLine: 'underline',
   },
 });

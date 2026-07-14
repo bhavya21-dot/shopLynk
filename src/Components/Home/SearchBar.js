@@ -3,6 +3,7 @@ import React from 'react';
 import Icon from 'react-native-vector-icons/Ionicons';
 import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { COLORS, METRICS } from '../../Config/AppStyling';
+import { CONSTANTS } from '../../Config/Constants';
 
 const SearchBar = ({ search, setSearch, onFilter }) => {
   return (
@@ -16,7 +17,7 @@ const SearchBar = ({ search, setSearch, onFilter }) => {
         />
         <TextInput
           style={styles.searchInput}
-          placeholder="Search Products..."
+          placeholder={CONSTANTS.FORM_PLACEHOLDERS.SEARCH}
           placeholderTextColor={COLORS.BLACK}
           value={search}
           onChangeText={setSearch}
@@ -59,7 +60,7 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     height: METRICS.verticalScale(48),
-    backgroundColor: '#42424221',
+    backgroundColor: COLORS.OPAC_BLACK,
     borderRadius: METRICS.moderateScale(14),
     alignItems: 'center',
     paddingHorizontal: METRICS.scale(16),

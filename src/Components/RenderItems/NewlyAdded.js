@@ -25,7 +25,7 @@ const NewlyAdded = ({ item, isOutOfStock = true }) => {
         <Text style={styles.categoryText} numberOfLines={1}>
           {item.category_title}
         </Text>
-        <Text style={styles.timerText}></Text>
+        <Text style={styles.timerText} />
       </View>
 
       <View style={styles.buttons}>

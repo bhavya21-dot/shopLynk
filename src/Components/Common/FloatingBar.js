@@ -3,13 +3,15 @@ import React, { memo } from 'react';
 import Icon from 'react-native-vector-icons/Ionicons';
 import LinearGradient from 'react-native-linear-gradient';
 import { COLORS, METRICS } from '../../Config/AppStyling';
+import { CONSTANTS } from '../../Config/Constants';
+import { navigate } from '../../Helpers/Navigation';
 
 const TABS = [
-  { name: 'Dashboard', icon: 'home' },
-  { name: 'Cart', icon: 'compass-outline' },
-  { name: 'Products', icon: 'cube-outline' },
-  { name: 'Stores', icon: 'bag-outline' },
-  { name: 'Profile', icon: 'person' },
+  { name: CONSTANTS.DASHBOARD, icon: 'home' },
+  { name: CONSTANTS.NAV.CART, icon: 'compass-outline' },
+  { name: CONSTANTS.NAV.PRODUCTS, icon: 'cube-outline' },
+  { name: CONSTANTS.NAV.STORE, icon: 'bag-outline' },
+  { name: CONSTANTS.NAV.PROFILE, icon: 'person' },
 ];
 const FloatingBottomNavBar = ({ state, navigation }) => {
   return (
@@ -26,7 +28,7 @@ const FloatingBottomNavBar = ({ state, navigation }) => {
               canPreventDefault: true,
             });
             if (!isSelected && !event.defaultPrevented) {
-              navigation.navigate(route.name);
+              navigate(route.name);
             }
           };
           if (isSelected) {

@@ -6,7 +6,8 @@ import { FilterSection } from '../../Components/Home';
 import { ColorGrid } from '../../Components/RenderItems';
 import { RadioButton } from '../../Components/Product';
 import { METRICS } from '../../Config/AppStyling';
-import { goBack } from '../../Helpers/Navigation';
+import { goBack, replace } from '../../Helpers/Navigation';
+import { CONSTANTS } from '../../Config/Constants';
 
 const FilterSettings = ({ navigation, route }) => {
   const chosenCategory = route.params?.chosenCategory;
@@ -60,7 +61,7 @@ const FilterSettings = ({ navigation, route }) => {
         {activeTab === 'Filter' ? (
           <>
             <Header
-              title="Filter"
+              title={CONSTANTS.TITLES.FILTER}
               back={goBack}
               styleForBottom={styles.bottom}
             />
@@ -74,7 +75,7 @@ const FilterSettings = ({ navigation, route }) => {
             <FilterSection
               title={
                 selectedCategory.length === 0
-                  ? 'Category'
+                  ? CONSTANTS.TITLES.CATEGORIES
                   : `${selectedCategory
                       .map(category => category.name)
                       .join(', ')}`
@@ -82,12 +83,12 @@ const FilterSettings = ({ navigation, route }) => {
               isActive={activeSections.category}
               hasSelection={selectedCategory.length > 0}
               onPress={() =>
-                navigation.replace('Categories', { from: 'Filter' })
+                replace(CONSTANTS.NAV.CATEGORIES, { from: 'Filter' })
               }
             />
 
             <FilterSection
-              title="Sub Category"
+              title={CONSTANTS.TITLES.SUB_CATEGORY}
               isActive={activeSections.subCategory}
               onPress={() => console.log('Pressed sub category')}
             />
@@ -107,15 +108,14 @@ const FilterSettings = ({ navigation, route }) => {
             </FilterSection>
 
             <FilterSection
-              title="Gender"
+              title={CONSTANTS.LABELS.GENDER}
               isActive={activeSections.gender}
               onToggle={() => toggleSection('gender')}
             >
               <RadioButton
-                option1="Men"
-                option2="Women"
-                option3="Unisex"
-                label=""
+                option1={CONSTANTS.RADIO_OPTIONS.MEN}
+                option2={CONSTANTS.RADIO_OPTIONS.WOMEN}
+                option3={CONSTANTS.RADIO_OPTIONS.UNI}
                 selectedOption={selectedGender}
                 onSelect={value => setSelectedGender(value)}
               />

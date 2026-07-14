@@ -5,7 +5,7 @@ import { OtpStep } from './ForgotPassword';
 import { apiService } from '../../Helpers';
 import { useSelector, useDispatch } from 'react-redux';
 import { CONSTANTS } from '../../Config/Constants';
-import { goBack } from '../../Helpers/Navigation';
+import { goBack, replace } from '../../Helpers/Navigation';
 import { LoaderModal } from '../../Components/Modals';
 
 const OtpScreen = ({ navigation, route }) => {
@@ -66,7 +66,7 @@ const OtpScreen = ({ navigation, route }) => {
           {
             text: CONSTANTS.OK,
             onPress: () => {
-              navigation.replace(CONSTANTS.NAV.LOGIN);
+              replace(CONSTANTS.NAV.LOGIN);
             },
           },
         ]);

@@ -9,6 +9,7 @@ import React, { useRef } from 'react';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import LinearGradient from 'react-native-linear-gradient';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import { CONSTANTS } from '../../Config/Constants';
 
 const AddressPills = ({
   item,
@@ -128,8 +129,8 @@ const AddressPills = ({
             handleDeleteAddress(item.id);
           }}
         >
-          <Text style={styles.deleteSwipeText}>✕</Text>
-          <Text style={styles.deleteSubLabel}>Delete</Text>
+          <Icon name="delete" size={30} color={COLORS.RED} />
+          {/* <Text style={styles.deleteSubLabel}>{CONSTANTS.DELETE}</Text> */}
         </TouchableOpacity>
       </ScrollView>
     </View>
@@ -244,5 +245,9 @@ const styles = StyleSheet.create({
     borderRadius: METRICS.moderateScale(12),
     borderWidth: StyleSheet.hairlineWidth,
     backgroundColor: COLORS.GRAY_350,
+  },
+  deleteSubLabel: {
+    fontWeight: '500',
+    color: COLORS.TITLE,
   },
 });

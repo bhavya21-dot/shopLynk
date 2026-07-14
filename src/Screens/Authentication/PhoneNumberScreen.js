@@ -4,7 +4,7 @@ import { withGradientBG } from '../../Components/HOC';
 import { Header, FormInput, Button } from '../../Components/Common';
 import { apiService } from '../../Helpers';
 import { METRICS } from '../../Config/AppStyling';
-import { goBack } from '../../Helpers/Navigation';
+import { goBack, navigate } from '../../Helpers/Navigation';
 import { CONSTANTS } from '../../Config/Constants';
 import { LoaderModal } from '../../Components/Modals';
 
@@ -37,7 +37,7 @@ const PhoneNumberScreen = ({ navigation, route }) => {
       setVisible(true);
       const response = await apiService.sendOTP(phoneFormData, userToken);
       Alert.alert('OTP Sent');
-      navigation.navigate('OTP', {
+      navigate(CONSTANTS.NAV.OTP, {
         countryCode: countryCode.trim(),
         contactNumber: contactNumber.trim(),
         userToken: userToken,
@@ -64,8 +64,8 @@ const PhoneNumberScreen = ({ navigation, route }) => {
         <FormInput
           value={contactNumber}
           onChangeText={setContactNumber}
-          label="Phone"
-          placeholder="Enter your number"
+          label={CONSTANTS.LABELS.PHONE}
+          placeholder={CONSTANTS.FORM_PLACEHOLDERS.PHONE}
           iconName="phone"
           keyboardType={CONSTANTS.KEYBOARD.PHONE}
         />

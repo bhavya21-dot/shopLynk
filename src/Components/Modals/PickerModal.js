@@ -18,10 +18,7 @@ const PickerModal = ({ visible, onClose, onCamera, onGallery }) => {
         activeOpacity={1}
         onPress={onClose}
       >
-        <View
-          style={styles.modalContentCard}
-          onStartShouldSetResponder={() => true}
-        >
+        <View style={styles.modalContentCard}>
           <Text style={styles.title}>{CONSTANTS.CHOOSE}</Text>
 
           <View style={styles.iconRow}>

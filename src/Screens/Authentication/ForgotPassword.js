@@ -15,7 +15,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { Button } from '../../Components/Common';
 import { formatTime, apiService } from '../../Helpers';
-import { useNavigation } from '@react-navigation/native';
+import { replace } from '../../Helpers/Navigation';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 
@@ -327,7 +327,7 @@ const ForgotPassword = ({ navigation }) => {
 
   const handleFinish = () => {
     console.log('Password has been reset for: ', email);
-    navigation.replace(CONSTANTS.NAV.LOGIN);
+    replace(CONSTANTS.NAV.LOGIN);
   };
   return (
     <KeyboardAvoidingView>

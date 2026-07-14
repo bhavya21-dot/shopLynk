@@ -55,7 +55,7 @@ const HomeHeader = ({ isGuest }) => {
 
         {isGuest ? (
           <View style={styles.guestStyle}>
-            <Text style={styles.addressText}>Welcome to ShopLynk</Text>
+            <Text style={styles.addressText}>{CONSTANTS.GUEST_WELCOME}</Text>
           </View>
         ) : (
           <View style={styles.addressContainer}>

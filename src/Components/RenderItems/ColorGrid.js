@@ -1,6 +1,4 @@
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
-import React, { useEffect, useState } from 'react';
-import { apiService } from '../../Helpers';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 
 const ColorGrid = ({ selectedColorId, onSelectColor, colors }) => {
@@ -18,7 +16,6 @@ const ColorGrid = ({ selectedColorId, onSelectColor, colors }) => {
               style={[
                 styles.colorCircle,
                 { backgroundColor: colorItem.color_code },
-                colorItem.color_code === '#FFFFFF' && styles.whiteBorder,
               ]}
             >
               {isSelected && (
@@ -28,8 +25,8 @@ const ColorGrid = ({ selectedColorId, onSelectColor, colors }) => {
                     {
                       color:
                         colorItem.color_code === '#FFFFFF'
-                          ? '#000000'
-                          : '#FFFFFF',
+                          ? COLORS.BLACK
+                          : COLORS.WHITE,
                     },
                   ]}
                 >
@@ -73,10 +70,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 3,
     elevation: 2,
-  },
-  whiteBorder: {
-    borderWidth: 1,
-    borderColor: COLORS.GRAY_310,
   },
   checkmark: {
     fontSize: METRICS.moderateScale(14),
