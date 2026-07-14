@@ -9,7 +9,7 @@ import {
 import React, { useState } from 'react';
 import { Calendar } from 'react-native-calendars';
 import Entypo from 'react-native-vector-icons/Entypo';
-import { todayDate } from '../../Helpers';
+import { todayDate } from '../../Helpers/DateTimeFormat';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 

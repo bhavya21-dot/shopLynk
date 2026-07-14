@@ -4,7 +4,6 @@ import {
   View,
   KeyboardAvoidingView,
   ScrollView,
-  TextInput,
   TouchableOpacity,
   Alert,
   Image,
@@ -14,7 +13,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import withGradientBG from '../../Components/HOC/withGradientBG';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
-import { Button, GradientIcon, Footer, Divider } from '../../Components/Common';
+import { Button, Footer, Divider, FormInput } from '../../Components/Common';
 import { LoaderModal } from '../../Components/Modals';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { VARIABLES } from '../../Config/Variables';
@@ -26,7 +25,7 @@ import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { navigate, replace } from '../../Helpers/Navigation';
 
-const LoginScreen = ({ navigation }) => {
+const LoginScreen = () => {
   const isGuest = useSelector(state => state.auth.isGuest);
   //console.log('isGuest: ', isGuest);
   const dispatch = useDispatch();
@@ -34,9 +33,8 @@ const LoginScreen = ({ navigation }) => {
   const [password, setPassword] = useState('');
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
-  const [showError, setShowError] = useState(false);
-  //console.log('Show error: ', showError);
   const passwordRef = useRef(null);
+  const [showError, setShowError] = useState(false);
 
   const [visible, setVisible] = useState(false);
 
@@ -81,36 +79,35 @@ const LoginScreen = ({ navigation }) => {
   };
 
   const handleLogin = async () => {
-    if (!isFormValid()) {
-      setShowError(true);
-      return;
-    }
-    setShowError(false);
-
     const loginFormData = new FormData();
     loginFormData.append('email', email.trim());
     loginFormData.append('password', password);
 
-    try {
-      setVisible(true);
-      const response = await apiService.login(loginFormData);
-      if (rememberMe === true) {
-        await StoreToken.saveToken(response.token);
+    if (!isFormValid()) {
+      setShowError(true);
+      return;
+    } else {
+      try {
+        setVisible(true);
+        const response = await apiService.login(loginFormData);
+        if (rememberMe === true) {
+          await StoreToken.saveToken(response.token);
+        }
+        if (response && response.token) {
+          dispatch(
+            setAuthData({
+              token: response.token,
+              user: response.user || {},
+              isGuest: false,
+            }),
+          );
+          replace(CONSTANTS.NAV.MAIN);
+          setVisible(false);
+        }
+      } catch (error) {
+        Alert.alert('Login failed', error.message || 'Please try again');
+        console.log('Login error: ', error);
       }
-      if (response && response.token) {
-        dispatch(
-          setAuthData({
-            token: response.token,
-            user: response.user || {},
-            isGuest: false,
-          }),
-        );
-        replace(CONSTANTS.NAV.MAIN);
-        setVisible(false);
-      }
-    } catch (error) {
-      Alert.alert('Login failed', error.message || 'Please try again');
-      console.log('Login error: ', error);
     }
   };
 
@@ -135,71 +132,32 @@ const LoginScreen = ({ navigation }) => {
           {CONSTANTS.SUBTITLES.CREDENTIAL_SUBTITLE}
         </Text>
         <View style={styles.inputContainer}>
-          <Text style={styles.inputLabel}>{CONSTANTS.EMAIL_ID}</Text>
-          <View style={[styles.inputRow, showError && styles.errorRow]}>
-            <GradientIcon
-              name="email-outline"
-              size={METRICS.moderateScale(20)}
-              Library={Icon}
-              style={styles.iconSpace}
-            />
-            <TextInput
-              style={styles.textInput}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.EMAIL}
-              placeholderTextColor={COLORS.PLACEHOLDER}
-              value={email}
-              onChangeText={text => {
-                setEmial(text);
-                if (showError) {
-                  setShowError(false);
-                }
-              }}
-              autoCapitalize="none"
-              autoFocus
-              onSubmitEditing={() => passwordRef.current?.focus()}
-              returnKeyType="next"
-            />
-          </View>
-          {showError && (
-            <Text style={styles.errorText}>{CONSTANTS.REQUIRED}</Text>
-          )}
+          <FormInput
+            label={CONSTANTS.LABELS.EMAIL}
+            iconName="email-outline"
+            placeholder={CONSTANTS.FORM_PLACEHOLDERS.EMAIL}
+            value={email}
+            onChangeText={setEmial}
+            autoFocus={true}
+            onSubmitEditing={() => passwordRef.current?.focus()}
+            returnKeyType="next"
+            showError={showError && !email.trim()}
+          />
         </View>
         <View style={styles.inputContainer}>
-          <Text style={styles.inputLabel}>{CONSTANTS.PASSWORD}</Text>
-          <View style={[styles.inputRow, showError && styles.errorRow]}>
-            <GradientIcon
-              name="lock-outline"
-              size={METRICS.moderateScale(20)}
-              Library={Icon}
-              style={styles.iconSpace}
-            />
-            <TextInput
-              ref={passwordRef}
-              style={styles.textInput}
-              value={password}
-              onChangeText={pass => {
-                setPassword(pass);
-                if (showError) {
-                  setShowError(false);
-                }
-              }}
-              secureTextEntry={!passwordVisible}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.PASSWORD}
-              onSubmitEditing={() => Keyboard.dismiss()}
-            />
-            <TouchableOpacity
-              onPress={() => setPasswordVisible(!passwordVisible)}
-            >
-              <Icon
-                name={passwordVisible ? 'eye-outline' : 'eye-off-outline'}
-                size={METRICS.moderateScale(20)}
-                color={COLORS.BLACK_LIGHT}
-              />
-            </TouchableOpacity>
-          </View>
-          {showError && (
-            <Text style={styles.errorText}>{CONSTANTS.REQUIRED}</Text>
-          )}
+          <FormInput
+            iconName="lock-outline"
+            ref={passwordRef}
+            label={CONSTANTS.PASSWORD}
+            value={password}
+            onChangeText={setPassword}
+            isPassword={true}
+            passwordVisible={passwordVisible}
+            setPasswordVisible={setPasswordVisible}
+            placeholder={CONSTANTS.FORM_PLACEHOLDERS.PASSWORD}
+            onSubmitEditing={() => Keyboard.dismiss()}
+            showError={showError && !isFormValid()}
+          />
         </View>
         <View style={styles.rowContainer}>
           <TouchableOpacity

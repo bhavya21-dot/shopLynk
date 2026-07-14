@@ -251,7 +251,6 @@ export const OtpStep = ({ onVerify, back, onResend }) => {
     }
   };
 
-  const isComplete = otp.every(digit => digit !== '');
   return (
     <KeyboardAvoidingView
       behavior={
@@ -326,7 +325,7 @@ const ForgotPassword = ({ navigation }) => {
   };
 
   const handleFinish = () => {
-    console.log('Password has been reset for: ', email);
+    //console.log('Password has been reset for: ', email);
     replace(CONSTANTS.NAV.LOGIN);
   };
   return (

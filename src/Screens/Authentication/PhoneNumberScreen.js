@@ -1,4 +1,4 @@
-import { Alert, StyleSheet, View } from 'react-native';
+import { Alert, Keyboard, StyleSheet, View } from 'react-native';
 import React, { useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import { Header, FormInput, Button } from '../../Components/Common';
@@ -68,6 +68,9 @@ const PhoneNumberScreen = ({ navigation, route }) => {
           placeholder={CONSTANTS.FORM_PLACEHOLDERS.PHONE}
           iconName="phone"
           keyboardType={CONSTANTS.KEYBOARD.PHONE}
+          autoFocus={true}
+          onSubmitEditing={() => Keyboard.dismiss()}
+          showError={!contactNumber}
         />
 
         <View style={styles.top}>

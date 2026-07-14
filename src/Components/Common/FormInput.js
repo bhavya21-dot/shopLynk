@@ -32,6 +32,8 @@ const FormInput = ({
   autoFocus,
   onSubmitEditing,
   returnKeyType = 'default',
+  showError = false,
+  errorStyle,
   ...props
 }) => {
   return (
@@ -39,10 +41,10 @@ const FormInput = ({
       <Text style={styles.inputLabel}>{label}</Text>
       <View style={styles.inputRow}>
         {iconName && (
-          <Icon
+          <GradientIcon
             name={iconName}
-            size={METRICS.moderateScale(20)}
-            color={COLORS.PURPLE}
+            size={METRICS.moderateScale(22)}
+            Library={Icon}
             style={styles.icon}
           />
         )}
@@ -65,23 +67,25 @@ const FormInput = ({
             }}
           />
         ) : (
-          <TextInput
-            style={styles.textInput}
-            placeholder={placeholder}
-            placeholderTextColor={COLORS.PLACEHOLDER}
-            value={value}
-            onChangeText={onChangeText}
-            keyboardType={keyboardType}
-            autoCapitalize="none"
-            secureTextEntry={isPassword && !passwordVisible ? true : false}
-            multiline={false}
-            numberOfLines={5}
-            ref={ref}
-            onSubmitEditing={onSubmitEditing}
-            autoFocus={autoFocus}
-            returnKeyType={returnKeyType}
-            {...props}
-          />
+          <>
+            <TextInput
+              style={styles.textInput}
+              placeholder={placeholder}
+              placeholderTextColor={COLORS.PLACEHOLDER}
+              value={value}
+              onChangeText={onChangeText}
+              keyboardType={keyboardType}
+              autoCapitalize="none"
+              secureTextEntry={isPassword && !passwordVisible ? true : false}
+              multiline={false}
+              numberOfLines={5}
+              ref={ref}
+              onSubmitEditing={onSubmitEditing}
+              autoFocus={autoFocus}
+              returnKeyType={returnKeyType}
+              {...props}
+            />
+          </>
         )}
         {isPassword && !isDropdown && (
           <TouchableOpacity
@@ -104,6 +108,9 @@ const FormInput = ({
           </TouchableOpacity>
         )}
       </View>
+      {showError && (
+        <Text style={[styles.errorText, errorStyle]}>{CONSTANTS.REQUIRED}</Text>
+      )}
     </View>
   );
 };
@@ -157,5 +164,11 @@ const styles = StyleSheet.create({
   itemText: {
     fontSize: METRICS.moderateScale(15),
     color: COLORS.BLACK_LIGHT,
+  },
+  errorText: {
+    color: COLORS.RED,
+    fontSize: 12,
+    marginTop: METRICS.verticalScale(-18),
+    marginBottom: METRICS.verticalScale(15),
   },
 });

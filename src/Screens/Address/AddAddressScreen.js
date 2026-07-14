@@ -56,6 +56,7 @@ const AddAddressScreen = ({ route }) => {
   const [statusVisible, setStatusVisible] = useState(false);
   const [error, setError] = useState(false);
   const [message, setMessage] = useState('');
+  const [showError, setShowError] = useState(false);
 
   useEffect(() => {
     if (Platform.OS === CONSTANTS.PLATFORMS.ANDROID) {
@@ -102,7 +103,7 @@ const AddAddressScreen = ({ route }) => {
       !zipCode ||
       !country
     ) {
-      Alert.alert('Missing Info', 'Please fill in all mandatory fields.');
+      setShowError(true);
       return;
     }
     const formData = new FormData();
@@ -216,13 +217,6 @@ const AddAddressScreen = ({ route }) => {
                   latitude: region.latitude,
                   longitude: region.longitude,
                 }}
-                draggable
-                onDragEnd={event =>
-                  handleRegionChange({
-                    ...region,
-                    ...event.nativeEvent.coordinate,
-                  })
-                }
                 title={CONSTANTS.TITLES.DELIVERY_LOCATION}
                 description={CONSTANTS.DELIVERY_DESCRIPTION}
               />
@@ -252,6 +246,7 @@ const AddAddressScreen = ({ route }) => {
               onSubmitEditing={() => houseRef.current?.focus()}
               autoFocus={isEditing ? false : true}
               returnKeyType="next"
+              showError={showError && !fullname}
             />
             <FormInput
               ref={houseRef}
@@ -261,6 +256,7 @@ const AddAddressScreen = ({ route }) => {
               placeholder={CONSTANTS.FORM_PLACEHOLDERS.HOUSE}
               onSubmitEditing={() => streetRef.current?.focus()}
               returnKeyType="next"
+              showError={showError && !houseNumber}
             />
             <FormInput
               ref={streetRef}
@@ -270,6 +266,7 @@ const AddAddressScreen = ({ route }) => {
               placeholder={CONSTANTS.FORM_PLACEHOLDERS.STREET}
               onSubmitEditing={() => landmarkRef.current?.focus()}
               returnKeyType="next"
+              showError={showError && !streetName}
             />
             <FormInput
               ref={landmarkRef}
@@ -279,6 +276,7 @@ const AddAddressScreen = ({ route }) => {
               placeholder={CONSTANTS.FORM_PLACEHOLDERS.LANDMARK}
               onSubmitEditing={() => cityRef.current?.focus()}
               returnKeyType="next"
+              showError={showError && !landmark}
             />
             <FormInput
               ref={cityRef}
@@ -288,6 +286,7 @@ const AddAddressScreen = ({ route }) => {
               placeholder={CONSTANTS.FORM_PLACEHOLDERS.CITY}
               onSubmitEditing={() => stateRef.current?.focus()}
               returnKeyType="next"
+              showError={showError && !city}
             />
             <FormInput
               ref={stateRef}
@@ -297,6 +296,7 @@ const AddAddressScreen = ({ route }) => {
               placeholder={CONSTANTS.FORM_PLACEHOLDERS.STATE}
               onSubmitEditing={() => countryRef.current?.focus()}
               returnKeyType="next"
+              showError={showError && !state}
             />
             <FormInput
               ref={countryRef}
@@ -306,6 +306,7 @@ const AddAddressScreen = ({ route }) => {
               placeholder={CONSTANTS.FORM_PLACEHOLDERS.COUNTRY}
               onSubmitEditing={() => zipRef.current?.focus()}
               returnKeyType="next"
+              showError={showError && !country}
             />
             <FormInput
               ref={zipRef}
@@ -315,15 +316,10 @@ const AddAddressScreen = ({ route }) => {
               placeholder={CONSTANTS.FORM_PLACEHOLDERS.ZIP}
               onSubmitEditing={() => Keyboard.dismiss()}
               returnKeyType="done"
+              showError={showError && !zipCode}
             />
           </View>
         </ScrollView>
-        <Button
-          text={CONSTANTS.SUBMIT}
-          style={styles.submitBtn}
-          btnHeight={styles.height}
-          onPress={handleSave}
-        />
         <LoaderModal
           visible={visible}
           message={
@@ -339,6 +335,12 @@ const AddAddressScreen = ({ route }) => {
           message={message ? message : CONSTANTS.MODAL.EDIT_ADDRESS}
         />
       </KeyboardAvoidingView>
+      <Button
+        text={CONSTANTS.SUBMIT}
+        style={styles.submitBtn}
+        btnHeight={styles.height}
+        onPress={handleSave}
+      />
     </>
   );
 };

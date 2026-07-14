@@ -12,7 +12,11 @@ import {
 import React, { useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import { Header, FormInput, Button } from '../../Components/Common';
-import { CalendarComp, LoaderModal } from '../../Components/Modals';
+import {
+  CalendarComp,
+  LoaderModal,
+  PickerModal,
+} from '../../Components/Modals';
 import { RadioButton } from '../../Components/Product';
 import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
@@ -29,20 +33,22 @@ const UpdateProfile = ({ navigation }) => {
   const IMAGE_URI = `${VARIABLES.BASE_URL}upload/users/`;
   const dispatch = useDispatch();
   const { user, token } = useSelector(state => state.auth);
-  console.log('User for update screen: ', user);
+  //console.log('User for update screen: ', user);
   const [selectedOption, setSelectedOption] = useState('Male');
   const [name, setName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
   const [phone, setPhone] = useState(user?.contact_number || '');
-  console.log('Phone: ', phone);
+  //console.log('Phone: ', phone);
   const [birthdate, setBirthdate] = useState(user?.birthdate || '');
-  console.log('birthdate: ', birthdate);
+  //console.log('birthdate: ', birthdate);
   const [profilePhoto, setProfilePhoto] = useState(user?.profile_picture);
   // console.log('Profile Photo: ', profilePhoto);
   // console.log('Redux profile photo object: ', user?.profile_picture);
   const gender = user?.gender;
   const [calendarVisible, setCalendarVisible] = useState(false);
   const [loaderVisible, setLoaderVisible] = useState(false);
+  const [modalVisible, setModalVisible] = useState(false);
+  const [showError, setShowError] = useState(false);
 
   const checkPhoneChange = phone.trim() !== (user?.contact_number).trim();
   const isNewPhone = checkPhoneChange ? 1 : 0;
@@ -53,6 +59,30 @@ const UpdateProfile = ({ navigation }) => {
 
   const goBack = () => {
     navigation.goBack();
+  };
+
+  const handleCamera = () => {
+    ImageCropPicker.openCamera({
+      width: 1200,
+      height: 1200,
+      cropping: true,
+      mediaType: 'photo',
+    })
+      .then(image => {
+        setProfilePhoto({
+          uri: image.path.startsWith('file://')
+            ? image.path
+            : `file://${image.path}`,
+          name: image.filename,
+          type: image.mime,
+        });
+        dispatch(updateProfile({ profile_picture: profilePhoto }));
+      })
+      .catch(error => {
+        if (error.message !== 'User cancelled image selection') {
+          console.log('Cover Pick Error: ', error.message);
+        }
+      });
   };
   const handleProfilePic = () => {
     ImageCropPicker.openPicker({
@@ -79,29 +109,16 @@ const UpdateProfile = ({ navigation }) => {
       });
   };
 
-  // const isEmailValid = () => {
-  //   // TODO: Change the email Regex
-  //   const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-  //   const cleanEmail = email.trim();
+  const isFormValid = () => {
+    return name.length > 0 && email.trim().length > 0 && phone;
+  };
 
-  //   if (!cleanEmail) {
-  //     Alert.alert('Field Empty', 'Please fill in all the fields');
-  //     return;
-  //   }
-  //   if (!emailRegex.test(cleanEmail)) {
-  //     Alert.alert(
-  //       'Invalid email',
-  //       'Please enter a valid email (e.g. user@example.com)',
-  //     );
-  //     return;
-  //   }
-  //   setEmail(cleanEmail);
-  // };
   const handleSave = async () => {
-    // if (!isEmailValid()) {
-    //   Alert.alert('Failure', 'Invalid Email');
-    //   return;
-    // }
+    if (!isFormValid()) {
+      setShowError(true);
+      return;
+    }
+
     const formData = new FormData();
 
     formData.append('name', name);
@@ -178,7 +195,7 @@ const UpdateProfile = ({ navigation }) => {
         <TouchableOpacity
           style={styles.profileCamera}
           activeOpacity={0.8}
-          onPress={handleProfilePic}
+          onPress={() => setModalVisible(true)}
         >
           <LinearGradient
             colors={[COLORS.GRADIENT_1, COLORS.GRADIENT_2, COLORS.GRADIENT_3]}
@@ -208,12 +225,14 @@ const UpdateProfile = ({ navigation }) => {
             value={name}
             onChangeText={setName}
             placeholder={CONSTANTS.FORM_PLACEHOLDERS.NAME}
+            showError={showError && !name}
           />
           <FormInput
             label={CONSTANTS.LABELS.EMAIL}
             value={email}
             onChangeText={setEmail}
             placeholder={CONSTANTS.FORM_PLACEHOLDERS.EMAIL}
+            showError={showError && !email.trim()}
           />
           <FormInput
             label={CONSTANTS.LABELS.PHONE}
@@ -221,6 +240,7 @@ const UpdateProfile = ({ navigation }) => {
             onChangeText={setPhone}
             placeholder={CONSTANTS.FORM_PLACEHOLDERS.PHONE}
             keyboardType={CONSTANTS.KEYBOARD.PHONE}
+            showError={showError && !phone}
           />
           <FormInput
             label={CONSTANTS.LABELS.DOB}
@@ -242,6 +262,12 @@ const UpdateProfile = ({ navigation }) => {
         <LoaderModal
           visible={loaderVisible}
           message={CONSTANTS.LOADER_MESSAGES.UPDATE_PROFILE}
+        />
+        <PickerModal
+          visible={modalVisible}
+          onCamera={handleCamera}
+          onGallery={handleProfilePic}
+          onClose={() => setModalVisible(false)}
         />
         <CalendarComp
           visible={calendarVisible}

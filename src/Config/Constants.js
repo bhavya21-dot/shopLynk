@@ -59,7 +59,7 @@ export const CONSTANTS = {
   DELIVER_AT: 'Deliver At',
   NO_ADDRESS: 'No address selected',
   SELECT_YEAR: 'Select Year',
-  REQUIRED: '* This filed is required',
+  REQUIRED: '* This field is required',
 
   TITLES: {
     PRODUCT: 'Product',

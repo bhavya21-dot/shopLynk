@@ -30,7 +30,7 @@ import { CONSTANTS } from '../../Config/Constants';
 import { LoaderModal, PickerModal, StatusModal } from '../../Components/Modals';
 import { navigate, replace } from '../../Helpers/Navigation';
 
-const SignUpScreen = ({ navigation }) => {
+const SignUpScreen = () => {
   const dispatch = useDispatch();
   const { user, isGuest } = useSelector(state => state.auth);
   const [name, setName] = useState('');
@@ -49,6 +49,7 @@ const SignUpScreen = ({ navigation }) => {
   const [statusVisible, setStatusVisible] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState(false);
+  const [showError, setShowError] = useState(false);
 
   const genderOptions = [
     { label: 'Male', value: 'Male' },
@@ -61,6 +62,15 @@ const SignUpScreen = ({ navigation }) => {
       dispatch(setGuest());
       replace(CONSTANTS.NAV.MAIN);
     }
+  };
+
+  const isFormValid = () => {
+    return (
+      email.trim().length > 0 &&
+      name.length > 0 &&
+      gender &&
+      password.length > 0
+    );
   };
 
   const handleImagePick = () => {
@@ -117,8 +127,8 @@ const SignUpScreen = ({ navigation }) => {
   };
 
   const handleRegister = async () => {
-    if (!email || !password || !name || !gender) {
-      Alert.alert('Missing Fields', 'Please fill in all the fields');
+    if (!isFormValid()) {
+      setShowError(true);
       return;
     }
     if (!agreeTerms) {
@@ -274,6 +284,8 @@ const SignUpScreen = ({ navigation }) => {
             autoFocus
             onSubmitEditing={() => emailRef.current?.focus()}
             returnKeyType="next"
+            showError={showError && !name}
+            errorStyle={styles.errorBottom}
           />
           <FormInput
             ref={emailRef}
@@ -283,6 +295,8 @@ const SignUpScreen = ({ navigation }) => {
             placeholder={CONSTANTS.FORM_PLACEHOLDERS.EMAIL}
             onSubmitEditing={() => passwordRef.current?.focus()}
             returnKeyType="next"
+            showError={showError && !email.trim()}
+            errorStyle={styles.errorBottom}
           />
           <FormInput
             label={CONSTANTS.LABELS.GENDER}
@@ -291,6 +305,8 @@ const SignUpScreen = ({ navigation }) => {
             placeholder={CONSTANTS.FORM_PLACEHOLDERS.GENDER}
             isDropdown={true}
             dropdownData={genderOptions}
+            showError={showError && !gender}
+            errorStyle={styles.errorBottom}
           />
           <FormInput
             ref={passwordRef}
@@ -302,6 +318,8 @@ const SignUpScreen = ({ navigation }) => {
             passwordVisible={passwordVisible}
             setPasswordVisible={setPasswordVisible}
             onSubmitEditing={() => Keyboard.dismiss()}
+            showError={showError && !password}
+            errorStyle={styles.errorBottom}
           />
           {/* Checkbox */}
           <View style={styles.checkboxContainer}>
@@ -479,5 +497,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: METRICS.verticalScale(35),
+  },
+  errorBottom: {
+    marginBottom: METRICS.verticalScale(10),
   },
 });
