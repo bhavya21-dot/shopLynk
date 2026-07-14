@@ -4,8 +4,9 @@ import { withGradientBG } from '../../Components/HOC';
 import { Header, FormInput, Button } from '../../Components/Common';
 import { apiService } from '../../Helpers';
 import { METRICS } from '../../Config/AppStyling';
-import { useSelector } from 'react-redux';
+import { goBack } from '../../Helpers/Navigation';
 import { CONSTANTS } from '../../Config/Constants';
+import { LoaderModal } from '../../Components/Modals';
 
 const PhoneNumberScreen = ({ navigation, route }) => {
   const { userData, userToken } = route.params;
@@ -13,9 +14,7 @@ const PhoneNumberScreen = ({ navigation, route }) => {
   const [countryCode, setCountryCode] = useState('+91');
   const [contactNumber, setContactNumber] = useState('');
 
-  const handleBack = () => {
-    navigation.goBack();
-  };
+  const [visible, setVisible] = useState(false);
 
   const handlePress = async () => {
     if (!contactNumber) {
@@ -35,6 +34,7 @@ const PhoneNumberScreen = ({ navigation, route }) => {
     phoneFormData.append('contact_number', contactNumber.trim());
 
     try {
+      setVisible(true);
       const response = await apiService.sendOTP(phoneFormData, userToken);
       Alert.alert('OTP Sent');
       navigation.navigate('OTP', {
@@ -44,6 +44,7 @@ const PhoneNumberScreen = ({ navigation, route }) => {
         userData: userData,
         from: 'phone',
       });
+      setVisible(false);
       return response.data;
     } catch (error) {
       Alert.alert('Error' || error.message, 'Failed to send OTP');
@@ -53,10 +54,10 @@ const PhoneNumberScreen = ({ navigation, route }) => {
   return (
     <>
       <Header
-        title="Phone Number"
-        subtitle="We will send you a verificaton code to verify your phone number"
+        title={CONSTANTS.TITLES.PHONE_NUMBER}
+        subtitle={CONSTANTS.SUBTITLES.VERIFY_PHONE}
         styleForBottom={styles.bottom}
-        back={handleBack}
+        back={goBack}
       />
 
       <View style={styles.padding}>
@@ -72,6 +73,10 @@ const PhoneNumberScreen = ({ navigation, route }) => {
         <View style={styles.top}>
           <Button text={CONSTANTS.SEND} onPress={handlePress} />
         </View>
+        <LoaderModal
+          visible={visible}
+          message={CONSTANTS.LOADER_MESSAGES.SEND_OTP}
+        />
       </View>
     </>
   );

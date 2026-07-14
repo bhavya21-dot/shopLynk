@@ -11,6 +11,7 @@ import { Calendar } from 'react-native-calendars';
 import Entypo from 'react-native-vector-icons/Entypo';
 import { todayDate } from '../../Helpers';
 import { COLORS, METRICS } from '../../Config/AppStyling';
+import { CONSTANTS } from '../../Config/Constants';
 
 const CalendarComp = ({ visible, onClose, onSelect }) => {
   const today = todayDate();
@@ -45,7 +46,9 @@ const CalendarComp = ({ visible, onClose, onSelect }) => {
         <View style={styles.container}>
           {showYearPicker ? (
             <View style={styles.yearPickerContainer}>
-              <Text style={styles.yearPickerTitle}>Select Year</Text>
+              <Text style={styles.yearPickerTitle}>
+                {CONSTANTS.SELECT_YEAR}
+              </Text>
               <ScrollView
                 contentContainerStyle={styles.yearGrid}
                 showsVerticalScrollIndicator={false}
@@ -64,7 +67,7 @@ const CalendarComp = ({ visible, onClose, onSelect }) => {
                 style={styles.closeYearBtn}
                 onPress={() => setShowYearPicker(false)}
               >
-                <Text style={styles.cancelText}>Back</Text>
+                <Text style={styles.cancelText}>{CONSTANTS.BACK}</Text>
               </TouchableOpacity>
             </View>
           ) : (
@@ -130,13 +133,13 @@ const CalendarComp = ({ visible, onClose, onSelect }) => {
               />
               <View style={styles.buttonRow}>
                 <TouchableOpacity style={styles.cancelBtn} onPress={onClose}>
-                  <Text style={styles.cancelText}>Cancel</Text>
+                  <Text style={styles.cancelText}>{CONSTANTS.CANCEL}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={styles.selectBtn}
                   onPress={handleSelect}
                 >
-                  <Text style={styles.selectText}>Select</Text>
+                  <Text style={styles.selectText}>{CONSTANTS.SELECT}</Text>
                 </TouchableOpacity>
               </View>
             </>

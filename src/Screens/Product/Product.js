@@ -29,51 +29,47 @@ const Product = ({ navigation }) => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('Active');
-  {
-    !isGuest &&
-      useEffect(() => {
-        const fetchProducts = async () => {
-          try {
-            const formData = new FormData();
+  useEffect(() => {
+    if (!isGuest) {
+      const fetchProducts = async () => {
+        try {
+          const formData = new FormData();
 
-            formData.append('product_type', '0');
-            formData.append('page', '1');
-            const response = await apiService.fetchSellerProducts(
-              formData,
-              token,
-            );
-            console.log('Seller Products: ', response.product);
-            setProducts(response.product);
+          formData.append('product_type', '0');
+          formData.append('page', '1');
+          const response = await apiService.fetchSellerProducts(
+            formData,
+            token,
+          );
+          console.log('Seller Products: ', response.product);
+          setProducts(response.product);
+          setLoading(false);
+          return response.data;
+        } catch (error) {
+          if (error.status === 404 && error.message === 'No data was found.') {
             setLoading(false);
-            return response.data;
-          } catch (error) {
-            if (
-              error.status === 404 &&
-              error.message === 'No data was found.'
-            ) {
-              setLoading(false);
-              return (
-                <View style={styles.emptyContainer}>
-                  <Text
-                    style={{
-                      fontSize: 16,
-                      fontWeight: '600',
-                      textAlign: 'center',
-                    }}
-                  >
-                    No Products Found
-                  </Text>
-                </View>
-              );
-            }
-            Alert.alert('Failure', 'Unable to fetch seller products list');
-            console.log('Error fetching seller list: ', error);
-            return;
+            return (
+              <View style={styles.emptyContainer}>
+                <Text
+                  style={{
+                    fontSize: 16,
+                    fontWeight: '600',
+                    textAlign: 'center',
+                  }}
+                >
+                  No Products Found
+                </Text>
+              </View>
+            );
           }
-        };
-        fetchProducts();
-      }, []);
-  }
+          Alert.alert('Failure', 'Unable to fetch seller products list');
+          console.log('Error fetching seller list: ', error);
+          return;
+        }
+      };
+      fetchProducts();
+    }
+  }, []);
 
   const toggleSection = section => {
     setActiveTab(prev => ({ ...prev, [section]: !prev[section] }));
@@ -95,13 +91,6 @@ const Product = ({ navigation }) => {
   return (
     <View style={styles.screenWrapper}>
       <GlobalHeader title="Product" isSearch={true} isGrid={true} />
-      <SectionsTabs
-        option1="Active"
-        option2="Sold"
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        icon={false}
-      />
 
       {isGuest ? (
         <View style={styles.body}>
@@ -128,6 +117,13 @@ const Product = ({ navigation }) => {
         <LoadingIndicator size="large" />
       ) : (
         <>
+          <SectionsTabs
+            option1="Active"
+            option2="Sold"
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
+            icon={false}
+          />
           <FlatList
             bounces={false}
             numColumns={2}

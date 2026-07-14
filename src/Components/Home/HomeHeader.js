@@ -6,6 +6,7 @@ import { useNavigation } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 import { NoAddressModal } from '../Modals';
 import { METRICS, COLORS } from '../../Config/AppStyling';
+import { CONSTANTS } from '../../Config/Constants';
 
 const HomeHeader = ({ isGuest }) => {
   const navigation = useNavigation();
@@ -20,24 +21,26 @@ const HomeHeader = ({ isGuest }) => {
   };
 
   const onPress = () => {
-    navigation.navigate('ManageAddress');
+    if (!isGuest) {
+      navigation.navigate(CONSTANTS.NAV.MANAGE_ADDRESS);
+    }
   };
 
   const onManage = () => {
-    navigation.navigate('ManageAddress');
+    navigation.navigate(CONSTANTS.NAV.MANAGE_ADDRESS);
     setVisible(false);
   };
 
-  {
-    !isGuest &&
-      useEffect(() => {
-        if (addresses.length === 0) {
-          setVisible(true);
-        } else {
-          setVisible(false);
-        }
-      }, [addresses]);
-  }
+  useEffect(() => {
+    if (!isGuest) {
+      if (addresses.length === 0) {
+        setVisible(true);
+      } else {
+        setVisible(false);
+      }
+    }
+  }, [addresses]);
+
   return (
     <View style={styles.headerContainer}>
       <View style={styles.profileRow}>
@@ -50,26 +53,32 @@ const HomeHeader = ({ isGuest }) => {
           <Text style={styles.logoText}>S</Text>
         </LinearGradient>
 
-        <View style={styles.addressContainer}>
-          <Text style={styles.deliverText}>Deliver At</Text>
-          <TouchableOpacity
-            style={styles.addressArrow}
-            activeOpacity={0.8}
-            onPress={onPress}
-          >
-            {currentAddress ? (
-              <Text style={styles.addressText} numberOfLines={1}>
-                {currentAddress.house_number}, {currentAddress.address},{' '}
-                {currentAddress.landmark} {currentAddress.city}{' '}
-                {currentAddress.state} {currentAddress.country}{' '}
-                {currentAddress.zipCode}
-              </Text>
-            ) : (
-              <Text style={styles.addressText}>No address selected</Text>
-            )}
-            <Icon name="chevron-down" size={16} color={COLORS.ICON_BLACK} />
-          </TouchableOpacity>
-        </View>
+        {isGuest ? (
+          <View style={styles.guestStyle}>
+            <Text style={styles.addressText}>Welcome to ShopLynk</Text>
+          </View>
+        ) : (
+          <View style={styles.addressContainer}>
+            <Text style={styles.deliverText}>{CONSTANTS.DELIVER_AT}</Text>
+            <TouchableOpacity
+              style={styles.addressArrow}
+              activeOpacity={0.8}
+              onPress={onPress}
+            >
+              {currentAddress ? (
+                <Text style={styles.addressText} numberOfLines={1}>
+                  {currentAddress.house_number}, {currentAddress.address},{' '}
+                  {currentAddress.landmark} {currentAddress.city}{' '}
+                  {currentAddress.state} {currentAddress.country}{' '}
+                  {currentAddress.zipCode}
+                </Text>
+              ) : (
+                <Text style={styles.addressText}>{CONSTANTS.NO_ADDRESS}</Text>
+              )}
+              <Icon name="chevron-down" size={16} color={COLORS.ICON_BLACK} />
+            </TouchableOpacity>
+          </View>
+        )}
       </View>
 
       <View style={styles.headerIcons}>
@@ -168,5 +177,8 @@ const styles = StyleSheet.create({
   },
   spaceLeft: {
     marginLeft: METRICS.scale(20),
+  },
+  guestStyle: {
+    flex: 1,
   },
 });

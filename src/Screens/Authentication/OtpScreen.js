@@ -1,23 +1,21 @@
 import { Alert, StyleSheet } from 'react-native';
-import React from 'react';
+import React, { useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import { OtpStep } from './ForgotPassword';
 import { apiService } from '../../Helpers';
 import { useSelector, useDispatch } from 'react-redux';
-import { updateProfile } from '../../Redux/Slices/authSlice';
 import { CONSTANTS } from '../../Config/Constants';
+import { goBack } from '../../Helpers/Navigation';
+import { LoaderModal } from '../../Components/Modals';
 
 const OtpScreen = ({ navigation, route }) => {
-  const dispatch = useDispatch();
   const { countryCode, contactNumber, userToken, userData, from } =
     route.params;
   console.log('User Data: ', userData);
   console.log('User Token: ', userToken);
   const { token } = useSelector(state => state.auth);
   console.log('Token in OTP screen: ', token);
-  const handleBack = () => {
-    navigation.goBack();
-  };
+  const [visible, setVisible] = useState(false);
 
   const handleVerify = async otp => {
     if (!otp) {
@@ -32,6 +30,7 @@ const OtpScreen = ({ navigation, route }) => {
     otpFormData.append('otp_code', '0000');
 
     try {
+      setVisible(true);
       const response = await apiService.verifyOTP(
         otpFormData,
         userToken ? userToken : token,
@@ -54,6 +53,7 @@ const OtpScreen = ({ navigation, route }) => {
               'You have been registered socially using Google',
             );
             console.log('SignUp Response: ', response);
+            setVisible(false);
             return response;
           };
           sendGoogleReq();
@@ -66,19 +66,7 @@ const OtpScreen = ({ navigation, route }) => {
           {
             text: CONSTANTS.OK,
             onPress: () => {
-              navigation.replace('Login');
-            },
-          },
-        ]);
-      } else {
-        // dispatch(
-        //   updateProfile({ display_profile: response?.user?.profile_picture }),
-        // );
-        Alert.alert('Updated', 'Your profile has been updated successfullt', [
-          {
-            text: CONSTANTS.DONE,
-            onPress: () => {
-              navigation.replace('Main');
+              navigation.replace(CONSTANTS.NAV.LOGIN);
             },
           },
         ]);
@@ -88,7 +76,15 @@ const OtpScreen = ({ navigation, route }) => {
       console.log('OTP error: ', error.message);
     }
   };
-  return <OtpStep back={handleBack} onVerify={handleVerify} />;
+  return (
+    <>
+      <OtpStep back={goBack} onVerify={handleVerify} />
+      <LoaderModal
+        visible={visible}
+        message={CONSTANTS.LOADER_MESSAGES.VERIFY_OTP}
+      />
+    </>
+  );
 };
 
 export default withGradientBG(OtpScreen);

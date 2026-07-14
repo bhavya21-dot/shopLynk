@@ -2,6 +2,7 @@ import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import React from 'react';
 import { METRICS, COLORS } from '../../Config/AppStyling';
 import Icon from 'react-native-vector-icons/Ionicons';
+import { CONSTANTS } from '../../Config/Constants';
 
 const ProductImageGrid = ({
   cover,
@@ -13,7 +14,7 @@ const ProductImageGrid = ({
 }) => {
   return (
     <View style={styles.container}>
-      <Text style={styles.label}>Cover Photo</Text>
+      <Text style={styles.label}>{CONSTANTS.COVER_PHOTO}</Text>
 
       {cover ? (
         <View style={styles.coverContainer}>
@@ -44,11 +45,13 @@ const ProductImageGrid = ({
             size={METRICS.moderateScale(32)}
             color={COLORS.GRAY_900}
           />
-          <Text style={styles.uploadText}>Upload Cover Photo</Text>
+          <Text style={styles.uploadText}>{CONSTANTS.UPLOAD_COVER}</Text>
         </TouchableOpacity>
       )}
 
-      <Text style={[styles.sectionLabel, styles.spaceVertical]}>Photos</Text>
+      <Text style={[styles.sectionLabel, styles.spaceVertical]}>
+        {CONSTANTS.PHOTO}
+      </Text>
 
       <View style={styles.gridContainer}>
         {(photos || []).map((uri, index) => (
@@ -79,7 +82,7 @@ const ProductImageGrid = ({
               size={METRICS.moderateScale(26)}
               color={COLORS.TITLE}
             />
-            <Text style={styles.addText}>Add Photo</Text>
+            <Text style={styles.addText}>{CONSTANTS.ADD_PHOTO}</Text>
           </TouchableOpacity>
         )}
       </View>

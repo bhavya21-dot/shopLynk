@@ -3,7 +3,7 @@ import React from 'react';
 import { COLORS } from '../../Config/AppStyling';
 import { withGradientBG } from '../HOC';
 
-const LoadingIndicator = ({ size }) => {
+const LoadingIndicator = ({ size = 'large' }) => {
   return (
     <View style={styles.container}>
       <ActivityIndicator size={size} color={COLORS.GRADIENT_2} />

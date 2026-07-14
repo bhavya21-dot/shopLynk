@@ -3,6 +3,7 @@ import React from 'react';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { METRICS, COLORS } from '../../Config/AppStyling';
 import { VARIABLES } from '../../Config/Variables';
+import { CONSTANTS } from '../../Config/Constants';
 
 const NewlyAdded = ({ item, isOutOfStock = true }) => {
   const IMAGE_URI = `${VARIABLES.BASE_URL}upload/product_cover/`;
@@ -37,7 +38,7 @@ const NewlyAdded = ({ item, isOutOfStock = true }) => {
         </TouchableOpacity>
         {isOutOfStock && (
           <View style={styles.outOfStock}>
-            <Text style={styles.outOfStockText}>Out Of Stock</Text>
+            <Text style={styles.outOfStockText}>{CONSTANTS.OUT_OF_STOCK}</Text>
           </View>
         )}
       </View>

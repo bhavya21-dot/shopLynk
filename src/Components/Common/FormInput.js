@@ -5,7 +5,7 @@ import {
   TextInput,
   TouchableOpacity,
 } from 'react-native';
-import React from 'react';
+import React, { memo } from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome6';
 import { Dropdown } from 'react-native-element-dropdown';
@@ -14,6 +14,7 @@ import { GradientIcon } from '../Common';
 import { CONSTANTS } from '../../Config/Constants';
 
 const FormInput = ({
+  ref,
   value,
   onChangeText,
   label,
@@ -28,6 +29,9 @@ const FormInput = ({
   isDropdown = false,
   dropdownData = [],
   keyboardType = CONSTANTS.KEYBOARD.EMAIL,
+  autoFocus,
+  onSubmitEditing,
+  returnKeyType = 'default',
   ...props
 }) => {
   return (
@@ -72,6 +76,10 @@ const FormInput = ({
             secureTextEntry={isPassword && !passwordVisible ? true : false}
             multiline={false}
             numberOfLines={5}
+            ref={ref}
+            onSubmitEditing={onSubmitEditing}
+            autoFocus={autoFocus}
+            returnKeyType={returnKeyType}
             {...props}
           />
         )}

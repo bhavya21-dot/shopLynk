@@ -19,6 +19,7 @@ export const COLORS = {
   YELLOW: '#fbaa40',
   ORANGE: '#ff6b00',
   GREEN: '#00e676',
+  GREEN_20: 'green',
   PINK_10: '#ff536e',
   PINK_80: '#e91e63',
   DARK_BLUE: '#2a2d34',

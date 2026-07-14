@@ -22,15 +22,15 @@ const SearchBar = ({ search, setSearch, onFilter }) => {
           onChangeText={setSearch}
         />
 
-        {/* {search.length > 0 && ( */}
-        <TouchableOpacity onPress={() => setSearch('')}>
-          <Icon
-            name="close-outline"
-            size={METRICS.moderateScale(20)}
-            color={COLORS.ICON_BLACK}
-          />
-        </TouchableOpacity>
-        {/* )} */}
+        {search.length > 0 && (
+          <TouchableOpacity onPress={() => setSearch('')}>
+            <Icon
+              name="close-outline"
+              size={METRICS.moderateScale(20)}
+              color={COLORS.ICON_BLACK}
+            />
+          </TouchableOpacity>
+        )}
       </View>
       <TouchableOpacity
         style={styles.filterBtn}

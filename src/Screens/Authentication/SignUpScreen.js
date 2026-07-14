@@ -7,8 +7,9 @@ import {
   ScrollView,
   Alert,
   Image,
+  Keyboard,
 } from 'react-native';
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
@@ -25,18 +26,28 @@ import { useDispatch, useSelector } from 'react-redux';
 import { setAuthData, setGuest } from '../../Redux/Slices/authSlice';
 import ImageCropPicker from 'react-native-image-crop-picker';
 import { COLORS, METRICS } from '../../Config/AppStyling';
+import { CONSTANTS } from '../../Config/Constants';
+import { LoaderModal, PickerModal, StatusModal } from '../../Components/Modals';
 
 const SignUpScreen = ({ navigation }) => {
   const dispatch = useDispatch();
   const { user, isGuest } = useSelector(state => state.auth);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const emailRef = useRef(null);
   const [gender, setGender] = useState('');
   const [password, setPassowrd] = useState('');
+  const passwordRef = useRef(null);
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [agreeTerms, setAgreeTerms] = useState(false);
   const [isOver18, setIsOver18] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
+
+  const [visible, setVisible] = useState(false);
+  const [pickerVisible, setPickerVisible] = useState(false);
+  const [statusVisible, setStatusVisible] = useState(false);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState(false);
 
   const genderOptions = [
     { label: 'Male', value: 'Male' },
@@ -61,14 +72,10 @@ const SignUpScreen = ({ navigation }) => {
     setEmail(cleanEmail);
   };
 
-  const handleBack = () => {
-    navigation.goBack();
-  };
-
   const handleGuest = () => {
     if (!isGuest) {
       dispatch(setGuest());
-      navigation.replace('Main');
+      navigation.replace(CONSTANTS.NAV.MAIN);
     }
   };
 
@@ -91,7 +98,36 @@ const SignUpScreen = ({ navigation }) => {
       })
       .catch(error => {
         if (error.message !== 'User cancelled image selection') {
-          Alert.alert('Error', error.message);
+          setError(true);
+          setMessage(error?.message);
+          setStatusVisible(true);
+          setTimeout(() => {
+            setStatusVisible(false);
+          }, 2000);
+        }
+      });
+  };
+
+  const handleCamera = () => {
+    ImageCropPicker.openCamera({
+      width: 300,
+      height: 300,
+      cropping: true,
+      compressImageQuality: 0.8,
+      mediaType: 'photo',
+    })
+      .then(image => {
+        setSelectedImage({
+          uri: image.path.startsWith('file://')
+            ? image.path
+            : `file://${image.path}`,
+          name: image.filename,
+          type: image.mime,
+        });
+        console.log('Selected Image from camera: ', selectedImage);
+      })
+      .catch(error => {
+        if (error.message !== 'User cancelled image selection') {
         }
       });
   };
@@ -114,7 +150,7 @@ const SignUpScreen = ({ navigation }) => {
   // };
 
   const handleRegister = async () => {
-    if (!isEmailValid() || !password || !name || !gender) {
+    if (!email || !password || !name || !gender) {
       Alert.alert('Missing Fields', 'Please fill in all the fields');
       return;
     }
@@ -152,6 +188,7 @@ const SignUpScreen = ({ navigation }) => {
     signupFormdata.append('gender', genderId);
 
     try {
+      setVisible(true);
       const response = await apiService.register(signupFormdata);
 
       if (response && response.token) {
@@ -160,7 +197,8 @@ const SignUpScreen = ({ navigation }) => {
           'Account created, please verify your phone number.',
         );
         console.log('Sign Up screen response: ', response);
-        navigation.navigate('Phone', { userToken: response.token });
+        navigation.navigate(CONSTANTS.NAV.PHONE, { userToken: response.token });
+        setVisible(false);
       }
     } catch (error) {
       Alert.alert(
@@ -175,6 +213,7 @@ const SignUpScreen = ({ navigation }) => {
 
   const handleGoogleSignUp = async () => {
     try {
+      setVisible(true);
       const data = await googleAuth();
       const { user } = data;
 
@@ -195,7 +234,11 @@ const SignUpScreen = ({ navigation }) => {
       return response;
     } catch (error) {
       if (error.status === 428) {
-        navigation.replace('Phone', { userData: user, userToken: error.token });
+        navigation.replace(CONSTANTS.NAV.PHONE, {
+          userData: user,
+          userToken: error.token,
+        });
+        setVisible(false);
         //dispatch(setAuthData({ token: error.token }));
         console.log('Token received from Social Login API: ', error.token);
       }
@@ -203,7 +246,11 @@ const SignUpScreen = ({ navigation }) => {
   };
   return (
     <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      behavior={
+        Platform.OS === CONSTANTS.PLATFORMS.iOS
+          ? CONSTANTS.PADDING
+          : CONSTANTS.HEIGHT
+      }
     >
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -211,9 +258,9 @@ const SignUpScreen = ({ navigation }) => {
         keyboardShouldPersistTaps="handled"
       >
         <Header
-          title="Sign Up"
-          subtitle="Fill out all the required information to create an account"
-          back={handleBack}
+          title={CONSTANTS.TITLES.SIGN_UP}
+          subtitle={CONSTANTS.SUBTITLES.SIGNUP_SUBTITLE}
+          backBtn={false}
         />
         <View style={styles.mainContainer}>
           {/* Profile Circle */}
@@ -238,7 +285,7 @@ const SignUpScreen = ({ navigation }) => {
             <TouchableOpacity
               style={styles.profileCamera}
               activeOpacity={0.8}
-              onPress={handleImagePick}
+              onPress={() => setPickerVisible(true)}
             >
               <LinearGradient
                 colors={[
@@ -264,12 +311,18 @@ const SignUpScreen = ({ navigation }) => {
             value={name}
             onChangeText={setName}
             placeholder="e.g. abcdef"
+            autoFocus
+            onSubmitEditing={() => emailRef.current?.focus()}
+            returnKeyType="next"
           />
           <FormInput
+            ref={emailRef}
             label="Email ID"
             value={email}
             onChangeText={setEmail}
             placeholder="e.g. abc@gmail.com"
+            onSubmitEditing={() => passwordRef.current?.focus()}
+            returnKeyType="next"
           />
           <FormInput
             label="Gender"
@@ -280,6 +333,7 @@ const SignUpScreen = ({ navigation }) => {
             dropdownData={genderOptions}
           />
           <FormInput
+            ref={passwordRef}
             label="Passowrd"
             value={password}
             onChangeText={setPassowrd}
@@ -287,6 +341,7 @@ const SignUpScreen = ({ navigation }) => {
             isPassword={true}
             passwordVisible={passwordVisible}
             setPasswordVisible={setPasswordVisible}
+            onSubmitEditing={() => Keyboard.dismiss()}
           />
           {/* Checkbox */}
           <View style={styles.checkboxContainer}>
@@ -311,8 +366,10 @@ const SignUpScreen = ({ navigation }) => {
               )}
             </TouchableOpacity>
             <Text style={styles.checkboxLabel}>
-              I agree with <Text style={styles.bold}>Privacy Policy</Text> and{' '}
-              <Text style={styles.bold}>Terms And Conditions</Text>
+              {CONSTANTS.AGREEMENT}{' '}
+              <Text style={styles.bold}>{CONSTANTS.PRIVACY_POLICY}</Text>{' '}
+              {CONSTANTS.AND}{' '}
+              <Text style={styles.bold}>{CONSTANTS.TERMS_CONDITIONS}</Text>
             </Text>
           </View>
           {/* Over 18 checbox */}
@@ -342,15 +399,31 @@ const SignUpScreen = ({ navigation }) => {
                 <View style={styles.checkboxEmpty} />
               )}
             </TouchableOpacity>
-            <Text style={styles.checkboxLabel}>Are you over 18?</Text>
+            <Text style={styles.checkboxLabel}>{CONSTANTS.OVER_18}</Text>
           </View>
-          <Button text="Continue" onPress={handleRegister} />
+          <Button text={CONSTANTS.CONTINUE} onPress={handleRegister} />
           <Divider />
           <SocialBtn onPress={handleGoogleSignUp} />
+          <LoaderModal
+            visible={visible}
+            message={CONSTANTS.LOADER_MESSAGES.SIGNUP}
+          />
+          <PickerModal
+            visible={pickerVisible}
+            onClose={() => setPickerVisible(false)}
+            onCamera={handleCamera}
+            onGallery={handleImagePick}
+          />
+          <StatusModal
+            visible={statusVisible}
+            onClose={() => setStatusVisible(false)}
+            error={error}
+            message={message}
+          />
           <Footer
             text="Already have an account?"
             type="Login"
-            onPress={() => navigation.navigate('Login')}
+            onPress={() => navigation.navigate(CONSTANTS.NAV.LOGIN)}
             guestBtn={handleGuest}
           />
         </View>

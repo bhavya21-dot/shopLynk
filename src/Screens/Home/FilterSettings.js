@@ -6,6 +6,7 @@ import { FilterSection } from '../../Components/Home';
 import { ColorGrid } from '../../Components/RenderItems';
 import { RadioButton } from '../../Components/Product';
 import { METRICS } from '../../Config/AppStyling';
+import { goBack } from '../../Helpers/Navigation';
 
 const FilterSettings = ({ navigation, route }) => {
   const chosenCategory = route.params?.chosenCategory;
@@ -46,14 +47,6 @@ const FilterSettings = ({ navigation, route }) => {
     }
   }, [chosenCategory]);
 
-  const handleBack = () => {
-    if (navigation.canGoBack()) {
-      navigation.goBack();
-    } else {
-      navigation.getParent()?.goBack();
-    }
-  };
-
   const handleTabs = () => {
     if (activeTab === 'Filter') {
       setActiveTab('Sort');
@@ -68,7 +61,7 @@ const FilterSettings = ({ navigation, route }) => {
           <>
             <Header
               title="Filter"
-              back={handleBack}
+              back={goBack}
               styleForBottom={styles.bottom}
             />
 
@@ -172,11 +165,7 @@ const FilterSettings = ({ navigation, route }) => {
           </>
         ) : (
           <>
-            <Header
-              title="Sort"
-              back={handleBack}
-              styleForBottom={styles.bottom}
-            />
+            <Header title="Sort" back={goBack} styleForBottom={styles.bottom} />
             <SectionsTabs
               setActiveTab={setActiveTab}
               activeTab={activeTab}

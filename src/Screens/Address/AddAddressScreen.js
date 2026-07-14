@@ -7,16 +7,19 @@ import {
   Platform,
   Alert,
   PermissionsAndroid,
+  Keyboard,
 } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import { Header, FormInput, Button } from '../../Components/Common';
+import { LoaderModal, StatusModal } from '../../Components/Modals';
 import MapView, { Marker, PROVIDER_DEFAULT } from 'react-native-maps';
 import { METRICS, COLORS } from '../../Config/AppStyling';
 import { addAddress, updateAddress } from '../../Redux/Slices/addressSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { apiService } from '../../Helpers';
 import { CONSTANTS } from '../../Config/Constants';
+import { goBack } from '../../Helpers/Navigation';
 
 const AddAddressScreen = ({ navigation, route }) => {
   const dispatch = useDispatch();
@@ -35,26 +38,33 @@ const AddAddressScreen = ({ navigation, route }) => {
   const [houseNumber, sethouseNumber] = useState(
     existingAddress?.house_number || '',
   );
+  const houseRef = useRef(null);
   const [streetName, setstreetName] = useState(existingAddress?.address || '');
+  const streetRef = useRef(null);
   const [landmark, setLandmark] = useState(existingAddress?.landmark || '');
+  const landmarkRef = useRef(null);
   const [city, setCity] = useState(existingAddress?.city || '');
+  const cityRef = useRef(null);
   const [state, setState] = useState(existingAddress?.state || '');
+  const stateRef = useRef(null);
   const [country, setCountry] = useState(existingAddress?.country || '');
+  const countryRef = useRef(null);
   const [zipCode, setZipCode] = useState(existingAddress?.zipCode || '');
+  const zipRef = useRef(null);
 
-  const handleBack = () => {
-    navigation.goBack();
-  };
+  const [visible, setVisible] = useState(false);
+  const [statusVisible, setStatusVisible] = useState(false);
+  const [error, setError] = useState(false);
+  const [message, setMessage] = useState('');
 
   useEffect(() => {
-    if (Platform.OS === 'android') {
+    if (Platform.OS === CONSTANTS.PLATFORMS.ANDROID) {
       PermissionsAndroid.request(
         PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
       );
     }
     if (route.params?.addressData) {
       const {
-        id,
         full_name,
         address,
         landmark,
@@ -113,15 +123,16 @@ const AddAddressScreen = ({ navigation, route }) => {
     }
 
     try {
+      setVisible(true);
       if (isEditing) {
         const response = await apiService.editAddress(formData, token);
         if (response) {
           dispatch(
             updateAddress({
               id: existingAddress.id,
-              name: fullname,
-              houseNo: houseNumber,
-              street: streetName,
+              full_name: fullname,
+              house_number: houseNumber,
+              address: streetName,
               landmark: landmark,
               city: city,
               state: state,
@@ -131,12 +142,16 @@ const AddAddressScreen = ({ navigation, route }) => {
               longitude: region.longitude,
             }),
           );
-          Alert.alert('Updated', 'Your address has been updated');
-          navigation.goBack();
+          setVisible(false);
+          setStatusVisible(true);
+          setTimeout(() => {
+            goBack();
+          }, 5000);
         }
       } else {
         const response = await apiService.addAddress(formData, token);
         if (response) {
+          setVisible(true);
           dispatch(
             addAddress({
               id: response.address.id,
@@ -152,11 +167,16 @@ const AddAddressScreen = ({ navigation, route }) => {
               longitude: region.longitude,
             }),
           );
-          Alert.alert('Added', 'Your address has been added');
-          navigation.goBack();
+          setVisible(false);
+          setStatusVisible(true);
+          setTimeout(() => {
+            goBack();
+          }, 5000);
         }
       }
     } catch (error) {
+      setError(true);
+      setMessage(error?.message);
       console.log('Address Save Error:', error);
       Alert.alert(
         'Submission Failed',
@@ -167,13 +187,17 @@ const AddAddressScreen = ({ navigation, route }) => {
   return (
     <>
       <Header
-        title={isEditing ? 'Edit Address' : 'Add Address'}
-        back={handleBack}
+        title={isEditing ? CONSTANTS.EDIT_ADDRESS : CONSTANTS.ADD_ADDRESS}
+        back={goBack}
         styleForBottom={{ marginBottom: 0 }}
       />
       <KeyboardAvoidingView
         style={styles.keynoard}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        behavior={
+          Platform.OS === CONSTANTS.PLATFORMS.iOS
+            ? CONSTANTS.PADDING
+            : CONSTANTS.HEIGHT
+        }
       >
         <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false}>
           <View style={styles.mapContainer}>
@@ -182,6 +206,10 @@ const AddAddressScreen = ({ navigation, route }) => {
               style={styles.map}
               initialRegion={region}
               onRegionChangeComplete={handleRegionChange}
+              onPress={event => {
+                const { latitude, longitude } = event.nativeEvent.coordinate;
+                handleRegionChange({ latitude, longitude });
+              }}
             >
               <Marker
                 coordinate={{
@@ -195,20 +223,20 @@ const AddAddressScreen = ({ navigation, route }) => {
                     ...event.nativeEvent.coordinate,
                   })
                 }
-                title="Delivery Location"
-                description="Drag pin to pinpoint the location"
+                title={CONSTANTS.TITLES.DELIVERY_LOCATION}
+                description={CONSTANTS.DELIVERY_DESCRIPTION}
               />
             </MapView>
 
             <View style={styles.coordinatesBar}>
               <Text style={styles.coordinateText}>
-                Latitude:{' '}
+                {CONSTANTS.LATITUDE}{' '}
                 <Text style={styles.coordinateValue}>
                   {region.latitude.toFixed(5)}
                 </Text>
               </Text>
               <Text style={styles.coordinateText}>
-                Longitude:{' '}
+                {CONSTANTS.LONGITUDE}{' '}
                 <Text style={styles.coordinateValue}>
                   {region.longitude.toFixed(5)}
                 </Text>
@@ -217,52 +245,76 @@ const AddAddressScreen = ({ navigation, route }) => {
           </View>
           <View style={styles.formContainer}>
             <FormInput
-              label="Full Name"
+              label={CONSTANTS.LABELS.FULL_NAME}
               value={fullname}
               onChangeText={setFullname}
-              placeholder="Enter your full name"
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.FULL_NAME}
+              onSubmitEditing={() => houseRef.current?.focus()}
+              autoFocus={isEditing ? false : true}
+              returnKeyType="next"
             />
             <FormInput
-              label="House No./Building No."
+              ref={houseRef}
+              label={CONSTANTS.LABELS.HOUSE}
               value={houseNumber}
               onChangeText={sethouseNumber}
-              placeholder="Enter your House/Plot No."
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.HOUSE}
+              onSubmitEditing={() => streetRef.current?.focus()}
+              returnKeyType="next"
             />
             <FormInput
-              label="Street Name"
+              ref={streetRef}
+              label={CONSTANTS.LABELS.STREET}
               value={streetName}
               onChangeText={setstreetName}
-              placeholder="Enter you street name"
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.STREET}
+              onSubmitEditing={() => landmarkRef.current?.focus()}
+              returnKeyType="next"
             />
             <FormInput
-              label="Landmark"
+              ref={landmarkRef}
+              label={CONSTANTS.LABELS.LANDMARK}
               value={landmark}
               onChangeText={setLandmark}
-              placeholder="Enter the landmark"
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.LANDMARK}
+              onSubmitEditing={() => cityRef.current?.focus()}
+              returnKeyType="next"
             />
             <FormInput
-              label="City"
+              ref={cityRef}
+              label={CONSTANTS.LABELS.CITY}
               value={city}
               onChangeText={setCity}
-              placeholder="Enter city name"
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.CITY}
+              onSubmitEditing={() => stateRef.current?.focus()}
+              returnKeyType="next"
             />
             <FormInput
-              label="State/Province/Region"
+              ref={stateRef}
+              label={CONSTANTS.LABELS.STATE}
               value={state}
               onChangeText={setState}
-              placeholder="Enter State/Province/Region"
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.STATE}
+              onSubmitEditing={() => countryRef.current?.focus()}
+              returnKeyType="next"
             />
             <FormInput
-              label="Country"
+              ref={countryRef}
+              label={CONSTANTS.LABELS.COUNTRY}
               value={country}
               onChangeText={setCountry}
-              placeholder="Enter country name"
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.COUNTRY}
+              onSubmitEditing={() => zipRef.current?.focus()}
+              returnKeyType="next"
             />
             <FormInput
-              label="Zip Code(Postal Code)"
+              ref={zipRef}
+              label={CONSTANTS.LABELS.ZIP}
               value={zipCode}
               onChangeText={setZipCode}
-              placeholder="Enter you Postal Code"
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.ZIP}
+              onSubmitEditing={() => Keyboard.dismiss()}
+              returnKeyType="done"
             />
           </View>
         </ScrollView>
@@ -271,6 +323,20 @@ const AddAddressScreen = ({ navigation, route }) => {
           style={styles.submitBtn}
           btnHeight={styles.height}
           onPress={handleSave}
+        />
+        <LoaderModal
+          visible={visible}
+          message={
+            isEditing
+              ? CONSTANTS.LOADER_MESSAGES.EDIT_ADDRESS
+              : CONSTANTS.LOADER_MESSAGES.ADD_ADDRESS
+          }
+        />
+        <StatusModal
+          isError={error}
+          visible={statusVisible}
+          onClose={() => setStatusVisible(false)}
+          message={message ? message : CONSTANTS.MODAL.EDIT_ADDRESS}
         />
       </KeyboardAvoidingView>
     </>

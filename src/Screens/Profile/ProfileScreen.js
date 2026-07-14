@@ -66,42 +66,41 @@ const ProfileScreen = ({ navigation }) => {
   const [loading, setLoading] = useState(false);
   //console.log('Profile Screen Stack: ', navigation.getParent?.());
 
-  {
-    !isGuest &&
-      useEffect(() => {
-        let isMounted = true;
-        setLoading(true);
+  useEffect(() => {
+    if (!isGuest) {
+      let isMounted = true;
+      setLoading(true);
 
-        const fetchProfile = async () => {
-          if (!token) {
-            console.log('User token not found');
-            return;
+      const fetchProfile = async () => {
+        if (!token) {
+          console.log('User token not found');
+          return;
+        }
+        try {
+          const response = await apiService.getProfileDetails(token);
+          if (response && response.user && isMounted) {
+            dispatch(updateProfile(response.user));
+            console.log('User in Redux: ', user);
+            setLoading(false);
           }
-          try {
-            const response = await apiService.getProfileDetails(token);
-            if (response && response.user && isMounted) {
-              dispatch(updateProfile(response.user));
-              console.log('User in Redux: ', user);
-              setLoading(false);
-            }
-          } catch (error) {
-            console.log('Profile Sync Error Details:', error);
-            Alert.alert(
-              'Sync Error',
-              'Could not refresh account details from server.',
-            );
-          } finally {
-            if (isMounted);
-          }
-        };
+        } catch (error) {
+          console.log('Profile Sync Error Details:', error);
+          Alert.alert(
+            'Sync Error',
+            'Could not refresh account details from server.',
+          );
+        } finally {
+          if (isMounted);
+        }
+      };
 
-        fetchProfile();
+      fetchProfile();
 
-        return () => {
-          isMounted = false;
-        };
-      }, [dispatch, token]);
-  }
+      return () => {
+        isMounted = false;
+      };
+    }
+  }, [dispatch, token]);
 
   const handleLogout = () => {
     Alert.alert('Logout', 'Are you sure you want to logout?', [
@@ -132,7 +131,7 @@ const ProfileScreen = ({ navigation }) => {
     }
   };
   const handleLogin = () => {
-    navigation.replace('Auth');
+    navigation.replace(CONSTANTS.NAV.AUTH);
     dispatch(setGuest());
   };
 
@@ -155,7 +154,7 @@ const ProfileScreen = ({ navigation }) => {
             style={styles.emptyImage}
           />
           <Text style={styles.placeholderText}>
-            Oops! Looks like you are not logged in. Please{' '}
+            {CONSTANTS.PLACEHOLDER_1}
             <Text
               style={[
                 styles.placeholderText,
@@ -163,9 +162,9 @@ const ProfileScreen = ({ navigation }) => {
               ]}
               onPress={handleLogin}
             >
-              Login
+              {CONSTANTS.LOGIN}
             </Text>{' '}
-            to View or Update your profile.
+            {CONSTANTS.PLAHOLDER_2}.
           </Text>
         </View>
       );
@@ -205,8 +204,8 @@ const ProfileScreen = ({ navigation }) => {
               </LinearGradient>
             </TouchableOpacity>
           </View>
-          <Text style={styles.username}>{user.name || 'Fetching...'}</Text>
-          <Text style={styles.email}>{user.email || 'Fetching...'}</Text>
+          <Text style={styles.username}>{user.name || CONSTANTS.FETCHING}</Text>
+          <Text style={styles.email}>{user.email || CONSTANTS.FETCHING}</Text>
           <View style={styles.balanceContainer}>
             <TouchableOpacity activeOpacity={0.9} style={styles.balanceCard}>
               <View style={styles.balanceRow}>
@@ -225,10 +224,12 @@ const ProfileScreen = ({ navigation }) => {
                     style={styles.right}
                   />
                   <Text style={styles.balanceText}>
-                    {user.balance || 2026} INR
+                    {user.balance || 2026} {CONSTANTS.INR}
                   </Text>
                 </View>
-                <Text style={styles.balanceLabel}>Available balance</Text>
+                <Text style={styles.balanceLabel}>
+                  {CONSTANTS.BALANCE_AVAILABLE}
+                </Text>
               </View>
             </TouchableOpacity>
             <View style={styles.gridContainer}>
@@ -255,7 +256,7 @@ const ProfileScreen = ({ navigation }) => {
   };
 
   const handleUpdateProfile = () => {
-    navigation.navigate('UpdateProfile');
+    navigation.navigate(CONSTANTS.NAV.UPDATE_PROFILE);
   };
   return (
     <>
@@ -268,7 +269,7 @@ const ProfileScreen = ({ navigation }) => {
           bounces={!isGuest}
         >
           <View style={styles.header}>
-            <Text style={styles.title}>Profile</Text>
+            <Text style={styles.title}>{CONSTANTS.TITLES.PROFILE}</Text>
             <Icon
               name="grid"
               size={METRICS.moderateScale(22)}

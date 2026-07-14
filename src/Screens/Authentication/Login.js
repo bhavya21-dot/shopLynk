@@ -8,34 +8,36 @@ import {
   TouchableOpacity,
   Alert,
   Image,
+  Keyboard,
 } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import withGradientBG from '../../Components/HOC/withGradientBG';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
 import { Button, GradientIcon, Footer, Divider } from '../../Components/Common';
+import { LoaderModal } from '../../Components/Modals';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { VARIABLES } from '../../Config/Variables';
 import { app_icons } from '../../Config/Icons';
 import { googleAuth, apiService, StoreToken } from '../../Helpers';
 import { useDispatch, useSelector } from 'react-redux';
-import {
-  setAuthData,
-  setGuest,
-  updateProfile,
-} from '../../Redux/Slices/authSlice';
+import { setAuthData, setGuest } from '../../Redux/Slices/authSlice';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 
 const LoginScreen = ({ navigation }) => {
-  const { token } = useSelector(state => state.auth);
   const isGuest = useSelector(state => state.auth.isGuest);
-  console.log('isGuest: ', isGuest);
+  //console.log('isGuest: ', isGuest);
   const dispatch = useDispatch();
   const [email, setEmial] = useState('');
   const [password, setPassword] = useState('');
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
+  const [showError, setShowError] = useState(false);
+  //console.log('Show error: ', showError);
+  const passwordRef = useRef(null);
+
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     GoogleSignin.configure({
@@ -45,8 +47,13 @@ const LoginScreen = ({ navigation }) => {
     });
   }, []);
 
+  const isFormValid = () => {
+    return email.trim().length > 0 && password.length > 0;
+  };
+
   const handleGoogle = async () => {
     try {
+      setVisible(true);
       const data = await googleAuth();
       const { user } = data;
       console.log('Google Data: ', data);
@@ -61,7 +68,8 @@ const LoginScreen = ({ navigation }) => {
       const response = await apiService.socialLogin(formData);
       Alert.alert('Success', 'You have been logged in socially using Google');
       dispatch(setAuthData({ token: response.token }));
-      navigation.replace('Main');
+      navigation.replace(CONSTANTS.NAV.MAIN);
+      setVisible(false);
       console.log('Login Response: ', response);
       return response;
     } catch (error) {
@@ -72,19 +80,18 @@ const LoginScreen = ({ navigation }) => {
   };
 
   const handleLogin = async () => {
-    if (!email || !password) {
-      Alert.alert(
-        'Missing fields',
-        'Please enter your credentials to procceed',
-      );
+    if (!isFormValid()) {
+      setShowError(true);
       return;
     }
-    const loginFormData = new FormData();
+    setShowError(false);
 
+    const loginFormData = new FormData();
     loginFormData.append('email', email.trim());
     loginFormData.append('password', password);
 
     try {
+      setVisible(true);
       const response = await apiService.login(loginFormData);
       if (rememberMe === true) {
         await StoreToken.saveToken(response.token);
@@ -97,9 +104,8 @@ const LoginScreen = ({ navigation }) => {
             isGuest: false,
           }),
         );
-        navigation.replace('Main');
-
-        Alert.alert('Success', 'Successfully logged in');
+        navigation.replace(CONSTANTS.NAV.MAIN);
+        setVisible(false);
       }
     } catch (error) {
       Alert.alert('Login failed', error.message || 'Please try again');
@@ -124,10 +130,12 @@ const LoginScreen = ({ navigation }) => {
           resizeMode="contain"
           style={styles.logo}
         />
-        <Text style={styles.subtitle}>Enter your credentials to continue</Text>
+        <Text style={styles.subtitle}>
+          {CONSTANTS.SUBTITLES.CREDENTIAL_SUBTITLE}
+        </Text>
         <View style={styles.inputContainer}>
-          <Text style={styles.inputLabel}>Email ID</Text>
-          <View style={styles.inputRow}>
+          <Text style={styles.inputLabel}>{CONSTANTS.EMAIL_ID}</Text>
+          <View style={[styles.inputRow, showError && styles.errorRow]}>
             <GradientIcon
               name="email-outline"
               size={METRICS.moderateScale(20)}
@@ -139,14 +147,25 @@ const LoginScreen = ({ navigation }) => {
               placeholder="Enter your email"
               placeholderTextColor={COLORS.PLACEHOLDER}
               value={email}
-              onChangeText={setEmial}
+              onChangeText={text => {
+                setEmial(text);
+                if (showError) {
+                  setShowError(false);
+                }
+              }}
               autoCapitalize="none"
+              autoFocus
+              onSubmitEditing={() => passwordRef.current?.focus()}
+              returnKeyType="next"
             />
           </View>
+          {showError && (
+            <Text style={styles.errorText}>* This field is required</Text>
+          )}
         </View>
         <View style={styles.inputContainer}>
-          <Text style={styles.inputLabel}>Password</Text>
-          <View style={styles.inputRow}>
+          <Text style={styles.inputLabel}>{CONSTANTS.PASSWORD}</Text>
+          <View style={[styles.inputRow, showError && styles.errorRow]}>
             <GradientIcon
               name="lock-outline"
               size={METRICS.moderateScale(20)}
@@ -154,11 +173,18 @@ const LoginScreen = ({ navigation }) => {
               style={styles.iconSpace}
             />
             <TextInput
+              ref={passwordRef}
               style={styles.textInput}
               value={password}
-              onChangeText={setPassword}
+              onChangeText={pass => {
+                setPassword(pass);
+                if (showError) {
+                  setShowError(false);
+                }
+              }}
               secureTextEntry={!passwordVisible}
               placeholder="Enter your password"
+              onSubmitEditing={() => Keyboard.dismiss()}
             />
             <TouchableOpacity
               onPress={() => setPasswordVisible(!passwordVisible)}
@@ -170,6 +196,9 @@ const LoginScreen = ({ navigation }) => {
               />
             </TouchableOpacity>
           </View>
+          {showError && (
+            <Text style={styles.errorText}>* This field is required</Text>
+          )}
         </View>
         <View style={styles.rowContainer}>
           <TouchableOpacity
@@ -196,13 +225,15 @@ const LoginScreen = ({ navigation }) => {
                 ]}
               />
             )}
-            <Text style={styles.checkboxLabel}>Remember Me</Text>
+            <Text style={styles.checkboxLabel}>{CONSTANTS.REMEMBER}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => navigation.navigate('ForgotPass')}
             activeOpacity={0.8}
           >
-            <Text style={styles.forgotText}>Forgot Password?</Text>
+            <Text style={styles.forgotText}>
+              {CONSTANTS.TITLES.FORGOT_PASSWORD}
+            </Text>
           </TouchableOpacity>
         </View>
         <Button text={CONSTANTS.LOGIN} onPress={handleLogin} />
@@ -216,10 +247,14 @@ const LoginScreen = ({ navigation }) => {
             />
           </TouchableOpacity>
         </View>
+        <LoaderModal
+          visible={visible}
+          message={CONSTANTS.LOADER_MESSAGES.LOGIN}
+        />
         <Footer
           text="Don't have an account? "
           type="SignUp"
-          onPress={() => navigation.replace('SignUp')}
+          onPress={() => navigation.navigate(CONSTANTS.NAV.SIGNUP)}
           guestBtn={handleGuest}
         />
       </ScrollView>
@@ -269,6 +304,9 @@ const styles = StyleSheet.create({
     borderBottomWidth: METRICS.scale(1),
     borderBottomColor: COLORS.GRAY_350,
     paddingBottom: METRICS.verticalScale(6),
+  },
+  errorRow: {
+    borderBottomColor: COLORS.RED,
   },
   icon: {
     marginRight: METRICS.scale(10),
@@ -378,5 +416,11 @@ const styles = StyleSheet.create({
   },
   iconSpace: {
     marginRight: METRICS.scale(10),
+  },
+  errorText: {
+    color: COLORS.RED,
+    fontSize: 12,
+    marginBottom: 10,
+    marginTop: 10,
   },
 });

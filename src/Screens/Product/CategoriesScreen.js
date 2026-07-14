@@ -16,6 +16,7 @@ import { apiService } from '../../Helpers';
 import { VARIABLES } from '../../Config/Variables';
 import { COLORS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
+import { goBack } from '../../Helpers/Navigation';
 
 const CategoriesScreen = ({ navigation, route }) => {
   const fromScreen = route.params?.from;
@@ -78,7 +79,7 @@ const CategoriesScreen = ({ navigation, route }) => {
         selectedCategoryId.includes(category.id),
       );
       navigation.replace(
-        'Filter',
+        CONSTANTS.NAV.FILTER,
         { chosenCategory: selectedCategories },
         { merge: true },
       );
@@ -86,15 +87,12 @@ const CategoriesScreen = ({ navigation, route }) => {
       const selectedCategory = categories.find(
         category => category.id === selectedCategoryId,
       );
-      navigation.replace('AddProduct', {
+      navigation.replace(CONSTANTS.NAV.ADD_PRODUCT, {
         chosenCategory: selectedCategory,
         chosenCategoryId: selectedCategoryId,
         from: 'AddProduct',
       });
     }
-  };
-  const handleBack = () => {
-    navigation.goBack();
   };
   const renderItem = ({ item, index }) => {
     const isSelected = multiSelect
@@ -139,7 +137,7 @@ const CategoriesScreen = ({ navigation, route }) => {
 
   return (
     <>
-      <Header title="Categories" back={handleBack} />
+      <Header title={CONSTANTS.TITLES.CATEGORIES} back={goBack} />
       <FlatList
         data={categories}
         keyExtractor={item => item.id}

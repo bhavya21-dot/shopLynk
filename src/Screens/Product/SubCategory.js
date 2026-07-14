@@ -15,6 +15,7 @@ import { COLORS, METRICS } from '../../Config/AppStyling';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useSelector } from 'react-redux';
 import { CONSTANTS } from '../../Config/Constants';
+import { goBack } from '../../Helpers/Navigation';
 
 const SubCategory = ({ navigation, route }) => {
   const { selectedCategory } = useSelector(state => state.product.form);
@@ -81,9 +82,6 @@ const SubCategory = ({ navigation, route }) => {
       { merge: true },
     );
   };
-  const handleBack = () => {
-    navigation.goBack();
-  };
 
   const renderItem = ({ item }) => {
     const isSelected = item.id === selectedSubCatId;
@@ -119,7 +117,7 @@ const SubCategory = ({ navigation, route }) => {
     <>
       <Header
         title="Sub Category"
-        back={handleBack}
+        back={goBack}
         styleForBottom={{ marginBottom: 0 }}
       />
       {loading ? (

@@ -12,6 +12,7 @@ import { withGradientBG } from '../../Components/HOC';
 import { apiService } from '../../Helpers';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
+import { goBack } from '../../Helpers/Navigation';
 
 const ProductConditions = ({ navigation }) => {
   const [conditions, setConditions] = useState([]);
@@ -34,14 +35,6 @@ const ProductConditions = ({ navigation }) => {
     };
     fetchConditions();
   }, []);
-
-  const handleBack = () => {
-    if (navigation.canGoBack()) {
-      navigation.goBack();
-    } else {
-      navigation.getParent()?.goBack();
-    }
-  };
 
   const handleContinue = () => {
     const selectedCondition = conditions.find(item => item.id === selectedId);
@@ -92,7 +85,7 @@ const ProductConditions = ({ navigation }) => {
       <Header
         title="Conditions"
         styleForBottom={{ marginBottom: 0 }}
-        onPress={handleBack}
+        onPress={goBack}
       />
       <FlatList
         showsVerticalScrollIndicator={false}

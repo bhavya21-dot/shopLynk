@@ -12,7 +12,7 @@ import {
 import React, { useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import { Header, FormInput, Button } from '../../Components/Common';
-import { CalendarComp } from '../../Components/Modals';
+import { CalendarComp, LoaderModal } from '../../Components/Modals';
 import { RadioButton } from '../../Components/Product';
 import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
@@ -28,10 +28,12 @@ const UpdateProfile = ({ navigation }) => {
   const IMAGE_URI = `${VARIABLES.BASE_URL}upload/users/`;
   const dispatch = useDispatch();
   const { user, token } = useSelector(state => state.auth);
+  console.log('User for update screen: ', user);
   const [selectedOption, setSelectedOption] = useState('Male');
   const [name, setName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
   const [phone, setPhone] = useState(user?.contact_number || '');
+  console.log('Phone: ', phone);
   const [birthdate, setBirthdate] = useState(user?.birthdate || '');
   console.log('birthdate: ', birthdate);
   const [profilePhoto, setProfilePhoto] = useState(user?.profile_picture);
@@ -39,6 +41,10 @@ const UpdateProfile = ({ navigation }) => {
   // console.log('Redux profile photo object: ', user?.profile_picture);
   const gender = user?.gender;
   const [calendarVisible, setCalendarVisible] = useState(false);
+  const [loaderVisible, setLoaderVisible] = useState(false);
+
+  const checkPhoneChange = phone.trim() !== (user?.contact_number).trim();
+  const isNewPhone = checkPhoneChange ? 1 : 0;
 
   const openCalendar = () => {
     setCalendarVisible(true);
@@ -101,7 +107,7 @@ const UpdateProfile = ({ navigation }) => {
     formData.append('contact_number', phone);
     formData.append('birthdate', birthdate);
     formData.append('gender', gender);
-    formData.append('is_new_phone', 1);
+    formData.append('is_new_phone', isNewPhone);
     formData.append('country_code', +91);
 
     if (profilePhoto) {
@@ -114,22 +120,25 @@ const UpdateProfile = ({ navigation }) => {
     formData.append('profile_picture', profilePhoto);
 
     try {
+      setLoaderVisible(true);
       const response = await apiService.updateProfileDetails(formData, token);
       if (response && response.user) {
         console.log('Response for Edit Profile: ', response.user);
         dispatch(updateProfile(response.user));
-        navigation.navigate('ProfileOtp');
+        //navigation.navigate(CONSTANTS.NAV.PROFILE);
+        setLoaderVisible(false);
       }
     } catch (error) {
       console.log('Error while updating profile: ', error);
 
-      if (error.response) {
-        const { status, response } = error.response;
-        console.log('Update Profile status: ', status);
-        console.log('Update Profile response: ', response);
-      }
+      // if (error.response) {
+      //   const { status, response } = error.response;
+      //   // console.log('Update Profile status: ', status);
+      //   // console.log('Update Profile response: ', response);
+      // }
       if (error.status === 428 && error.Otp) {
-        navigation.navigate('ProfileOtp', {
+        setLoaderVisible(false);
+        navigation.navigate(CONSTANTS.NAV.PROFILE_OTP, {
           countryCode: error.Otp.country_code,
           contactNumber: error.Otp.mobile_no,
           from: 'update',
@@ -137,12 +146,11 @@ const UpdateProfile = ({ navigation }) => {
         return;
       }
     }
-    Alert.alert('Error updating profile');
   };
   return (
     <>
       <Header
-        title="Edit Profile"
+        title={CONSTANTS.TITLES.EDIT_PROFILE}
         styleForBottom={{ marginBottom: 0 }}
         back={goBack}
       />
@@ -195,32 +203,33 @@ const UpdateProfile = ({ navigation }) => {
           showsVerticalScrollIndicator={false}
         >
           <FormInput
-            label="Name"
+            label={CONSTANTS.LABELS.NAME}
             value={name}
             onChangeText={setName}
-            placeholder="Enter your name"
+            placeholder={CONSTANTS.FORM_PLACEHOLDERS.NAME}
           />
           <FormInput
-            label="Email ID"
+            label={CONSTANTS.LABELS.EMAIL}
             value={email}
             onChangeText={setEmail}
-            placeholder="Enter your email ID"
+            placeholder={CONSTANTS.FORM_PLACEHOLDERS.EMAIL}
           />
           <FormInput
-            label="Phone Number"
+            label={CONSTANTS.LABELS.PHONE}
             value={phone}
             onChangeText={setPhone}
-            placeholder="Enter your phone number"
+            placeholder={CONSTANTS.FORM_PLACEHOLDERS.PHONE}
+            keyboardType={CONSTANTS.KEYBOARD.PHONE}
           />
           <FormInput
-            label="Date Of Birth"
+            label={CONSTANTS.LABELS.DOB}
             value={birthdate}
             onChangeText={setBirthdate}
             isCalendar={true}
             onCalendarPress={openCalendar}
-            placeholder="Enter you birthdate"
+            placeholder={CONSTANTS.FORM_PLACEHOLDERS.DOB}
           />
-          <Text style={styles.label}>Gender</Text>
+          <Text style={styles.label}>{CONSTANTS.LABELS.GENDER}</Text>
           <RadioButton
             option1="Male"
             option2="Female"
@@ -229,6 +238,10 @@ const UpdateProfile = ({ navigation }) => {
           />
           <Button text={CONSTANTS.SAVE} onPress={handleSave} />
         </ScrollView>
+        <LoaderModal
+          visible={loaderVisible}
+          message={CONSTANTS.LOADER_MESSAGES.UPDATE_PROFILE}
+        />
         <CalendarComp
           visible={calendarVisible}
           onClose={() => setCalendarVisible(false)}

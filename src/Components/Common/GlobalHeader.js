@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import MDIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { COLORS, METRICS } from '../../Config/AppStyling';
+import { CONSTANTS } from '../../Config/Constants';
 
 const GlobalHeader = ({
   title,
@@ -20,7 +21,7 @@ const GlobalHeader = ({
     <View style={styles.headerContainer}>
       <View style={styles.leftRow}>
         {showLogo ? (
-          <Text style={styles.logoText}>Shoplynk</Text>
+          <Text style={styles.logoText}>{CONSTANTS.SHOPLYNK}</Text>
         ) : (
           title && <Text style={styles.titleText}>{title}</Text>
         )}

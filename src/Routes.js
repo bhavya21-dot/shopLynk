@@ -29,6 +29,8 @@ import { apiService, StoreToken } from './Helpers';
 import { setAddresses } from './Redux/Slices/addressSlice';
 import { Alert } from 'react-native';
 import { LoadingIndicator } from './Components/Common';
+import { CONSTANTS } from './Config/Constants';
+import { navigationRef } from './Helpers/Navigation';
 
 const Stack = createNativeStackNavigator();
 const Root = createNativeStackNavigator();
@@ -37,11 +39,14 @@ const Tab = createBottomTabNavigator();
 const AuthStack = () => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="Login" component={LoginScreen} />
-      <Stack.Screen name="SignUp" component={SignUpScreen} />
-      <Stack.Screen name="OTP" component={OtpScreen} />
-      <Stack.Screen name="ForgotPass" component={ForgotPassword} />
-      <Stack.Screen name="Phone" component={PhoneNumberScreen} />
+      <Stack.Screen name={CONSTANTS.NAV.LOGIN} component={LoginScreen} />
+      <Stack.Screen name={CONSTANTS.NAV.SIGNUP} component={SignUpScreen} />
+      <Stack.Screen name={CONSTANTS.NAV.OTP} component={OtpScreen} />
+      <Stack.Screen
+        name={CONSTANTS.NAV.FORGOT_PASS}
+        component={ForgotPassword}
+      />
+      <Stack.Screen name={CONSTANTS.NAV.PHONE} component={PhoneNumberScreen} />
     </Stack.Navigator>
   );
 };
@@ -52,11 +57,11 @@ const TabStack = () => {
       screenOptions={{ headerShown: false }}
       tabBar={props => <FloatingBottomNavBar {...props} />}
     >
-      <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Cart" component={Placeholder} />
-      <Tab.Screen name="Products" component={Product} />
-      <Tab.Screen name="Stores" component={Placeholder} />
-      <Tab.Screen name="Profile" component={ProfileScreen} />
+      <Tab.Screen name={CONSTANTS.NAV.HOME} component={HomeScreen} />
+      <Tab.Screen name={CONSTANTS.NAV.CART} component={Placeholder} />
+      <Tab.Screen name={CONSTANTS.NAV.PRODUCTS} component={Product} />
+      <Tab.Screen name={CONSTANTS.NAV.STORE} component={Placeholder} />
+      <Tab.Screen name={CONSTANTS.NAV.PROFILE} component={ProfileScreen} />
     </Tab.Navigator>
   );
 };
@@ -101,7 +106,7 @@ const Routes = () => {
 
             const formattedAddress = addressData.map(addr => ({
               id: addr.id,
-              full_namename: addr.full_name || '',
+              full_name: addr.full_name || '',
               house_number: addr.house_number || '',
               address: addr.address || '',
               landmark: addr.landmark || '',
@@ -118,7 +123,7 @@ const Routes = () => {
           } catch (error) {
             console.log('Error fetching addresses:', error);
             console.log('Error message:', error?.message);
-            Alert.alert('Error', 'Unable to retrieve your saved addresses.');
+            setLoading(false);
           }
         }
       } catch (error) {
@@ -127,31 +132,59 @@ const Routes = () => {
     };
     checkToken();
   }, [dispatch]);
+
   return (
     <>
-      <NavigationContainer>
+      <NavigationContainer ref={navigationRef}>
         {loading ? (
           <LoadingIndicator size="large" />
         ) : (
           <Root.Navigator
             screenOptions={{ headerShown: false }}
-            initialRouteName={access ? 'Main' : 'Auth'}
+            initialRouteName={access ? CONSTANTS.NAV.MAIN : CONSTANTS.NAV.AUTH}
           >
-            <Root.Screen name="Main" component={TabStack} />
-            <Root.Screen name="UpdateProfile" component={UpdateProfile} />
-            <Root.Screen name="ProfileOtp" component={OtpScreen} />
-            <Root.Screen name="AddAddress" component={AddAddressScreen} />
-            <Root.Screen name="ManageAddress" component={ManageAddressScreen} />
-            <Root.Screen name="Categories" component={CategoriesScreen} />
-            <Root.Screen name="AddProduct" component={AddProduct} />
+            <Root.Screen name={CONSTANTS.NAV.MAIN} component={TabStack} />
             <Root.Screen
-              name="ProductCondition"
+              name={CONSTANTS.NAV.UPDATE_PROFILE}
+              component={UpdateProfile}
+            />
+            <Root.Screen
+              name={CONSTANTS.NAV.PROFILE_OTP}
+              component={OtpScreen}
+            />
+            <Root.Screen
+              name={CONSTANTS.NAV.ADD_ADDRESS}
+              component={AddAddressScreen}
+            />
+            <Root.Screen
+              name={CONSTANTS.NAV.MANAGE_ADDRESS}
+              component={ManageAddressScreen}
+            />
+            <Root.Screen
+              name={CONSTANTS.NAV.CATEGORIES}
+              component={CategoriesScreen}
+            />
+            <Root.Screen
+              name={CONSTANTS.NAV.ADD_PRODUCT}
+              component={AddProduct}
+            />
+            <Root.Screen
+              name={CONSTANTS.NAV.PRODUCT_CONDITION}
               component={ProductConditions}
             />
-            <Root.Screen name="ProductOffers" component={ProductOffers} />
-            <Root.Screen name="Filter" component={FilterSettings} />
-            <Root.Screen name="SubCategory" component={SubCategory} />
-            <Root.Screen name="Auth" component={AuthStack} />
+            <Root.Screen
+              name={CONSTANTS.NAV.PRODUCT_OFFERS}
+              component={ProductOffers}
+            />
+            <Root.Screen
+              name={CONSTANTS.NAV.FILTER}
+              component={FilterSettings}
+            />
+            <Root.Screen
+              name={CONSTANTS.NAV.SUB_CATEGORY}
+              component={SubCategory}
+            />
+            <Root.Screen name={CONSTANTS.NAV.AUTH} component={AuthStack} />
           </Root.Navigator>
         )}
       </NavigationContainer>

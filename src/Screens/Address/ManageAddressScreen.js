@@ -7,7 +7,7 @@ import {
   Platform,
   Linking,
 } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import { Header, Button, LoadingIndicator } from '../../Components/Common';
 import { AddressPills } from '../../Components/RenderItems';
@@ -17,12 +17,15 @@ import {
   selectDefaultAddress,
 } from '../../Redux/Slices/addressSlice';
 import { apiService } from '../../Helpers';
-import { METRICS, COLORS } from '../../Config/AppStyling';
+import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
+import { app_icons } from '../../Config/Icons';
+import { goBack } from '../../Helpers/Navigation';
 
 const ManageAddressScreen = ({ navigation }) => {
   const dispatch = useDispatch();
   const { addresses, selectedAddressId } = useSelector(state => state.address);
+  const { isGuest } = useSelector(state => state.auth.isGuest);
   const currentAddress = useSelector(state =>
     state.address.addresses.find(addr => addr.id === selectedAddressId),
   );
@@ -31,11 +34,8 @@ const ManageAddressScreen = ({ navigation }) => {
   const token = useSelector(state => state.auth.token);
   const [loading, setLoading] = useState(false);
 
-  const handleBack = () => {
-    navigation.goBack();
-  };
   const handleAdd = () => {
-    navigation.navigate('AddAddress');
+    navigation.navigate(CONSTANTS.NAV.ADD_ADDRESS);
   };
 
   const handleSelectedAddress = async id => {
@@ -53,7 +53,10 @@ const ManageAddressScreen = ({ navigation }) => {
   };
 
   const handleEditAddress = item => {
-    navigation.navigate('AddAddress', { addressData: item, isEditing: true });
+    navigation.navigate(CONSTANTS.NAV.ADD_ADDRESS, {
+      addressData: item,
+      isEditing: true,
+    });
   };
 
   const handleDeleteAddress = id => {
@@ -104,12 +107,33 @@ const ManageAddressScreen = ({ navigation }) => {
   return (
     <>
       <Header
-        title="Manage Address"
+        title={CONSTANTS.TITLES.MANAGE_ADDRESS}
         styleForBottom={{ marginBottom: 0 }}
-        back={handleBack}
+        back={goBack}
       />
       {loading ? (
         <LoadingIndicator size="large" />
+      ) : isGuest ? (
+        <View style={styles.body}>
+          <Image
+            source={app_icons.emptyHome}
+            resizeMode="cover"
+            style={styles.emptyImage}
+          />
+          <Text style={styles.placeholderText}>
+            {CONSTANTS.PLACEHOLDER_3}{' '}
+            <Text
+              style={[
+                styles.placeholderText,
+                { color: 'blue', textDecorationLine: 'underline' },
+              ]}
+              onPress={handleLogin}
+            >
+              {CONSTANTS.ADD_ACCOUNT}
+            </Text>{' '}
+            {CONSTANTS.USE_APP}
+          </Text>
+        </View>
       ) : (
         <>
           <FlatList
@@ -163,5 +187,24 @@ const styles = StyleSheet.create({
   },
   paddingScale: {
     paddingHorizontal: METRICS.scale(20),
+  },
+  body: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: METRICS.scale(40),
+    marginTop: METRICS.verticalScale(60),
+  },
+  emptyImage: {
+    //TODO: Implement flexbox layout instead of hardcoded pixels
+    width: METRICS.scale(330),
+    height: METRICS.verticalScale(300),
+  },
+  placeholderText: {
+    fontSize: METRICS.moderateScale(13),
+    color: COLORS.PLACEHOLDER,
+    textAlign: 'center',
+    lineHeight: METRICS.verticalScale(18),
+    marginTop: METRICS.verticalScale(14),
   },
 });

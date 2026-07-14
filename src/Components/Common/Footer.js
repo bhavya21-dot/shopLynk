@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
-import React from 'react';
+import React, { memo } from 'react';
 import { COLORS, METRICS } from '../../Config/AppStyling';
+import { CONSTANTS } from '../../Config/Constants';
 
 const Footer = ({ text, type, onPress, guestBtn }) => {
   return (
@@ -12,13 +13,13 @@ const Footer = ({ text, type, onPress, guestBtn }) => {
         </TouchableOpacity>
       </View>
       <TouchableOpacity style={styles.guestBtn} onPress={guestBtn}>
-        <Text style={styles.guestText}>Continue as Guest</Text>
+        <Text style={styles.guestText}>{CONSTANTS.GUEST}</Text>
       </TouchableOpacity>
     </View>
   );
 };
 
-export default Footer;
+export default memo(Footer);
 
 const styles = StyleSheet.create({
   footer: {

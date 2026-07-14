@@ -12,6 +12,7 @@ import { withGradientBG } from '../../Components/HOC';
 import { apiService } from '../../Helpers';
 import { METRICS, COLORS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
+import { goBack } from '../../Helpers/Navigation';
 
 const ProductOffers = ({ navigation }) => {
   const [offers, setOffers] = useState([]);
@@ -34,14 +35,6 @@ const ProductOffers = ({ navigation }) => {
     };
     fetchOffers();
   }, []);
-
-  const handleBack = () => {
-    if (navigation.canGoBack()) {
-      navigation.goBack();
-    } else {
-      navigation.getParent()?.goBack();
-    }
-  };
 
   const handleContinue = () => {
     const selectedOffer = offers.find(item => item.id === selectedId);
@@ -83,7 +76,7 @@ const ProductOffers = ({ navigation }) => {
       <Header
         title="Offers"
         styleForBottom={{ marginBottom: 0 }}
-        onPress={handleBack}
+        onPress={goBack}
       />
       <FlatList
         showsVerticalScrollIndicator={false}

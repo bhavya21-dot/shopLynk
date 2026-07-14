@@ -55,20 +55,21 @@ export const EmailStep = ({ email, setEmail, onNext, back }) => {
 
   return (
     <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      behavior={
+        Platform.OS === CONSTANTS.PLATFORMS.iOS
+          ? CONSTANTS.PADDING
+          : CONSTANTS.HEIGHT
+      }
     >
       <View style={styles.header}>
         <TouchableOpacity style={styles.backBtn} onPress={back}>
           <Icon name="arrow-back" size={24} color={COLORS.BLACK} />
         </TouchableOpacity>
-        <Text style={styles.title}>Forgot Password?</Text>
+        <Text style={styles.title}>{CONSTANTS.TITLES.FORGOT_PASSWORD}</Text>
       </View>
-      <Text style={styles.subtitle}>
-        Please provide your registered email ID. We will share further steps via
-        email.
-      </Text>
+      <Text style={styles.subtitle}>{CONSTANTS.SUBTITLES.MAIL_SUBTITLE}</Text>
       <View style={styles.inputContainer}>
-        <Text style={styles.inputLabel}>Email ID</Text>
+        <Text style={styles.inputLabel}>{CONSTANTS.EMAIL_ID}</Text>
         <View style={styles.inputRow}>
           <MCoIcon
             name="email-outline"
@@ -101,7 +102,6 @@ const PasswordStep = ({
   confirmPassword,
   setConfirmPassword,
 }) => {
-  const navigation = useNavigation();
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [confrimPasswordVisible, setConfirmPasswordVisible] = useState(false);
 
@@ -122,7 +122,11 @@ const PasswordStep = ({
   };
   return (
     <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      behavior={
+        Platform.OS === CONSTANTS.PLATFORMS.iOS
+          ? CONSTANTS.PADDING
+          : CONSTANTS.HEIGHT
+      }
     >
       <View style={styles.header}>
         <TouchableOpacity style={styles.backBtn} onPress={back}>
@@ -132,11 +136,11 @@ const PasswordStep = ({
             color={COLORS.BLACK}
           />
         </TouchableOpacity>
-        <Text style={styles.title}>New Password</Text>
+        <Text style={styles.title}>{CONSTANTS.TITLES.NEW_PASS}</Text>
       </View>
-      <Text style={styles.subtitle}>Create New Password</Text>
+      <Text style={styles.subtitle}>{CONSTANTS.SUBTITLES.PASS_SUBTITLE}</Text>
       <View style={styles.inputContainer}>
-        <Text style={styles.inputLabel}>Password</Text>
+        <Text style={styles.inputLabel}>{CONSTANTS.PASSWORD}</Text>
         <View style={styles.inputRow}>
           <MCoIcon
             name="lock-outline"
@@ -162,7 +166,7 @@ const PasswordStep = ({
         </View>
       </View>
       <View style={styles.inputContainer}>
-        <Text style={styles.inputLabel}>Confrim Password</Text>
+        <Text style={styles.inputLabel}>{CONSTANTS.CONFIRM_PASS}</Text>
         <View style={styles.inputRow}>
           <MCoIcon
             name="lock-outline"
@@ -188,7 +192,7 @@ const PasswordStep = ({
         </View>
       </View>
       <View style={styles.buttonContainer}>
-        <Button text="Send" onPress={handleSubmit} />
+        <Button text={CONSTANTS.SEND} onPress={handleSubmit} />
       </View>
     </KeyboardAvoidingView>
   );
@@ -250,7 +254,11 @@ export const OtpStep = ({ onVerify, back, onResend }) => {
   const isComplete = otp.every(digit => digit !== '');
   return (
     <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      behavior={
+        Platform.OS === CONSTANTS.PLATFORMS.iOS
+          ? CONSTANTS.PADDING
+          : CONSTANTS.HEIGHT
+      }
     >
       <View style={styles.header}>
         <TouchableOpacity style={styles.backBtn} onPress={back}>
@@ -260,12 +268,9 @@ export const OtpStep = ({ onVerify, back, onResend }) => {
             color={COLORS.BLACK}
           />
         </TouchableOpacity>
-        <Text style={styles.title}>Verification Code</Text>
+        <Text style={styles.title}>{CONSTANTS.TITLES.VEIFY_CODE}</Text>
       </View>
-      <Text style={styles.subtitle}>
-        Please enter OTP received via SMS on the mobile number you have
-        provided.
-      </Text>
+      <Text style={styles.subtitle}>{CONSTANTS.SUBTITLES.VERIFY_SUBTITLE}</Text>
 
       <View style={styles.otpContainer}>
         {otp.map((digit, index) => (
@@ -291,7 +296,7 @@ export const OtpStep = ({ onVerify, back, onResend }) => {
       <View style={styles.timerContainer}>
         <TouchableOpacity onPress={handleResend} disabled={timer > 0}>
           <Text style={[styles.resendText, timer > 0 && styles.resendDisabled]}>
-            Resend Now{' '}
+            {CONSTANTS.RESEND}{' '}
             <Text style={styles.countdownText}>{formatTime(timer)}</Text>
           </Text>
         </TouchableOpacity>
@@ -322,7 +327,7 @@ const ForgotPassword = ({ navigation }) => {
 
   const handleFinish = () => {
     console.log('Password has been reset for: ', email);
-    navigation.replace('Login');
+    navigation.replace(CONSTANTS.NAV.LOGIN);
   };
   return (
     <KeyboardAvoidingView>

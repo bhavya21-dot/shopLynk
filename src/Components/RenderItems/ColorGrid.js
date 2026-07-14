@@ -3,21 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { apiService } from '../../Helpers';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 
-const ColorGrid = ({ selectedColorId, onSelectColor }) => {
-  const [colors, setColors] = useState([]);
-
-  useEffect(() => {
-    const fetchColors = async () => {
-      try {
-        const response = await apiService.fetchMasterDetails();
-        //console.log('Colors from API: ', response.Master.product_color);
-        const receivedColors = response.Master.product_color;
-        setColors(receivedColors);
-        return response?.Master.product_color;
-      } catch (error) {}
-    };
-    fetchColors();
-  }, []);
+const ColorGrid = ({ selectedColorId, onSelectColor, colors }) => {
   return (
     <View style={styles.container}>
       <View style={styles.gridWrapper}>

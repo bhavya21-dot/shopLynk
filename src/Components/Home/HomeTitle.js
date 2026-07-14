@@ -1,13 +1,14 @@
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import React from 'react';
 import { COLORS, METRICS } from '../../Config/AppStyling';
+import { CONSTANTS } from '../../Config/Constants';
 
 const HomeTitle = ({ titleText }) => {
   return (
     <View style={styles.categoryHeader}>
       <Text style={styles.title}>{titleText}</Text>
       <TouchableOpacity>
-        <Text style={styles.viewAll}>View All</Text>
+        <Text style={styles.viewAll}>{CONSTANTS.VIEW_ALL}</Text>
       </TouchableOpacity>
     </View>
   );

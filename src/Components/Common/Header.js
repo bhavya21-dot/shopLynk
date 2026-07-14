@@ -1,19 +1,21 @@
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
-import React from 'react';
+import React, { memo } from 'react';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 
-const Header = ({ title, subtitle, back, styleForBottom }) => {
+const Header = ({ title, subtitle, back, styleForBottom, backBtn = true }) => {
   return (
     <>
       <View style={styles.header}>
-        <TouchableOpacity style={styles.backBtn} onPress={back}>
-          <Icon
-            name="arrow-back"
-            size={METRICS.moderateScale(24)}
-            color={COLORS.BLACK}
-          />
-        </TouchableOpacity>
+        {backBtn && (
+          <TouchableOpacity style={styles.backBtn} onPress={back}>
+            <Icon
+              name="arrow-back"
+              size={METRICS.moderateScale(24)}
+              color={COLORS.BLACK}
+            />
+          </TouchableOpacity>
+        )}
         <Text style={styles.title}>{title}</Text>
       </View>
       <View style={styles.subtitleContainer}>

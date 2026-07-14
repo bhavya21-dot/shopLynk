@@ -9,6 +9,7 @@ import {
 import React from 'react';
 import { METRICS, COLORS } from '../../Config/AppStyling';
 import { app_icons } from '../../Config/Icons';
+import { CONSTANTS } from '../../Config/Constants';
 
 const NoAddressModal = ({ visible, onClose, onManage }) => {
   return (
@@ -27,20 +28,20 @@ const NoAddressModal = ({ visible, onClose, onManage }) => {
               resizeMode="cover"
             />
           </View>
-          <Text style={styles.messageText}>
-            Please add address to explore the app
-          </Text>
+          <Text style={styles.messageText}>{CONSTANTS.ADDRESS_MSG}</Text>
           <View style={styles.divider} />
           <View style={styles.buttonContainer}>
             <TouchableOpacity
               style={[styles.button, styles.borderRight]}
               onPress={onClose}
             >
-              <Text style={styles.cancelText}>Cancel</Text>
+              <Text style={styles.cancelText}>{CONSTANTS.CANCEL}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.button} onPress={onManage}>
-              <Text style={styles.manageText}>Manage Address</Text>
+              <Text style={styles.manageText}>
+                {CONSTANTS.TITLES.MANAGE_ADDRESS}
+              </Text>
             </TouchableOpacity>
           </View>
         </View>
