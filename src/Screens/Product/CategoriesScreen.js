@@ -18,6 +18,8 @@ import { COLORS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { goBack, replace } from '../../Helpers/Navigation';
 import { useSelector } from 'react-redux';
+import Icon from 'react-native-vector-icons/MaterialIcons';
+import { GradientIcon } from '../../Components/Common';
 
 const CategoriesScreen = ({ route }) => {
   const { selectedCategory } = useSelector(state => state.product.form);
@@ -114,11 +116,12 @@ const CategoriesScreen = ({ route }) => {
         >
           <View style={styles.card}>
             <View style={[styles.icon, isSelected && styles.selectedIcon]}>
-              <Image
+              <GradientIcon name="category" size={40} Library={Icon} />
+              {/* <Image
                 source={{ uri: item.image }}
                 style={styles.categoryImage}
                 resizeMode="cover"
-              />
+              /> */}
 
               {isSelected && (
                 <View style={styles.checkmarkBadge}>

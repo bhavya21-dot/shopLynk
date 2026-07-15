@@ -27,6 +27,7 @@ import { logout } from '../../Redux/Slices/authSlice';
 import { app_icons } from '../../Config/Icons';
 import { CONSTANTS } from '../../Config/Constants';
 import { navigate, replace } from '../../Helpers/Navigation';
+import { LoaderModal } from '../../Components/Modals';
 
 const PROFILE_ACTIONS = [
   {
@@ -65,6 +66,8 @@ const ProfileScreen = () => {
   const dispatch = useDispatch();
   const { user, token } = useSelector(state => state.auth);
   const [loading, setLoading] = useState(false);
+  const [loaderVisible, setLoaderVisible] = useState(false);
+  const [message, setMessage] = useState(null);
   //console.log('Profile Screen Stack: ', navigation.getParent?.());
 
   useEffect(() => {
@@ -110,9 +113,12 @@ const ProfileScreen = () => {
         text: 'Logout',
         style: 'destructive',
         onPress: async () => {
+          setMessage(CONSTANTS.LOADER_MESSAGES.LOGOUT);
+          setLoaderVisible(true);
           await StoreToken.removeToken(token);
           dispatch(logout());
           replace(CONSTANTS.NAV.AUTH);
+          setLoaderVisible(false);
         },
       },
     ]);
@@ -128,14 +134,18 @@ const ProfileScreen = () => {
           text: 'Delete',
           style: 'destructive',
           onPress: async () => {
+            setMessage(CONSTANTS.LOADER_MESSAGES.DELETE);
+            setLoaderVisible(true);
             try {
               const result = await apiService.deleteUser(token);
               await StoreToken.removeToken(token);
               dispatch(logout());
-              Alert.alert('Deleted', 'Your account has been deleted');
+              replace(CONSTANTS.NAV.AUTH);
+              setLoaderVisible(false);
               return result;
             } catch (error) {
               console.log('Error deleting account: ', error.message);
+              setLoaderVisible(false);
               Alert.alert('Error', 'Unable to delete your account');
               return;
             }
@@ -217,8 +227,10 @@ const ProfileScreen = () => {
               </LinearGradient>
             </TouchableOpacity>
           </View>
-          <Text style={styles.username}>{user.name || CONSTANTS.FETCHING}</Text>
-          <Text style={styles.email}>{user.email || CONSTANTS.FETCHING}</Text>
+          <Text style={styles.username}>
+            {user?.name || CONSTANTS.FETCHING}
+          </Text>
+          <Text style={styles.email}>{user?.email || CONSTANTS.FETCHING}</Text>
           <View style={styles.balanceContainer}>
             <TouchableOpacity activeOpacity={0.9} style={styles.balanceCard}>
               <View style={styles.balanceRow}>
@@ -237,7 +249,7 @@ const ProfileScreen = () => {
                     style={styles.right}
                   />
                   <Text style={styles.balanceText}>
-                    {user.balance || 2026} {CONSTANTS.INR}
+                    {user?.balance || 2026} {CONSTANTS.INR}
                   </Text>
                 </View>
                 <Text style={styles.balanceLabel}>
@@ -289,6 +301,7 @@ const ProfileScreen = () => {
               color={COLORS.BLACK}
               style={styles.grid}
             />
+            <LoaderModal visible={loaderVisible} message={message} />
           </View>
           {renderContent()}
         </ScrollView>

@@ -10,6 +10,7 @@ import {
   Keyboard,
 } from 'react-native';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 import { withGradientBG } from '../../Components/HOC';
 import { Header, FormInput, Button } from '../../Components/Common';
 import { ColorGrid } from '../../Components/RenderItems';
@@ -38,12 +39,34 @@ const AddProduct = ({ route }) => {
   const updateField = field => value =>
     dispatch(updateForm({ [field]: value }));
   const token = useSelector(state => state.auth.token);
+
   const [picker, setPicker] = useState('cover');
   const [visible, setVisible] = useState(false);
   const [loader, setLoader] = useState(false);
   const [statusVisible, setStatusVisible] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+
+  const scrollRef = useRef(null);
+  const scrollY = useRef(0);
+
+  const handleScroll = event => {
+    scrollY.current = event.nativeEvent.contentOffset.y;
+  };
+
+  useFocusEffect(
+    React.useCallback(() => {
+      const timer = setTimeout(() => {
+        if (scrollRef.current) {
+          scrollRef.current?.scrollToOffset({
+            offset: scrollY.current,
+            animated: true,
+          });
+        }
+      }, 250);
+      return () => clearTimeout(timer);
+    }, []),
+  );
 
   // ---------- Form States ---------
   const [selectedCategory, setSelectedCategory] = useState(
@@ -91,10 +114,9 @@ const AddProduct = ({ route }) => {
     }
     if (route.params?.chosenSubCat) {
       const chosenSubCat = route.params?.chosenSubCat?.name;
-      const chosenSubCatId = route.params?.chosenSubCat?.id;
       console.log('Received Sub Cat from Sub Cat screen: ', chosenSubCat);
       setSelectesSubCat(route.params?.chosenSubCat?.name);
-      dispatch(updateForm({ selectedSubCategory: chosenSubCatId }));
+      dispatch(updateForm({ selectedSubCategory: chosenSubCat }));
     }
     if (route.params?.id && route.params?.label) {
       const conditionObj = { id: route.params?.id, label: route.params?.label };
@@ -476,8 +498,11 @@ const AddProduct = ({ route }) => {
           style={styles.bottom}
         >
           <FlatList
+            ref={scrollRef}
             data={settings}
             keyExtractor={item => item.id}
+            onScroll={handleScroll}
+            scrollEventThrottle={16}
             renderItem={renderSettingItem}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={styles.scroll}
@@ -619,7 +644,7 @@ const AddProduct = ({ route }) => {
                 <FormSelector
                   label={CONSTANTS.LABELS.OFFER}
                   placeholder={CONSTANTS.FORM_PLACEHOLDERS.OFFER}
-                  value={offer.label}
+                  value={offer.label || null}
                   onPress={() => navigate(CONSTANTS.NAV.PRODUCT_OFFERS)}
                 />
                 <PickerModal

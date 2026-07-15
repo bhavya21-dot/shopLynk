@@ -19,20 +19,25 @@ import { formatTime } from '../../Helpers/DateTimeFormat';
 import { replace } from '../../Helpers/Navigation';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
+import { LoaderModal } from '../../Components/Modals';
 
 export const EmailStep = ({ email, setEmail, onNext, back }) => {
+  const [visible, setVisible] = useState(false);
   const handleSend = async () => {
     const formData = new FormData();
 
     formData.append('email', email);
 
     try {
+      setVisible(true);
       const response = await apiService.forgotPasscode(formData);
       console.log('Response for Email in Forget Password: ', response);
       if (response) {
+        setVisible(false);
         onNext();
       }
     } catch (error) {
+      setVisible(false);
       Alert.alert('Failed', error.message || 'Unable to find your mail');
     }
   };
@@ -68,6 +73,11 @@ export const EmailStep = ({ email, setEmail, onNext, back }) => {
             value={email}
             onChangeText={setEmail}
             autoCapitalize="none"
+            autoFocus
+          />
+          <LoaderModal
+            visible={visible}
+            message={CONSTANTS.LOADER_MESSAGES.EMAIL}
           />
         </View>
       </View>
@@ -88,6 +98,8 @@ const PasswordStep = ({
 }) => {
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [confrimPasswordVisible, setConfirmPasswordVisible] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const passwordRef = useRef(null);
 
   const handleSubmit = () => {
     if (!password || !confirmPassword) {
@@ -102,7 +114,9 @@ const PasswordStep = ({
       );
       return;
     }
+    setVisible(true);
     onNext();
+    setVisible(false);
   };
   return (
     <KeyboardAvoidingView
@@ -137,6 +151,8 @@ const PasswordStep = ({
             value={password}
             onChangeText={setPassword}
             secureTextEntry={!passwordVisible}
+            autoFocus
+            onSubmitEditing={() => passwordRef.current?.focus()}
           />
           <TouchableOpacity
             onPress={() => setPasswordVisible(!passwordVisible)}
@@ -148,6 +164,10 @@ const PasswordStep = ({
             />
           </TouchableOpacity>
         </View>
+        <LoaderModal
+          visible={visible}
+          message={CONSTANTS.LOADER_MESSAGES.PASSWORD}
+        />
       </View>
       <View style={styles.inputContainer}>
         <Text style={styles.inputLabel}>{CONSTANTS.CONFIRM_PASS}</Text>
@@ -159,10 +179,12 @@ const PasswordStep = ({
             style={styles.icon}
           />
           <TextInput
+            ref={passwordRef}
             style={styles.textInput}
             value={confirmPassword}
             onChangeText={setConfirmPassword}
             secureTextEntry={!confrimPasswordVisible}
+            returnKeyType="done"
           />
           <TouchableOpacity
             onPress={() => setConfirmPasswordVisible(!confrimPasswordVisible)}
@@ -185,6 +207,8 @@ const PasswordStep = ({
 export const OtpStep = ({ onVerify, back, onResend }) => {
   const [otp, setOtp] = useState(['', '', '', '']);
   const [timer, setTimer] = useState(119);
+  const [visible, setVisible] = useState(false);
+  const [message, setMesaage] = useState(null);
 
   const inputRef = useRef([]);
 
@@ -219,17 +243,24 @@ export const OtpStep = ({ onVerify, back, onResend }) => {
       Alert.alert('Incomplete Code', 'Please enter the full code');
       return;
     }
-    onVerify(fullOTP);
+    setMesaage(CONSTANTS.LOADER_MESSAGES.VERIFY_OTP);
+    setVisible(true);
+    setTimeout(() => {
+      onVerify(fullOTP);
+    }, 3000);
   };
 
   const handleResend = async () => {
     if (timer === 0) {
       try {
+        setMesaage(CONSTANTS.LOADER_MESSAGES.RESEND_OTP);
+        setVisible(true);
         if (onResend) {
           await onResend();
         }
         setTimer(119);
       } catch (error) {
+        setVisible(false);
         Alert.alert('Error', 'Failed to send otp');
       }
     }
@@ -284,6 +315,7 @@ export const OtpStep = ({ onVerify, back, onResend }) => {
           </Text>
         </TouchableOpacity>
       </View>
+      <LoaderModal visible={visible} message={message} />
 
       <View style={styles.buttonContainer}>
         <Button text="Verify" onPress={handleVerify} />

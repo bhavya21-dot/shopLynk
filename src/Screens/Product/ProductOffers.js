@@ -12,14 +12,14 @@ import { withGradientBG } from '../../Components/HOC';
 import { apiService } from '../../Helpers';
 import { METRICS, COLORS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
-import { goBack, replace } from '../../Helpers/Navigation';
+import { goBack, navigate, replace } from '../../Helpers/Navigation';
 import { useSelector } from 'react-redux';
 
 const ProductOffers = ({ navigation }) => {
   const { offer } = useSelector(state => state.product.form);
   console.log('Offer: ', offer);
   const [offers, setOffers] = useState([]);
-  const [selectedId, setSelectedId] = useState(0);
+  const [selectedId, setSelectedId] = useState(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -43,7 +43,7 @@ const ProductOffers = ({ navigation }) => {
     };
     fetchOffers();
     setLoading(false);
-  }, []);
+  }, [offer]);
 
   const handleContinue = () => {
     const selectedOffer = offers.find(item => item.id === selectedId);

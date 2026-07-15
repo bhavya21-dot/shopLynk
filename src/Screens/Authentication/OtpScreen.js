@@ -3,16 +3,16 @@ import React, { useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import { OtpStep } from './ForgotPassword';
 import { apiService } from '../../Helpers';
-import { useSelector, useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { CONSTANTS } from '../../Config/Constants';
-import { goBack, replace } from '../../Helpers/Navigation';
+import { goBack, navigate, replace } from '../../Helpers/Navigation';
 import { LoaderModal } from '../../Components/Modals';
 
 const OtpScreen = ({ route }) => {
   const { countryCode, contactNumber, userToken, userData, from } =
     route.params;
-  console.log('User Data: ', userData);
-  console.log('User Token: ', userToken);
+  console.log('User Data in OTP : ', userData);
+  console.log('User Token in OTP: ', userToken);
   const { token } = useSelector(state => state.auth);
   console.log('Token in OTP screen: ', token);
   const [visible, setVisible] = useState(false);
@@ -31,28 +31,30 @@ const OtpScreen = ({ route }) => {
 
     try {
       setVisible(true);
-      const response = await apiService.verifyOTP(
-        otpFormData,
-        userToken ? userToken : token,
-      );
-      console.log('OTP response: ', response);
-      if (from === 'phone') {
+      if (userToken) {
+        const response = await apiService.verifyOTP(
+          otpFormData,
+          userToken ? userToken : token,
+        );
+        console.log('OTP response: ', response);
+      }
+      if (from === 'phone' && !userToken) {
         try {
           const sendGoogleReq = async () => {
             const formData = new FormData();
 
             formData.append('name', userData?.name);
             formData.append('email', userData?.email);
-            formData.append('profile_picture', userData?.photo);
+            formData.append(
+              'profile_picture',
+              userData?.photo || userData?.profile_picture,
+            );
             formData.append('social_id', userData?.id);
             formData.append('login_type', '3');
 
             const response = await apiService.socialLogin(formData);
-            Alert.alert(
-              'Success',
-              'You have been registered socially using Google',
-            );
             console.log('SignUp Response: ', response);
+            navigate(CONSTANTS.NAV.MAIN);
             setVisible(false);
             return response;
           };
@@ -63,14 +65,7 @@ const OtpScreen = ({ route }) => {
           return;
         }
       } else {
-        Alert.alert('Congratulations', 'Account registered successfully', [
-          {
-            text: CONSTANTS.OK,
-            onPress: () => {
-              replace(CONSTANTS.NAV.MAIN);
-            },
-          },
-        ]);
+        replace(CONSTANTS.NAV.MAIN);
       }
     } catch (error) {
       Alert.alert('Error' || error.message, 'Invalid code entered');

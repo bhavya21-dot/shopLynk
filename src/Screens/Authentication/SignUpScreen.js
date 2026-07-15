@@ -33,6 +33,7 @@ import { navigate, replace } from '../../Helpers/Navigation';
 const SignUpScreen = () => {
   const dispatch = useDispatch();
   const { user, isGuest } = useSelector(state => state.auth);
+  console.log('User Data in SignUp: ', user);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const emailRef = useRef(null);
@@ -142,7 +143,7 @@ const SignUpScreen = () => {
     }
     if (!isOver18) {
       Alert.alert(
-        'Failed',
+        'Underage',
         'Sorry! You cannot register if your age is less than 18 Years',
       );
       return;
@@ -165,8 +166,12 @@ const SignUpScreen = () => {
 
       if (response && response.token) {
         console.log('Sign Up screen response: ', response);
-        navigate(CONSTANTS.NAV.PHONE, { userToken: response.token });
+        dispatch(setAuthData({ user: user, token: response.token }));
         setVisible(false);
+        navigate(CONSTANTS.NAV.PHONE, {
+          userToken: response.token,
+          userData: user,
+        });
       }
     } catch (error) {
       setVisible(false);
@@ -184,21 +189,28 @@ const SignUpScreen = () => {
     try {
       setVisible(true);
       const data = await googleAuth();
+      console.log('Data from Google: ', data);
       const { user } = data;
+      console.log('User from Google: ', user);
 
       const formData = new FormData();
 
-      formData.append('name', user.name);
-      formData.append('email', user.email);
-      formData.append('profile_picture', user.photo);
-      formData.append('social_id', user.id);
+      formData.append('name', user?.name);
+      formData.append('email', user?.email);
+      formData.append('profile_picture', user?.photo);
+      formData.append('social_id', user?.id);
       formData.append('login_type', '3');
 
       const response = await apiService.socialLogin(formData);
-      Alert.alert('Success', 'You have been registered socially using Google');
       console.log('SignUp Response: ', response);
-      console.log('SuignUp Response Token: ', response.token);
+      console.log('SignUp Response Token: ', response.token);
       dispatch(setAuthData({ user: user, token: response.token }));
+      navigate(CONSTANTS.NAV.PHONE, {
+        userData: user,
+        userToken: response.token,
+      });
+      setVisible(false);
+
       console.log('User in Redux: ', user);
       return response;
     } catch (error) {

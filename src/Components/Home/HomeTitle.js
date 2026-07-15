@@ -3,11 +3,11 @@ import React from 'react';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 
-const HomeTitle = ({ titleText }) => {
+const HomeTitle = ({ titleText, onPress }) => {
   return (
     <View style={styles.categoryHeader}>
       <Text style={styles.title}>{titleText}</Text>
-      <TouchableOpacity>
+      <TouchableOpacity onPress={onPress}>
         <Text style={styles.viewAll}>{CONSTANTS.VIEW_ALL}</Text>
       </TouchableOpacity>
     </View>

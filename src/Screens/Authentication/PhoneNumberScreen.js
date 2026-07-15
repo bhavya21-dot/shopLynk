@@ -7,19 +7,24 @@ import { METRICS } from '../../Config/AppStyling';
 import { goBack, navigate } from '../../Helpers/Navigation';
 import { CONSTANTS } from '../../Config/Constants';
 import { LoaderModal } from '../../Components/Modals';
+import { useSelector, useDispatch } from 'react-redux';
+import { setAuthData } from '../../Redux/Slices/authSlice';
 
 const PhoneNumberScreen = ({ navigation, route }) => {
-  const { userData, userToken } = route.params;
-  console.log('User token: ', userToken);
+  const dispatch = useDispatch();
+  const { userToken } = route.params;
+  const { user } = useSelector(state => state.auth);
+  console.log('User data in Phone number: ', user);
+  console.log('User token in Phone screen: ', userToken);
   const [countryCode, setCountryCode] = useState('+91');
   const [contactNumber, setContactNumber] = useState('');
 
   const [visible, setVisible] = useState(false);
+  const [showError, setShowError] = useState(false);
 
   const handlePress = async () => {
     if (!contactNumber) {
-      Alert.alert('Error', 'Please enter your phone number');
-      return;
+      setShowError(true);
     }
     if (!userToken) {
       Alert.alert(
@@ -36,12 +41,13 @@ const PhoneNumberScreen = ({ navigation, route }) => {
     try {
       setVisible(true);
       const response = await apiService.sendOTP(phoneFormData, userToken);
-      Alert.alert('OTP Sent');
+      console.log('Response on Phone Number screen: ', response);
+      dispatch(setAuthData({ phone: contactNumber }));
       navigate(CONSTANTS.NAV.OTP, {
         countryCode: countryCode.trim(),
         contactNumber: contactNumber.trim(),
         userToken: userToken,
-        userData: userData,
+        userData: user,
         from: 'phone',
       });
       setVisible(false);
@@ -70,7 +76,7 @@ const PhoneNumberScreen = ({ navigation, route }) => {
           keyboardType={CONSTANTS.KEYBOARD.PHONE}
           autoFocus={true}
           onSubmitEditing={() => Keyboard.dismiss()}
-          showError={!contactNumber}
+          showError={showError && !contactNumber}
         />
 
         <View style={styles.top}>

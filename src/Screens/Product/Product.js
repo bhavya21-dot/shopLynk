@@ -65,7 +65,7 @@ const Product = () => {
       };
       fetchProducts();
     }
-  }, []);
+  }, [token, products]);
 
   const handleNav = () => {
     navigate(CONSTANTS.NAV.ADD_PRODUCT);
@@ -137,24 +137,26 @@ const Product = () => {
           />
         </>
       )}
-      <TouchableOpacity
-        style={styles.floatingBtn}
-        activeOpacity={0.8}
-        onPress={handleNav}
-      >
-        <LinearGradient
-          colors={[COLORS.GRADIENT_1, COLORS.GRADIENT_2, COLORS.GRADIENT_3]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
-          style={styles.btnGradient}
+      {!isGuest && (
+        <TouchableOpacity
+          style={styles.floatingBtn}
+          activeOpacity={0.8}
+          onPress={handleNav}
         >
-          <Icon
-            name="add"
-            size={METRICS.moderateScale(28)}
-            color={COLORS.WHITE}
-          />
-        </LinearGradient>
-      </TouchableOpacity>
+          <LinearGradient
+            colors={[COLORS.GRADIENT_1, COLORS.GRADIENT_2, COLORS.GRADIENT_3]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.btnGradient}
+          >
+            <Icon
+              name="add"
+              size={METRICS.moderateScale(28)}
+              color={COLORS.WHITE}
+            />
+          </LinearGradient>
+        </TouchableOpacity>
+      )}
     </View>
   );
 };

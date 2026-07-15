@@ -207,7 +207,7 @@ const styles = StyleSheet.create({
     width: METRICS.scale(70),
     paddingVertical: METRICS.verticalScale(10),
     alignItems: 'center',
-    backgroundColor: COLORS.BLACK,
+    backgroundColor: COLORS.WHITE,
     borderRadius: 8,
   },
   yearText: {

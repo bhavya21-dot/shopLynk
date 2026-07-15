@@ -7,7 +7,7 @@ import {
   Image,
   Alert,
 } from 'react-native';
-import React, { use, useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import { LoadingIndicator } from '../../Components/Common';
 import { HomeHeader, SearchBar, HomeTitle } from '../../Components/Home';
@@ -25,7 +25,7 @@ import { VARIABLES } from '../../Config/Variables';
 import { CONSTANTS } from '../../Config/Constants';
 import { navigate, replace } from '../../Helpers/Navigation';
 
-const HomeScreen = ({ navigation }) => {
+const HomeScreen = () => {
   const isGuest = useSelector(state => state.auth.isGuest);
   //console.log('isGuest on Home: ', isGuest);
   const dispatch = useDispatch();
@@ -134,7 +134,7 @@ const HomeScreen = ({ navigation }) => {
               style={[styles.placeholderText, styles.link]}
               onPress={handleLogin}
             >
-              {CONSTANTS.ADD_ACCOUNT}
+              {CONSTANTS.GUEST_ADD_ACCOUNT}
             </Text>{' '}
             {CONSTANTS.USE_APP}
           </Text>
@@ -143,6 +143,20 @@ const HomeScreen = ({ navigation }) => {
     } else {
       return (
         <>
+          <HomeTitle
+            titleText={CONSTANTS.TITLES.CATEGORIES}
+            onPress={() => navigate(CONSTANTS.NAV.CATEGORIES)}
+          />
+          <View style={styles.listWrapper}>
+            <FlatList
+              data={categories}
+              keyExtractor={item => item.id}
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              renderItem={renderPills}
+              contentContainerStyle={styles.contentContainerStyle}
+            />
+          </View>
           <HomeTitle titleText={CONSTANTS.TITLES.TRENDING} />
           <View style={styles.listWrapper}>
             <FlatList
@@ -196,17 +210,6 @@ const HomeScreen = ({ navigation }) => {
         showsVerticalScrollIndicator={false}
         bounces={!isGuest}
       >
-        <HomeTitle titleText={CONSTANTS.TITLES.CATEGORIES} />
-        <View style={styles.listWrapper}>
-          <FlatList
-            data={categories}
-            keyExtractor={item => item.id}
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            renderItem={renderPills}
-            contentContainerStyle={styles.contentContainerStyle}
-          />
-        </View>
         {renderGuestPlaceholder()}
       </ScrollView>
     </>

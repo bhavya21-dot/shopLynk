@@ -32,7 +32,7 @@ const LoginScreen = () => {
   const [email, setEmial] = useState('');
   const [password, setPassword] = useState('');
   const [passwordVisible, setPasswordVisible] = useState(false);
-  const [rememberMe, setRememberMe] = useState(false);
+  const [rememberMe, setRememberMe] = useState(true);
   const passwordRef = useRef(null);
   const [showError, setShowError] = useState(false);
 
@@ -58,14 +58,13 @@ const LoginScreen = () => {
       console.log('Google Data: ', data);
       const formData = new FormData();
 
-      formData.append('name', user.name);
-      formData.append('email', user.email);
-      formData.append('profile_picture', user.photo);
-      formData.append('social_id', user.id);
+      formData.append('name', user?.name);
+      formData.append('email', user?.email);
+      formData.append('profile_picture', user?.photo);
+      formData.append('social_id', user?.id);
       formData.append('login_type', '3');
 
       const response = await apiService.socialLogin(formData);
-      Alert.alert('Success', 'You have been logged in socially using Google');
       dispatch(setAuthData({ token: response.token }));
       replace(CONSTANTS.NAV.MAIN);
       setVisible(false);
@@ -83,7 +82,7 @@ const LoginScreen = () => {
     loginFormData.append('email', email.trim());
     loginFormData.append('password', password);
 
-    if (!isFormValid()) {
+    if (!isFormValid) {
       setShowError(true);
       return;
     } else {

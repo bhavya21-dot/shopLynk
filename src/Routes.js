@@ -71,6 +71,7 @@ const Routes = () => {
   const { token } = useSelector(state => state.auth);
   const [isGuest, setIsGuest] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [addressLoaded, setAddressLoaded] = useState(false);
   const access = !!token || isGuest;
 
   useEffect(() => {
@@ -119,10 +120,12 @@ const Routes = () => {
             }));
             console.log('Formatted Address: ', formattedAddress);
             dispatch(setAddresses(formattedAddress));
+            setAddressLoaded(true);
             setLoading(false);
           } catch (error) {
             console.log('Error fetching addresses:', error);
             console.log('Error message:', error?.message);
+            setAddressLoaded(true);
             setLoading(false);
           }
         }
@@ -136,7 +139,7 @@ const Routes = () => {
   return (
     <>
       <NavigationContainer ref={navigationRef}>
-        {loading ? (
+        {loading && !addressLoaded ? (
           <LoadingIndicator size="large" />
         ) : (
           <Root.Navigator

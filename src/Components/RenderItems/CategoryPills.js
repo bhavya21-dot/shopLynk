@@ -1,11 +1,15 @@
 import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import React, { memo } from 'react';
 import { COLORS, METRICS } from '../../Config/AppStyling';
+import { GradientIcon } from '../Common';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 
 export const CategoryPills = memo(({ item }) => {
   return (
     <TouchableOpacity activeOpacity={0.8} style={[styles.categoryPill]}>
-      <View style={styles.pillContainer}>{/* <Image /> */}</View>
+      <View style={styles.pillContainer}>
+        <GradientIcon name="category" size={25} Library={Icon} />
+      </View>
       <Text style={styles.categoryText} numberOfLines={2}>
         {item.name}
       </Text>

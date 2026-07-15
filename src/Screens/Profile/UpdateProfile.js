@@ -57,12 +57,13 @@ const UpdateProfile = ({ route }) => {
   const [showError, setShowError] = useState(false);
 
   const checkPhoneChange = useMemo(() => {
-    return phone.trim() !== (user?.contact_number).trim();
+    return phone.trim() != (user?.contact_number).trim();
   }, [phone, user?.contact_number]);
 
   const isNewPhone = useMemo(() => {
-    checkPhoneChange ? 1 : 0;
+    return checkPhoneChange ? 1 : 0;
   }, [checkPhoneChange]);
+  console.log('Is New Phone: ', isNewPhone);
 
   const openCalendar = () => {
     setCalendarVisible(true);
@@ -84,10 +85,12 @@ const UpdateProfile = ({ route }) => {
           type: image.mime,
         });
         dispatch(updateProfile({ profile_picture: profilePhoto }));
+        setModalVisible(false);
       })
       .catch(error => {
         if (error.message !== 'User cancelled image selection') {
           console.log('Cover Pick Error: ', error.message);
+          setModalVisible(false);
         }
       });
   };
@@ -109,10 +112,12 @@ const UpdateProfile = ({ route }) => {
         });
         console.log('Profile Photo: ', profilePhoto);
         dispatch(updateProfile({ profile_picture: profilePhoto }));
+        setModalVisible(false);
       })
       .catch(error => {
         if (error.message !== 'User cancelled image selection') {
           console.log('Cover Pick Error: ', error.message);
+          setModalVisible(false);
         }
       });
   };
@@ -127,10 +132,11 @@ const UpdateProfile = ({ route }) => {
         user?.birthdate !== birthdate ||
         user?.name !== name ||
         user?.email !== email.trim() ||
-        user?.contact_number !== phone
+        user?.contact_number !== phone ||
+        user?.profile_picture !== profilePhoto
       );
     }
-  }, [birthdate, name, email, phone]);
+  }, [birthdate, name, email, phone, profilePhoto]);
   //console.log('Has the data been changed? ', isDataChanged());
 
   const handleSave = async () => {
@@ -160,31 +166,32 @@ const UpdateProfile = ({ route }) => {
       setLoaderVisible(true);
       const response = await apiService.updateProfileDetails(formData, token);
       if (response && response.user) {
-        console.log('Response for Edit Profile: ', response.user);
-        dispatch(updateProfile(response.user));
-        setLoaderVisible(false);
-        setTimeout(() => {
-          setStatusModal(true);
-        }, 800);
-        //goBack();
+        if (isNewPhone === 1) {
+          navigate(CONSTANTS.NAV.OTP, { userToken: token });
+        } else {
+          console.log('Response for Edit Profile: ', response.user);
+          dispatch(updateProfile(response.user));
+          setLoaderVisible(false);
+          goBack();
+        }
       }
     } catch (error) {
+      if (error.status === 428 && error.Otp) {
+        setLoaderVisible(false);
+        navigate(CONSTANTS.NAV.PROFILE_OTP, {
+          countryCode: error.Otp.country_code,
+          contactNumber: phone,
+          from: 'update',
+        });
+        return;
+      }
+
       setErrorStatus(true);
       setErrorMsg(error?.message);
       setTimeout(() => {
         setStatusModal(true);
       }, 800);
       console.log('Error while updating profile: ', error);
-
-      if (error.status === 428 && error.Otp) {
-        setLoaderVisible(false);
-        navigate(CONSTANTS.NAV.PROFILE_OTP, {
-          countryCode: error.Otp.country_code,
-          contactNumber: error.Otp.mobile_no,
-          from: 'update',
-        });
-        return;
-      }
     }
   };
   return (
