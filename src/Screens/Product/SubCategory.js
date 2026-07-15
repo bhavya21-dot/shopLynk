@@ -6,7 +6,7 @@ import {
   FlatList,
   Alert,
 } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { apiService } from '../../Helpers';
 import { Header, Button, LoadingIndicator } from '../../Components/Common/';
 import { withGradientBG } from '../../Components/HOC';
@@ -17,7 +17,7 @@ import { useSelector } from 'react-redux';
 import { CONSTANTS } from '../../Config/Constants';
 import { goBack, replace } from '../../Helpers/Navigation';
 
-const SubCategory = ({ navigation, route }) => {
+const SubCategory = ({ route }) => {
   const { selectedSubCategory, selectedCategory } = useSelector(
     state => state.product.form,
   );
@@ -91,36 +91,39 @@ const SubCategory = ({ navigation, route }) => {
     );
   };
 
-  const renderItem = ({ item }) => {
-    const isSelected = item.id === selectedSubCatId;
-    return (
-      <TouchableOpacity
-        style={styles.rowItem}
-        activeOpacity={0.7}
-        onPress={() => handleSelect(item.id)}
-      >
-        <Text style={[styles.rowText, isSelected && styles.selectedRowText]}>
-          {item.name}
-        </Text>
-        {isSelected ? (
-          <LinearGradient
-            colors={[COLORS.GRADIENT_1, COLORS.GRADIENT_2, COLORS.GRADIENT_3]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 0 }}
-            style={styles.circleSelected}
-          >
-            <Icon
-              name="check"
-              size={METRICS.moderateScale(22)}
-              color={COLORS.WHITE}
-            />
-          </LinearGradient>
-        ) : (
-          <View style={styles.circle} />
-        )}
-      </TouchableOpacity>
-    );
-  };
+  const renderItem = useCallback(
+    ({ item }) => {
+      const isSelected = item.id === selectedSubCatId;
+      return (
+        <TouchableOpacity
+          style={styles.rowItem}
+          activeOpacity={0.7}
+          onPress={() => handleSelect(item.id)}
+        >
+          <Text style={[styles.rowText, isSelected && styles.selectedRowText]}>
+            {item.name}
+          </Text>
+          {isSelected ? (
+            <LinearGradient
+              colors={[COLORS.GRADIENT_1, COLORS.GRADIENT_2, COLORS.GRADIENT_3]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={styles.circleSelected}
+            >
+              <Icon
+                name="check"
+                size={METRICS.moderateScale(22)}
+                color={COLORS.WHITE}
+              />
+            </LinearGradient>
+          ) : (
+            <View style={styles.circle} />
+          )}
+        </TouchableOpacity>
+      );
+    },
+    [selectedSubCatId],
+  );
   return (
     <>
       <Header

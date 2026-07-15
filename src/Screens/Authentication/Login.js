@@ -9,7 +9,7 @@ import {
   Image,
   Keyboard,
 } from 'react-native';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import withGradientBG from '../../Components/HOC/withGradientBG';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
@@ -46,9 +46,9 @@ const LoginScreen = () => {
     });
   }, []);
 
-  const isFormValid = () => {
+  const isFormValid = useMemo(() => {
     return email.trim().length > 0 && password.length > 0;
-  };
+  }, [email, password]);
 
   const handleGoogle = async () => {
     try {
@@ -122,6 +122,7 @@ const LoginScreen = () => {
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scroll}
+        bounces={false}
       >
         <Image
           source={app_icons.main}
@@ -227,13 +228,10 @@ const styles = StyleSheet.create({
   screenContainer: {
     flex: 1,
   },
-  container: {
-    flex: 1,
-  },
   scroll: {
     flexGrow: 1,
     paddingHorizontal: METRICS.scale(24),
-    paddingVertical: METRICS.verticalScale(80),
+    paddingBottom: METRICS.verticalScale(90),
     justifyContent: 'center',
   },
   logo: {

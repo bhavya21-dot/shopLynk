@@ -9,13 +9,14 @@ import {
   Platform,
   ScrollView,
 } from 'react-native';
-import React, { useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import { Header, FormInput, Button } from '../../Components/Common';
 import {
   CalendarComp,
   LoaderModal,
   PickerModal,
+  StatusModal,
 } from '../../Components/Modals';
 import { RadioButton } from '../../Components/Product';
 import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -27,9 +28,11 @@ import { COLORS, METRICS } from '../../Config/AppStyling';
 import { VARIABLES } from '../../Config/Variables';
 import ImageCropPicker from 'react-native-image-crop-picker';
 import { CONSTANTS } from '../../Config/Constants';
-import { navigate } from '../../Helpers/Navigation';
+import { navigate, goBack } from '../../Helpers/Navigation';
 
-const UpdateProfile = ({ navigation }) => {
+const UpdateProfile = ({ route }) => {
+  const { isEditing } = route.params;
+  console.log('Is Editing? ', isEditing);
   const IMAGE_URI = `${VARIABLES.BASE_URL}upload/users/`;
   const dispatch = useDispatch();
   const { user, token } = useSelector(state => state.auth);
@@ -48,17 +51,21 @@ const UpdateProfile = ({ navigation }) => {
   const [calendarVisible, setCalendarVisible] = useState(false);
   const [loaderVisible, setLoaderVisible] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
+  const [statusModal, setStatusModal] = useState(false);
+  const [errorStatus, setErrorStatus] = useState(false);
+  const [errorMsg, setErrorMsg] = useState(CONSTANTS.MODAL.PROFILE);
   const [showError, setShowError] = useState(false);
 
-  const checkPhoneChange = phone.trim() !== (user?.contact_number).trim();
-  const isNewPhone = checkPhoneChange ? 1 : 0;
+  const checkPhoneChange = useMemo(() => {
+    return phone.trim() !== (user?.contact_number).trim();
+  }, [phone, user?.contact_number]);
+
+  const isNewPhone = useMemo(() => {
+    checkPhoneChange ? 1 : 0;
+  }, [checkPhoneChange]);
 
   const openCalendar = () => {
     setCalendarVisible(true);
-  };
-
-  const goBack = () => {
-    navigation.goBack();
   };
 
   const handleCamera = () => {
@@ -84,6 +91,7 @@ const UpdateProfile = ({ navigation }) => {
         }
       });
   };
+
   const handleProfilePic = () => {
     ImageCropPicker.openPicker({
       width: 1200,
@@ -109,16 +117,27 @@ const UpdateProfile = ({ navigation }) => {
       });
   };
 
-  const isFormValid = () => {
+  const isFormValid = useMemo(() => {
     return name.length > 0 && email.trim().length > 0 && phone;
-  };
+  }, [name, email, phone]);
+
+  const isDataChanged = useMemo(() => {
+    if (isEditing) {
+      return (
+        user?.birthdate !== birthdate ||
+        user?.name !== name ||
+        user?.email !== email.trim() ||
+        user?.contact_number !== phone
+      );
+    }
+  }, [birthdate, name, email, phone]);
+  //console.log('Has the data been changed? ', isDataChanged());
 
   const handleSave = async () => {
-    if (!isFormValid()) {
+    if (!isFormValid) {
       setShowError(true);
       return;
     }
-
     const formData = new FormData();
 
     formData.append('name', name);
@@ -143,17 +162,20 @@ const UpdateProfile = ({ navigation }) => {
       if (response && response.user) {
         console.log('Response for Edit Profile: ', response.user);
         dispatch(updateProfile(response.user));
-        //navigation.navigate(CONSTANTS.NAV.PROFILE);
         setLoaderVisible(false);
+        setTimeout(() => {
+          setStatusModal(true);
+        }, 800);
+        //goBack();
       }
     } catch (error) {
+      setErrorStatus(true);
+      setErrorMsg(error?.message);
+      setTimeout(() => {
+        setStatusModal(true);
+      }, 800);
       console.log('Error while updating profile: ', error);
 
-      // if (error.response) {
-      //   const { status, response } = error.response;
-      //   // console.log('Update Profile status: ', status);
-      //   // console.log('Update Profile response: ', response);
-      // }
       if (error.status === 428 && error.Otp) {
         setLoaderVisible(false);
         navigate(CONSTANTS.NAV.PROFILE_OTP, {
@@ -214,7 +236,11 @@ const UpdateProfile = ({ navigation }) => {
 
       <KeyboardAvoidingView
         style={styles.keyboard}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        behavior={
+          Platform.OS === CONSTANTS.PLATFORMS.iOS
+            ? CONSTANTS.PADDING
+            : CONSTANTS.HEIGHT
+        }
       >
         <ScrollView
           contentContainerStyle={styles.scroll}
@@ -257,7 +283,11 @@ const UpdateProfile = ({ navigation }) => {
             selectedOption={selectedOption}
             setSelectedOption={setSelectedOption}
           />
-          <Button text={CONSTANTS.SAVE} onPress={handleSave} />
+          <Button
+            text={CONSTANTS.SAVE}
+            onPress={handleSave}
+            disabled={!isDataChanged}
+          />
         </ScrollView>
         <LoaderModal
           visible={loaderVisible}
@@ -268,6 +298,12 @@ const UpdateProfile = ({ navigation }) => {
           onCamera={handleCamera}
           onGallery={handleProfilePic}
           onClose={() => setModalVisible(false)}
+        />
+        <StatusModal
+          visible={statusModal}
+          onClose={() => setStatusModal(false)}
+          isError={errorStatus}
+          message={errorMsg}
         />
         <CalendarComp
           visible={calendarVisible}

@@ -6,14 +6,17 @@ import {
   Modal,
   ScrollView,
 } from 'react-native';
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Calendar } from 'react-native-calendars';
 import Entypo from 'react-native-vector-icons/Entypo';
 import { todayDate } from '../../Helpers/DateTimeFormat';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 
-const CalendarComp = ({ visible, onClose, onSelect }) => {
+const currentYear = new Date().getFullYear();
+const years = Array.from({ length: 50 }, (_, i) => currentYear - i);
+
+export const CalendarComp = ({ visible, onClose, onSelect }) => {
   const today = todayDate();
   console.log('Today Date: ', today);
   const [selectedDate, setSelectedDate] = useState(today);
@@ -26,8 +29,36 @@ const CalendarComp = ({ visible, onClose, onSelect }) => {
     }
   };
 
-  const currentYear = new Date().getFullYear();
-  const years = Array.from({ length: 50 }, (_, i) => currentYear - i);
+  const monthChange = useCallback(month => {
+    setCurrentMonth(month.dateString.slice(0, 7));
+  }, []);
+
+  const renderHeader = useCallback(date => {
+    const month = date.toString('MMMM');
+    console.log('Month: ', month);
+    const year = date.getFullYear();
+    const formattedMonth = `${month} ${year}`;
+    console.log('Formatted Month: ', formattedMonth);
+    return (
+      <TouchableOpacity
+        style={styles.headerTrigger}
+        onPress={() => setShowYearPicker(true)}
+      >
+        <Text style={styles.headerText}>{formattedMonth}</Text>
+        <Entypo name="chevron-small-down" size={18} color={COLORS.BLACK} />
+      </TouchableOpacity>
+    );
+  }, []);
+
+  const renderArrow = useCallback(
+    direction => (
+      <Entypo
+        name={direction === 'left' ? 'chevron-thin-left' : 'chevron-thin-right'}
+        color={COLORS.BLACK}
+      />
+    ),
+    [],
+  );
 
   const handleYearSelect = year => {
     const monthPart = currentMonth.slice(5, 7) || '01';
@@ -78,29 +109,8 @@ const CalendarComp = ({ visible, onClose, onSelect }) => {
                 onDayPress={day => setSelectedDate(day.dateString)}
                 hideExtraDays={true}
                 enableSwipeMonths={true}
-                onMonthChange={month =>
-                  setCurrentMonth(month.dateString.slice(0, 7))
-                }
-                renderHeader={date => {
-                  const month = date.toString('MMMM');
-                  console.log('Month: ', month);
-                  const year = date.getFullYear();
-                  const formattedMonth = `${month} ${year}`;
-                  console.log('Formatted Month: ', formattedMonth);
-                  return (
-                    <TouchableOpacity
-                      style={styles.headerTrigger}
-                      onPress={() => setShowYearPicker(true)}
-                    >
-                      <Text style={styles.headerText}>{formattedMonth}</Text>
-                      <Entypo
-                        name="chevron-small-down"
-                        size={18}
-                        color={COLORS.BLACK}
-                      />
-                    </TouchableOpacity>
-                  );
-                }}
+                onMonthChange={monthChange}
+                renderHeader={renderHeader}
                 hideArrows={false}
                 disableArrowLeft={false}
                 disableArrowRight={false}
@@ -120,16 +130,7 @@ const CalendarComp = ({ visible, onClose, onSelect }) => {
                   monthTextColor: COLORS.BLACK,
                   textMonthFontSize: 16,
                 }}
-                renderArrow={direction => (
-                  <Entypo
-                    name={
-                      direction === 'left'
-                        ? 'chevron-thin-left'
-                        : 'chevron-thin-right'
-                    }
-                    color={COLORS.BLACK}
-                  />
-                )}
+                renderArrow={renderArrow}
               />
               <View style={styles.buttonRow}>
                 <TouchableOpacity style={styles.cancelBtn} onPress={onClose}>

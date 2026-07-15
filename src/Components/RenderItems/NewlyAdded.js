@@ -1,11 +1,11 @@
 import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native';
-import React from 'react';
+import React, { memo } from 'react';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { METRICS, COLORS } from '../../Config/AppStyling';
 import { VARIABLES } from '../../Config/Variables';
 import { CONSTANTS } from '../../Config/Constants';
 
-const NewlyAdded = ({ item, isOutOfStock = true }) => {
+export const NewlyAdded = memo(({ item, isOutOfStock = true }) => {
   const IMAGE_URI = `${VARIABLES.BASE_URL}upload/product_cover/`;
   //console.log('Newly Added: ', IMAGE_URI);
   return (
@@ -44,9 +44,7 @@ const NewlyAdded = ({ item, isOutOfStock = true }) => {
       </View>
     </TouchableOpacity>
   );
-};
-
-export default NewlyAdded;
+});
 
 const styles = StyleSheet.create({
   container: {

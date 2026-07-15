@@ -7,7 +7,7 @@ import {
   Alert,
   Image,
 } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import { Header } from '../../Components/Common';
 import { METRICS } from '../../Config/AppStyling/Metrics';
@@ -19,7 +19,7 @@ import { CONSTANTS } from '../../Config/Constants';
 import { goBack, replace } from '../../Helpers/Navigation';
 import { useSelector } from 'react-redux';
 
-const CategoriesScreen = ({ navigation, route }) => {
+const CategoriesScreen = ({ route }) => {
   const { selectedCategory } = useSelector(state => state.product.form);
   const fromScreen = route.params?.from;
   const multiSelect = fromScreen === 'Filter';
@@ -41,10 +41,6 @@ const CategoriesScreen = ({ navigation, route }) => {
       });
     } else {
       setSelectedCategoryId(id);
-      // navigation.replace('SubCategory', {
-      //   categoryId: selectedCategoryId,
-      //   from: 'AddProduct',
-      // });
     }
   };
 
@@ -99,46 +95,49 @@ const CategoriesScreen = ({ navigation, route }) => {
       });
     }
   };
-  const renderItem = ({ item, index }) => {
-    const isSelected = multiSelect
-      ? selectedCategoryId.includes(item.id)
-      : item.id === selectedCategoryId;
-    const isLastColumn = (index + 1) % 3 === 0;
+  const renderItem = useCallback(
+    ({ item, index }) => {
+      const isSelected = multiSelect
+        ? selectedCategoryId.includes(item.id)
+        : item.id === selectedCategoryId;
+      const isLastColumn = (index + 1) % 3 === 0;
 
-    return (
-      <TouchableOpacity
-        style={[
-          styles.cardContainer,
-          !isLastColumn && styles.rightDivider,
-          styles.bottomDivider,
-        ]}
-        activeOpacity={0.8}
-        onPress={() => handleSelectedCategory(item.id)}
-      >
-        <View style={styles.card}>
-          <View style={[styles.icon, isSelected && styles.selectedIcon]}>
-            <Image
-              source={{ uri: item.image }}
-              style={styles.categoryImage}
-              resizeMode="cover"
-            />
+      return (
+        <TouchableOpacity
+          style={[
+            styles.cardContainer,
+            !isLastColumn && styles.rightDivider,
+            styles.bottomDivider,
+          ]}
+          activeOpacity={0.8}
+          onPress={() => handleSelectedCategory(item.id)}
+        >
+          <View style={styles.card}>
+            <View style={[styles.icon, isSelected && styles.selectedIcon]}>
+              <Image
+                source={{ uri: item.image }}
+                style={styles.categoryImage}
+                resizeMode="cover"
+              />
 
-            {isSelected && (
-              <View style={styles.checkmarkBadge}>
-                <Text style={styles.checkmarkText}>✓</Text>
-              </View>
-            )}
+              {isSelected && (
+                <View style={styles.checkmarkBadge}>
+                  <Text style={styles.checkmarkText}>✓</Text>
+                </View>
+              )}
+            </View>
+            <Text
+              style={[styles.categoryLabel, isSelected && styles.labelSelected]}
+              numberOfLines={2}
+            >
+              {item.name}
+            </Text>
           </View>
-          <Text
-            style={[styles.categoryLabel, isSelected && styles.labelSelected]}
-            numberOfLines={2}
-          >
-            {item.name}
-          </Text>
-        </View>
-      </TouchableOpacity>
-    );
-  };
+        </TouchableOpacity>
+      );
+    },
+    [selectedCategoryId],
+  );
 
   return (
     <>

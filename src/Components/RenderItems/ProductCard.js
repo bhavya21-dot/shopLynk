@@ -1,92 +1,92 @@
 import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
-import React from 'react';
+import React, { memo } from 'react';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { VARIABLES } from '../../Config/Variables';
 
-const ProductCard = ({
-  item,
-  onFavourite,
-  onStar,
-  onPress,
-  style,
-  isProductScreen = false,
-  favouriteCount = 10,
-}) => {
-  const IMAGE_URI = `${VARIABLES.BASE_URL}upload/product_cover/`;
-  //console.log('Home Uri: ', IMAGE_URI);
-  return (
-    <TouchableOpacity
-      activeOpacity={0.9}
-      onPress={onPress}
-      style={[styles.cardContainer, style]}
-    >
-      <Image
-        source={{
-          uri: `${IMAGE_URI}${item.product_cover_image}`,
-        }}
-        style={styles.image}
-        resizeMode="cover"
-      />
-      {isProductScreen ? (
-        <View style={styles.topBadges}>
-          <TouchableOpacity
-            style={[styles.icon, styles.favIcon]}
-            onPress={onStar}
-            activeOpacity={0.7}
-          >
-            <Icon
-              name="star-outline"
-              size={METRICS.moderateScale(16)}
-              color={COLORS.WHITE}
-            />
-            <Text style={styles.favouriteText}>{favouriteCount}</Text>
-          </TouchableOpacity>
-        </View>
-      ) : (
-        <View style={styles.topBadges}>
-          <TouchableOpacity
-            style={styles.icon}
-            onPress={onStar}
-            activeOpacity={0.7}
-          >
-            <Icon
-              name="star-outline"
-              size={METRICS.moderateScale(16)}
-              color={COLORS.WHITE}
-            />
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={[styles.icon, onFavourite && styles.heartBadge]}
-            onPress={onFavourite}
-            activeOpacity={0.7}
-          >
-            <Icon
-              name={onFavourite ? 'heart' : 'heart-outline'}
-              size={METRICS.moderateScale(16)}
-              color={onFavourite ? COLORS.RED : COLORS.WHITE}
-            />
-          </TouchableOpacity>
-        </View>
-      )}
-
-      <View style={styles.bottom}>
-        <View style={styles.timerContainer}>
-          <View style={styles.timerPill}>
-            <Text style={styles.timerText}>{item.countdown}</Text>
+export const ProductCard = memo(
+  ({
+    item,
+    onFavourite,
+    onStar,
+    onPress,
+    style,
+    isProductScreen = false,
+    favouriteCount = 10,
+  }) => {
+    const IMAGE_URI = `${VARIABLES.BASE_URL}upload/product_cover/`;
+    //console.log('Home Uri: ', IMAGE_URI);
+    return (
+      <TouchableOpacity
+        activeOpacity={0.9}
+        onPress={onPress}
+        style={[styles.cardContainer, style]}
+      >
+        <Image
+          source={{
+            uri: `${IMAGE_URI}${item.product_cover_image}`,
+          }}
+          style={styles.image}
+          resizeMode="cover"
+        />
+        {isProductScreen ? (
+          <View style={styles.topBadges}>
+            <TouchableOpacity
+              style={[styles.icon, styles.favIcon]}
+              onPress={onStar}
+              activeOpacity={0.7}
+            >
+              <Icon
+                name="star-outline"
+                size={METRICS.moderateScale(16)}
+                color={COLORS.WHITE}
+              />
+              <Text style={styles.favouriteText}>{favouriteCount}</Text>
+            </TouchableOpacity>
           </View>
-          <View style={styles.progressLine} />
-        </View>
-        <Text style={styles.title} numberOfLines={1}>
-          {item.product_title}
-        </Text>
-        <Text style={styles.categoryText}>{item.category_title}</Text>
-      </View>
-    </TouchableOpacity>
-  );
-};
+        ) : (
+          <View style={styles.topBadges}>
+            <TouchableOpacity
+              style={styles.icon}
+              onPress={onStar}
+              activeOpacity={0.7}
+            >
+              <Icon
+                name="star-outline"
+                size={METRICS.moderateScale(16)}
+                color={COLORS.WHITE}
+              />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.icon, onFavourite && styles.heartBadge]}
+              onPress={onFavourite}
+              activeOpacity={0.7}
+            >
+              <Icon
+                name={onFavourite ? 'heart' : 'heart-outline'}
+                size={METRICS.moderateScale(16)}
+                color={onFavourite ? COLORS.RED : COLORS.WHITE}
+              />
+            </TouchableOpacity>
+          </View>
+        )}
 
-export default ProductCard;
+        <View style={styles.bottom}>
+          <View style={styles.timerContainer}>
+            <View style={styles.timerPill}>
+              <Text style={styles.timerText}>{item.countdown}</Text>
+            </View>
+            <View style={styles.progressLine} />
+          </View>
+          <Text style={styles.title} numberOfLines={1}>
+            {item.product_title}
+          </Text>
+          <Text style={styles.categoryText}>{item.category_title}</Text>
+        </View>
+      </TouchableOpacity>
+    );
+  },
+);
 
 const styles = StyleSheet.create({
   cardContainer: {

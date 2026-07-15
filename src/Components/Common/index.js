@@ -1,5 +1,5 @@
 export { default as Button } from './Button';
-export { default as FormInput } from './FormInput';
+export { FormInput } from './FormInput';
 export { default as Divider } from './Divider';
 export { default as Header } from './Header';
 export { default as Footer } from './Footer';

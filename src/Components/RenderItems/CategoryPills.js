@@ -1,8 +1,8 @@
 import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
-import React from 'react';
+import React, { memo } from 'react';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 
-const CategoryPills = ({ item }) => {
+export const CategoryPills = memo(({ item }) => {
   return (
     <TouchableOpacity activeOpacity={0.8} style={[styles.categoryPill]}>
       <View style={styles.pillContainer}>{/* <Image /> */}</View>
@@ -11,9 +11,7 @@ const CategoryPills = ({ item }) => {
       </Text>
     </TouchableOpacity>
   );
-};
-
-export default CategoryPills;
+});
 
 const styles = StyleSheet.create({
   categoryPill: {

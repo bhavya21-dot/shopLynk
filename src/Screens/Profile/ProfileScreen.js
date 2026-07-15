@@ -7,7 +7,7 @@ import {
   Alert,
   ScrollView,
 } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import Icon from 'react-native-vector-icons/Feather';
 import IonIcon from 'react-native-vector-icons/Ionicons';
@@ -59,7 +59,7 @@ const PROFILE_ACTIONS = [
   },
 ];
 
-const ProfileScreen = ({ navigation }) => {
+const ProfileScreen = () => {
   const IMAGE_URI = `${VARIABLES.BASE_URL}upload/users/`;
   const isGuest = useSelector(state => state.auth.isGuest);
   const dispatch = useDispatch();
@@ -119,33 +119,45 @@ const ProfileScreen = ({ navigation }) => {
   };
 
   const handleDelete = async () => {
-    try {
-      const result = await apiService.deleteUser(token);
-      Alert.alert('Deleted', 'Your account has been deleted');
-      await StoreToken.removeToken(token);
-      dispatch(logout());
-      return result;
-    } catch (error) {
-      console.log('Error deleting account: ', error.message);
-      Alert.alert('Error', 'Unable to delete your account');
-      return;
-    }
+    Alert.alert(
+      'Delete Account',
+      'Are you sure you want to delete this account? This action cannot be reverted',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: async () => {
+            try {
+              const result = await apiService.deleteUser(token);
+              await StoreToken.removeToken(token);
+              dispatch(logout());
+              Alert.alert('Deleted', 'Your account has been deleted');
+              return result;
+            } catch (error) {
+              console.log('Error deleting account: ', error.message);
+              Alert.alert('Error', 'Unable to delete your account');
+              return;
+            }
+          },
+        },
+      ],
+    );
   };
-  const handleLogin = () => {
+  const handleLogin = useCallback(() => {
     replace(CONSTANTS.NAV.AUTH);
     dispatch(setGuest());
-  };
+  }, []);
 
   const renderIcon = item => (
     <GradientIcon
       name={item.icon}
       size={METRICS.moderateScale(26)}
       Library={IonIcon}
-      //style={styles.icon}
     />
   );
 
-  const renderContent = () => {
+  const renderContent = useCallback(() => {
     if (isGuest) {
       return (
         <View style={styles.body}>
@@ -254,11 +266,11 @@ const ProfileScreen = ({ navigation }) => {
         </>
       );
     }
-  };
+  }, [isGuest, user]);
 
-  const handleUpdateProfile = () => {
-    navigate(CONSTANTS.NAV.UPDATE_PROFILE);
-  };
+  const handleUpdateProfile = useCallback(() => {
+    navigate(CONSTANTS.NAV.UPDATE_PROFILE, { isEditing: true });
+  }, []);
   return (
     <>
       {loading ? (

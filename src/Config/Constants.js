@@ -38,6 +38,7 @@ export const CONSTANTS = {
   PLACEHOLDER_1: 'Oops! Looks like you are not logged in. Please ',
   PLAHOLDER_2: 'to View or Update your profile.',
   PLACEHOLDER_3: 'Data not shown as you are not logged in. Please',
+  PROD_PLACEHOLDER: 'No products found. Press the + button below!',
   ADD_ACCOUNT: 'Add an account',
   USE_APP: 'to use the app',
   FETCHING: 'Fetching...',
@@ -212,6 +213,7 @@ export const CONSTANTS = {
     ADD_PRODUCT: 'Adding product to the store...',
   },
   MODAL: {
+    PROFILE: 'Your profile has been updated',
     EDIT_ADDRESS: 'Your address has been updated',
     ADD_PRODUCT:
       'Your product has been listed sucessfully. Please wait for Admin approval.',
@@ -226,5 +228,12 @@ export const CONSTANTS = {
     AUCTION: 'Auction',
     ACTIVE: 'Active',
     SOLD: 'Sold',
+  },
+  ALERTS: {
+    DELETE: 'Delete Account',
+    LOGOUT: 'Logout',
+    ERROR: 'Error',
+    LOGIN_ERROR: 'Login Failed',
+    SUBMIT_FAILED: 'Submission Failed',
   },
 };

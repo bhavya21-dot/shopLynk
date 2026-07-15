@@ -6,7 +6,7 @@ import {
   FlatList,
   Alert,
 } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Button, Header, LoadingIndicator } from '../../Components/Common';
 import { withGradientBG } from '../../Components/HOC';
 import { apiService } from '../../Helpers';
@@ -47,7 +47,6 @@ const ProductConditions = ({ navigation }) => {
 
   const handleContinue = () => {
     const selectedCondition = conditions.find(item => item.id === selectedId);
-
     if (!selectedCondition) {
       Alert.alert(
         'No condition selected',
@@ -62,33 +61,36 @@ const ProductConditions = ({ navigation }) => {
     });
   };
 
-  const renderConditionItem = ({ item }) => {
-    const isSelected = item.id === selectedId;
+  const renderConditionItem = useCallback(
+    ({ item }) => {
+      const isSelected = item.id === selectedId;
 
-    return (
-      <TouchableOpacity
-        style={styles.itemContainer}
-        activeOpacity={0.8}
-        onPress={() => setSelectedId(item.id)}
-      >
-        <View style={styles.textContainer}>
-          <Text style={styles.itemTitle}>{item.title_en}</Text>
-          <Text style={styles.itemDescription}>{item.description_en}</Text>
-        </View>
-
-        <View style={styles.radioContainer}>
-          <View
-            style={[
-              styles.outerCircle,
-              isSelected && styles.outerCircleSelected,
-            ]}
-          >
-            {isSelected && <View style={styles.innerCircleCheck} />}
+      return (
+        <TouchableOpacity
+          style={styles.itemContainer}
+          activeOpacity={0.8}
+          onPress={() => setSelectedId(item.id)}
+        >
+          <View style={styles.textContainer}>
+            <Text style={styles.itemTitle}>{item.title_en}</Text>
+            <Text style={styles.itemDescription}>{item.description_en}</Text>
           </View>
-        </View>
-      </TouchableOpacity>
-    );
-  };
+
+          <View style={styles.radioContainer}>
+            <View
+              style={[
+                styles.outerCircle,
+                isSelected && styles.outerCircleSelected,
+              ]}
+            >
+              {isSelected && <View style={styles.innerCircleCheck} />}
+            </View>
+          </View>
+        </TouchableOpacity>
+      );
+    },
+    [selectedId],
+  );
   return loading ? (
     <LoadingIndicator />
   ) : (

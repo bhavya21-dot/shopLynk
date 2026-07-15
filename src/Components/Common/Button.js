@@ -3,21 +3,28 @@ import React, { memo } from 'react';
 import LinearGradient from 'react-native-linear-gradient';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 
-const Button = ({ text, onPress, style, btnHeight }) => {
+const Button = ({ text, onPress, style, btnHeight, disabled }) => {
   return (
     <TouchableOpacity
-      style={[styles.loginButton, style]}
+      style={[disabled ? styles.disabledBtn : styles.loginButton, style]}
       onPress={onPress}
       activeOpacity={0.8}
+      disabled={disabled}
     >
-      <LinearGradient
-        colors={[COLORS.GRADIENT_1, COLORS.GRADIENT_2, COLORS.GRADIENT_3]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
-        style={[styles.loginGradient, btnHeight]}
-      >
-        <Text style={styles.loginText}>{text}</Text>
-      </LinearGradient>
+      {disabled ? (
+        <View style={styles.disabledBtn}>
+          <Text style={styles.disabledText}>{text}</Text>
+        </View>
+      ) : (
+        <LinearGradient
+          colors={[COLORS.GRADIENT_1, COLORS.GRADIENT_2, COLORS.GRADIENT_3]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={[styles.loginGradient, btnHeight]}
+        >
+          <Text style={styles.loginText}>{text}</Text>
+        </LinearGradient>
+      )}
     </TouchableOpacity>
   );
 };
@@ -41,5 +48,20 @@ const styles = StyleSheet.create({
     paddingVertical: METRICS.verticalScale(1),
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  disabledBtn: {
+    overflow: 'hidden',
+    paddingVertical: METRICS.verticalScale(1),
+    height: METRICS.verticalScale(60),
+    backgroundColor: COLORS.GRAY_900,
+    borderRadius: METRICS.moderateScale(12),
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  disabledText: {
+    fontWeight: '600',
+    fontSize: METRICS.moderateScale(16),
+    color: COLORS.WHITE,
+    alignSelf: 'center',
   },
 });

@@ -6,7 +6,7 @@ import {
   FlatList,
   Alert,
 } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Button, Header, LoadingIndicator } from '../../Components/Common';
 import { withGradientBG } from '../../Components/HOC';
 import { apiService } from '../../Helpers';
@@ -47,39 +47,41 @@ const ProductOffers = ({ navigation }) => {
 
   const handleContinue = () => {
     const selectedOffer = offers.find(item => item.id === selectedId);
-
     replace(CONSTANTS.NAV.ADD_PRODUCT, {
       prodId: selectedOffer.id,
       prodLabel: selectedOffer.discount_text_en,
     });
   };
 
-  const renderOfferItem = ({ item }) => {
-    const isSelected = item.id === selectedId;
+  const renderOfferItem = useCallback(
+    ({ item }) => {
+      const isSelected = item.id === selectedId;
 
-    return (
-      <TouchableOpacity
-        style={styles.itemContainer}
-        activeOpacity={0.8}
-        onPress={() => setSelectedId(item.id)}
-      >
-        <View style={styles.textContainer}>
-          <Text style={styles.itemTitle}>{item.discount_text_en}</Text>
-        </View>
-
-        <View style={styles.radioContainer}>
-          <View
-            style={[
-              styles.outerCircle,
-              isSelected && styles.outerCircleSelected,
-            ]}
-          >
-            {isSelected && <View style={styles.innerCircleCheck} />}
+      return (
+        <TouchableOpacity
+          style={styles.itemContainer}
+          activeOpacity={0.8}
+          onPress={() => setSelectedId(item.id)}
+        >
+          <View style={styles.textContainer}>
+            <Text style={styles.itemTitle}>{item.discount_text_en}</Text>
           </View>
-        </View>
-      </TouchableOpacity>
-    );
-  };
+
+          <View style={styles.radioContainer}>
+            <View
+              style={[
+                styles.outerCircle,
+                isSelected && styles.outerCircleSelected,
+              ]}
+            >
+              {isSelected && <View style={styles.innerCircleCheck} />}
+            </View>
+          </View>
+        </TouchableOpacity>
+      );
+    },
+    [selectedId],
+  );
   return loading ? (
     <LoadingIndicator />
   ) : (

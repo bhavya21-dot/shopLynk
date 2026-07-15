@@ -14,30 +14,14 @@ import { withGradientBG } from '../../Components/HOC';
 import Icon from 'react-native-vector-icons/Ionicons';
 import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { Button } from '../../Components/Common';
-import { formatTime, apiService } from '../../Helpers';
+import { apiService } from '../../Helpers';
+import { formatTime } from '../../Helpers/DateTimeFormat';
 import { replace } from '../../Helpers/Navigation';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 
 export const EmailStep = ({ email, setEmail, onNext, back }) => {
   const handleSend = async () => {
-    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-
-    const cleanEmail = email.trim();
-
-    if (!cleanEmail) {
-      Alert.alert('Field Empty', 'Please fill in your email address');
-      return;
-    }
-    if (!emailRegex.test(cleanEmail)) {
-      Alert.alert(
-        'Invalid email',
-        'Please enter a valid email (e.g. user@example.com',
-      );
-      return;
-    }
-    setEmail(cleanEmail);
-
     const formData = new FormData();
 
     formData.append('email', email);
@@ -218,13 +202,13 @@ export const OtpStep = ({ onVerify, back, onResend }) => {
     setOtp(newOtp);
 
     if (text && index < 3) {
-      inputRef.current[index + 1]?.focus();
+      inputRef?.current[index + 1]?.focus();
     }
   };
 
   const handleKeyPress = (event, index) => {
     if (event.nativeEvent.key === 'Backspace' && !otp[index] && index > 0) {
-      inputRef.current[index - 1]?.focus();
+      inputRef?.current[index - 1]?.focus();
     }
   };
 

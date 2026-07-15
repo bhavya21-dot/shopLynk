@@ -6,7 +6,7 @@ import {
   FlatList,
   Alert,
 } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import LinearGradient from 'react-native-linear-gradient';
 import { apiService } from '../../Helpers';
 import { COLORS, METRICS } from '../../Config/AppStyling';
@@ -31,32 +31,35 @@ const SizeSelector = ({ selectedSize, onSizeChange }) => {
     fetchSize();
   }, []);
 
-  const renderSizeItem = ({ item }) => {
-    const isSelected = item.id === selectedSize;
+  const renderSizeItem = useCallback(
+    ({ item }) => {
+      const isSelected = item.id === selectedSize;
 
-    return (
-      <TouchableOpacity
-        activeOpacity={0.8}
-        onPress={() => onSizeChange(item.id)}
-        style={styles.cardTouch}
-      >
-        {isSelected ? (
-          <LinearGradient
-            colors={[COLORS.GRADIENT_1, COLORS.GRADIENT_2, COLORS.GRADIENT_3]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 0 }}
-            style={styles.activeCard}
-          >
-            <Text style={styles.activeText}>{item.size_text_en}</Text>
-          </LinearGradient>
-        ) : (
-          <View style={styles.inactiveCard}>
-            <Text style={styles.inactiveText}>{item.size_text_en}</Text>
-          </View>
-        )}
-      </TouchableOpacity>
-    );
-  };
+      return (
+        <TouchableOpacity
+          activeOpacity={0.8}
+          onPress={() => onSizeChange(item.id)}
+          style={styles.cardTouch}
+        >
+          {isSelected ? (
+            <LinearGradient
+              colors={[COLORS.GRADIENT_1, COLORS.GRADIENT_2, COLORS.GRADIENT_3]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={styles.activeCard}
+            >
+              <Text style={styles.activeText}>{item.size_text_en}</Text>
+            </LinearGradient>
+          ) : (
+            <View style={styles.inactiveCard}>
+              <Text style={styles.inactiveText}>{item.size_text_en}</Text>
+            </View>
+          )}
+        </TouchableOpacity>
+      );
+    },
+    [selectedSize],
+  );
   return (
     <View style={styles.container}>
       <FlatList

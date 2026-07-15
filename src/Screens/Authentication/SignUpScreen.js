@@ -9,7 +9,7 @@ import {
   Image,
   Keyboard,
 } from 'react-native';
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useMemo } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
@@ -64,14 +64,14 @@ const SignUpScreen = () => {
     }
   };
 
-  const isFormValid = () => {
+  const isFormValid = useMemo(() => {
     return (
       email.trim().length > 0 &&
       name.length > 0 &&
       gender &&
       password.length > 0
     );
-  };
+  }, [password, email, name, gender]);
 
   const handleImagePick = () => {
     ImageCropPicker.openPicker({
@@ -89,15 +89,16 @@ const SignUpScreen = () => {
           type: image.mime,
         });
         console.log('SignUp screen PFP: ', selectedImage);
+        setPickerVisible(false);
       })
       .catch(error => {
         if (error.message !== 'User cancelled image selection') {
           setError(true);
           setMessage(error?.message);
-          setStatusVisible(true);
+          setPickerVisible(false);
           setTimeout(() => {
-            setStatusVisible(false);
-          }, 2000);
+            setStatusVisible(true);
+          }, 800);
         }
       });
   };
@@ -118,6 +119,7 @@ const SignUpScreen = () => {
           name: image.filename,
           type: image.mime,
         });
+        setPickerVisible(false);
         console.log('Selected Image from camera: ', selectedImage);
       })
       .catch(error => {
@@ -127,7 +129,7 @@ const SignUpScreen = () => {
   };
 
   const handleRegister = async () => {
-    if (!isFormValid()) {
+    if (!isFormValid) {
       setShowError(true);
       return;
     }
@@ -162,15 +164,12 @@ const SignUpScreen = () => {
       const response = await apiService.register(signupFormdata);
 
       if (response && response.token) {
-        Alert.alert(
-          'Success',
-          'Account created, please verify your phone number.',
-        );
         console.log('Sign Up screen response: ', response);
         navigate(CONSTANTS.NAV.PHONE, { userToken: response.token });
         setVisible(false);
       }
     } catch (error) {
+      setVisible(false);
       Alert.alert(
         'Registration Failed',
         error.message || 'Something went wrong',
@@ -294,7 +293,6 @@ const SignUpScreen = () => {
             onChangeText={setEmail}
             placeholder={CONSTANTS.FORM_PLACEHOLDERS.EMAIL}
             onSubmitEditing={() => passwordRef.current?.focus()}
-            returnKeyType="next"
             showError={showError && !email.trim()}
             errorStyle={styles.errorBottom}
           />

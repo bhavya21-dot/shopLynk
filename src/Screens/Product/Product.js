@@ -25,24 +25,17 @@ import { setGuest } from '../../Redux/Slices/authSlice';
 import { CONSTANTS } from '../../Config/Constants';
 import { navigate, replace } from '../../Helpers/Navigation';
 
-const Product = ({ navigation }) => {
+const Product = () => {
   const dispatch = useDispatch();
   const { token, isGuest } = useSelector(state => state.auth);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('Active');
+  const [empty, setEmpty] = useState(false);
 
   const renderEmpty = () => (
     <View style={styles.emptyContainer}>
-      <Text
-        style={{
-          fontSize: 16,
-          fontWeight: '600',
-          textAlign: 'center',
-        }}
-      >
-        No Products Found
-      </Text>
+      <Text style={styles.emptyText}>{CONSTANTS.PROD_PLACEHOLDER}</Text>
     </View>
   );
   useEffect(() => {
@@ -63,7 +56,7 @@ const Product = ({ navigation }) => {
           return response.data;
         } catch (error) {
           if (error?.status == 404 && error?.message == 'No data was found.') {
-            renderEmpty();
+            setEmpty(true);
             setLoading(false);
           }
           console.log('Error fetching seller list: ', error);
@@ -88,7 +81,6 @@ const Product = ({ navigation }) => {
         isSearch={true}
         isGrid={true}
       />
-
       {isGuest ? (
         <View style={styles.body}>
           <Image
@@ -109,6 +101,8 @@ const Product = ({ navigation }) => {
         </View>
       ) : loading ? (
         <LoadingIndicator />
+      ) : empty ? (
+        renderEmpty()
       ) : (
         <>
           <SectionsTabs
@@ -141,27 +135,26 @@ const Product = ({ navigation }) => {
               </View>
             )}
           />
-
-          <TouchableOpacity
-            style={styles.floatingBtn}
-            activeOpacity={0.8}
-            onPress={handleNav}
-          >
-            <LinearGradient
-              colors={[COLORS.GRADIENT_1, COLORS.GRADIENT_2, COLORS.GRADIENT_3]}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
-              style={styles.btnGradient}
-            >
-              <Icon
-                name="add"
-                size={METRICS.moderateScale(28)}
-                color={COLORS.WHITE}
-              />
-            </LinearGradient>
-          </TouchableOpacity>
         </>
       )}
+      <TouchableOpacity
+        style={styles.floatingBtn}
+        activeOpacity={0.8}
+        onPress={handleNav}
+      >
+        <LinearGradient
+          colors={[COLORS.GRADIENT_1, COLORS.GRADIENT_2, COLORS.GRADIENT_3]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={styles.btnGradient}
+        >
+          <Icon
+            name="add"
+            size={METRICS.moderateScale(28)}
+            color={COLORS.WHITE}
+          />
+        </LinearGradient>
+      </TouchableOpacity>
     </View>
   );
 };
@@ -230,6 +223,11 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  emptyText: {
+    fontSize: 16,
+    fontWeight: '500',
+    textAlign: 'center',
   },
   link: {
     color: COLORS.BLUE,

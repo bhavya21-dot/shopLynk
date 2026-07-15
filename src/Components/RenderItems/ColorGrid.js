@@ -1,7 +1,8 @@
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import { COLORS, METRICS } from '../../Config/AppStyling';
+import { memo } from 'react';
 
-const ColorGrid = ({ selectedColorId, onSelectColor, colors }) => {
+export const ColorGrid = memo(({ selectedColorId, onSelectColor, colors }) => {
   return (
     <View style={styles.container}>
       <View style={styles.gridWrapper}>
@@ -39,9 +40,7 @@ const ColorGrid = ({ selectedColorId, onSelectColor, colors }) => {
       </View>
     </View>
   );
-};
-
-export default ColorGrid;
+});
 
 const styles = StyleSheet.create({
   container: {

@@ -5,43 +5,83 @@ import {
   TouchableOpacity,
   ScrollView,
 } from 'react-native';
-import React, { useRef } from 'react';
+import React, { memo, useRef } from 'react';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import LinearGradient from 'react-native-linear-gradient';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import { CONSTANTS } from '../../Config/Constants';
 
-const AddressPills = ({
-  item,
-  selectedAddressId,
-  handleSelectedAddress,
-  handleEditAddress,
-  handleDeleteAddress,
-  opneMaps,
-}) => {
-  const isSelected = item.id === selectedAddressId;
+export const AddressPills = memo(
+  ({
+    item,
+    selectedAddressId,
+    handleSelectedAddress,
+    handleEditAddress,
+    handleDeleteAddress,
+    opneMaps,
+  }) => {
+    const isSelected = item.id === selectedAddressId;
 
-  const scrollRef = useRef(null);
-  return (
-    <View style={styles.swipeContainer}>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        ref={scrollRef}
-        snapToInterval={METRICS.BUTTON_WIDTH}
-        decelerationRate="fast"
-        bounces={true}
-        contentContainerStyle={{ width: METRICS.WIDTH + METRICS.BUTTON_WIDTH }}
-      >
-        <View
-          style={[styles.cardContainer, isSelected && styles.selectedBorder]}
+    const scrollRef = useRef(null);
+    return (
+      <View style={styles.swipeContainer}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          ref={scrollRef}
+          bounces={true}
+          contentContainerStyle={{
+            width: METRICS.WIDTH + METRICS.BUTTON_WIDTH,
+          }}
         >
-          <TouchableOpacity
-            style={styles.radioClickZone}
-            onPress={() => handleSelectedAddress(item.id)}
-            activeOpacity={0.7}
+          <View
+            style={[styles.cardContainer, isSelected && styles.selectedBorder]}
           >
-            {isSelected ? (
+            <TouchableOpacity
+              style={styles.radioClickZone}
+              onPress={() => handleSelectedAddress(item.id)}
+              activeOpacity={0.7}
+            >
+              {isSelected ? (
+                <LinearGradient
+                  colors={[
+                    COLORS.GRADIENT_1,
+                    COLORS.GRADIENT_2,
+                    COLORS.GRADIENT_3,
+                  ]}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 0 }}
+                  style={styles.gradient}
+                >
+                  <Icon
+                    name="check"
+                    size={METRICS.moderateScale(22)}
+                    color={COLORS.WHITE}
+                    style={styles.checkmark}
+                  />
+                </LinearGradient>
+              ) : (
+                <View style={styles.emptyCircle}>
+                  <Icon
+                    name="check"
+                    size={METRICS.moderateScale(22)}
+                    color={COLORS.GRAY_800}
+                    style={styles.checkmark}
+                  />
+                </View>
+              )}
+            </TouchableOpacity>
+            <View style={styles.addressInfoWrapper}>
+              <Text style={styles.nameText} numberOfLines={1}>
+                {item.full_name}
+              </Text>
+              <Text style={styles.subText} numberOfLines={1}>
+                {item.house_number}, {item.address}, {item.landmark}
+              </Text>
+              <Text style={styles.subText} numberOfLines={2}>
+                {item.city}, {item.state}, {item.zipCode}, {item.country}
+              </Text>
+            </View>
+            <View style={styles.actionButtonsColumn}>
               <LinearGradient
                 colors={[
                   COLORS.GRADIENT_1,
@@ -52,92 +92,59 @@ const AddressPills = ({
                 end={{ x: 1, y: 0 }}
                 style={styles.gradient}
               >
-                <Icon
-                  name="check"
-                  size={METRICS.moderateScale(22)}
-                  color={COLORS.WHITE}
-                  style={styles.checkmark}
-                />
+                <TouchableOpacity
+                  style={styles.circleButton}
+                  onPress={() => handleEditAddress(item)}
+                  activeOpacity={0.7}
+                >
+                  <Icon
+                    name="edit"
+                    size={METRICS.moderateScale(20)}
+                    color={COLORS.WHITE}
+                  />
+                </TouchableOpacity>
               </LinearGradient>
-            ) : (
-              <View style={styles.emptyCircle}>
-                <Icon
-                  name="check"
-                  size={METRICS.moderateScale(22)}
-                  color={COLORS.GRAY_800}
-                  style={styles.checkmark}
-                />
-              </View>
-            )}
+              <LinearGradient
+                colors={[
+                  COLORS.GRADIENT_1,
+                  COLORS.GRADIENT_2,
+                  COLORS.GRADIENT_3,
+                ]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 0 }}
+                style={styles.gradient}
+              >
+                <TouchableOpacity
+                  style={styles.circleButton}
+                  onPress={opneMaps}
+                  activeOpacity={0.7}
+                >
+                  <Icon
+                    name="navigation"
+                    size={METRICS.moderateScale(20)}
+                    color={COLORS.WHITE}
+                  />
+                </TouchableOpacity>
+              </LinearGradient>
+            </View>
+          </View>
+
+          <TouchableOpacity
+            style={styles.swipeDelete}
+            activeOpacity={0.8}
+            onPress={() => {
+              scrollRef?.current?.scrollTo({ x: 0, animated: true });
+              handleDeleteAddress(item.id);
+            }}
+          >
+            <Icon name="delete" size={30} color={COLORS.RED} />
+            {/* <Text style={styles.deleteSubLabel}>{CONSTANTS.DELETE}</Text> */}
           </TouchableOpacity>
-          <View style={styles.addressInfoWrapper}>
-            <Text style={styles.nameText} numberOfLines={1}>
-              {item.full_name}
-            </Text>
-            <Text style={styles.subText} numberOfLines={1}>
-              {item.house_number}, {item.address}, {item.landmark}
-            </Text>
-            <Text style={styles.subText} numberOfLines={2}>
-              {item.city}, {item.state}, {item.zipCode}, {item.country}
-            </Text>
-          </View>
-          <View style={styles.actionButtonsColumn}>
-            <LinearGradient
-              colors={[COLORS.GRADIENT_1, COLORS.GRADIENT_2, COLORS.GRADIENT_3]}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
-              style={styles.gradient}
-            >
-              <TouchableOpacity
-                style={styles.circleButton}
-                onPress={() => handleEditAddress(item)}
-                activeOpacity={0.7}
-              >
-                <Icon
-                  name="edit"
-                  size={METRICS.moderateScale(20)}
-                  color={COLORS.WHITE}
-                />
-              </TouchableOpacity>
-            </LinearGradient>
-            <LinearGradient
-              colors={[COLORS.GRADIENT_1, COLORS.GRADIENT_2, COLORS.GRADIENT_3]}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
-              style={styles.gradient}
-            >
-              <TouchableOpacity
-                style={styles.circleButton}
-                onPress={opneMaps}
-                activeOpacity={0.7}
-              >
-                <Icon
-                  name="navigation"
-                  size={METRICS.moderateScale(20)}
-                  color={COLORS.WHITE}
-                />
-              </TouchableOpacity>
-            </LinearGradient>
-          </View>
-        </View>
-
-        <TouchableOpacity
-          style={styles.swipeDelete}
-          activeOpacity={0.8}
-          onPress={() => {
-            scrollRef?.current?.scrollTo({ x: 0, animated: true });
-            handleDeleteAddress(item.id);
-          }}
-        >
-          <Icon name="delete" size={30} color={COLORS.RED} />
-          {/* <Text style={styles.deleteSubLabel}>{CONSTANTS.DELETE}</Text> */}
-        </TouchableOpacity>
-      </ScrollView>
-    </View>
-  );
-};
-
-export default AddressPills;
+        </ScrollView>
+      </View>
+    );
+  },
+);
 
 const styles = StyleSheet.create({
   swipeContainer: {
@@ -209,12 +216,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 2,
     elevation: 0,
-  },
-  editBtnBg: {
-    backgroundColor: COLORS.ACCENT,
-  },
-  deleteBtnBg: {
-    backgroundColor: COLORS.PURPLE_100,
   },
   btnIconText: {
     color: COLORS.WHITE,

@@ -55,7 +55,7 @@ const AddAddressScreen = ({ route }) => {
   const [visible, setVisible] = useState(false);
   const [statusVisible, setStatusVisible] = useState(false);
   const [error, setError] = useState(false);
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState(CONSTANTS.MODAL.EDIT_ADDRESS);
   const [showError, setShowError] = useState(false);
 
   useEffect(() => {
@@ -88,11 +88,6 @@ const AddAddressScreen = ({ route }) => {
 
   const handleRegionChange = newRegion => {
     setRegion(newRegion);
-    // console.log(
-    //   'Active coordinates upgraded: ',
-    //   newRegion.latitude,
-    //   newRegion.longitude,
-    // );
   };
   const handleSave = async () => {
     if (
@@ -144,10 +139,10 @@ const AddAddressScreen = ({ route }) => {
             }),
           );
           setVisible(false);
-          setStatusVisible(true);
           setTimeout(() => {
-            goBack();
-          }, 5000);
+            setStatusVisible(true);
+            goBack;
+          }, 800);
         }
       } else {
         const response = await apiService.addAddress(formData, token);
@@ -169,10 +164,10 @@ const AddAddressScreen = ({ route }) => {
             }),
           );
           setVisible(false);
-          setStatusVisible(true);
           setTimeout(() => {
+            setStatusVisible(true);
             goBack();
-          }, 5000);
+          }, 800);
         }
       }
     } catch (error) {
@@ -332,7 +327,7 @@ const AddAddressScreen = ({ route }) => {
           isError={error}
           visible={statusVisible}
           onClose={() => setStatusVisible(false)}
-          message={message ? message : CONSTANTS.MODAL.EDIT_ADDRESS}
+          message={message}
         />
       </KeyboardAvoidingView>
       <Button

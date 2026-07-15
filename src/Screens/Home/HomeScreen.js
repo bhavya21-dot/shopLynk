@@ -7,13 +7,15 @@ import {
   Image,
   Alert,
 } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { use, useCallback, useEffect, useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import { LoadingIndicator } from '../../Components/Common';
 import { HomeHeader, SearchBar, HomeTitle } from '../../Components/Home';
-import CategoryPills from '../../Components/RenderItems/CategoryPills';
-import ProductCard from '../../Components/RenderItems/ProductCard';
-import NewlyAdded from '../../Components/RenderItems/NewlyAdded';
+import {
+  NewlyAdded,
+  ProductCard,
+  CategoryPills,
+} from '../../Components/RenderItems';
 import { app_icons } from '../../Config/Icons';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { apiService } from '../../Helpers';
@@ -107,10 +109,17 @@ const HomeScreen = ({ navigation }) => {
     }
   };
 
+  const renderProductCard = useCallback(({ item }) => {
+    return <ProductCard item={item} />;
+  }, []);
+  const renderNewlyAdded = useCallback(({ item }) => {
+    return <NewlyAdded item={item} />;
+  }, []);
+
   const [search, setSearch] = useState('');
   //const username = route.params?.username;
 
-  const renderGuestPlaceholder = () => {
+  const renderGuestPlaceholder = useCallback(() => {
     if (isGuest) {
       return (
         <View style={styles.body}>
@@ -141,7 +150,7 @@ const HomeScreen = ({ navigation }) => {
               keyExtractor={item => item.id}
               horizontal
               showsHorizontalScrollIndicator={false}
-              renderItem={({ item }) => <ProductCard item={item} />}
+              renderItem={renderProductCard}
             />
           </View>
 
@@ -151,7 +160,7 @@ const HomeScreen = ({ navigation }) => {
             keyExtractor={item => item.id}
             horizontal
             showsHorizontalScrollIndicator={false}
-            renderItem={({ item }) => <NewlyAdded item={item} />}
+            renderItem={renderNewlyAdded}
           />
 
           <HomeTitle titleText={CONSTANTS.TITLES.USER_POST} />
@@ -160,12 +169,16 @@ const HomeScreen = ({ navigation }) => {
             keyExtractor={item => item.id}
             horizontal
             showsHorizontalScrollIndicator={false}
-            renderItem={({ item }) => <ProductCard item={item} />}
+            renderItem={renderProductCard}
           />
         </>
       );
     }
-  };
+  }, [isGuest, newlyAdded, trendingProducts, userPost]);
+
+  const renderPills = useCallback(({ item }) => {
+    return <CategoryPills item={item} />;
+  }, []);
   return loading ? (
     <LoadingIndicator />
   ) : (
@@ -190,7 +203,7 @@ const HomeScreen = ({ navigation }) => {
             keyExtractor={item => item.id}
             horizontal
             showsHorizontalScrollIndicator={false}
-            renderItem={({ item }) => <CategoryPills item={item} />}
+            renderItem={renderPills}
             contentContainerStyle={styles.contentContainerStyle}
           />
         </View>

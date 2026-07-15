@@ -9,7 +9,7 @@ import {
   Platform,
   Keyboard,
 } from 'react-native';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import { Header, FormInput, Button } from '../../Components/Common';
 import { ColorGrid } from '../../Components/RenderItems';
@@ -31,7 +31,7 @@ import { PickerModal, LoaderModal, StatusModal } from '../../Components/Modals';
 import { CONSTANTS } from '../../Config/Constants';
 import { goBack, popToTop, navigate } from '../../Helpers/Navigation';
 
-const AddProduct = ({ navigation, route }) => {
+const AddProduct = ({ route }) => {
   const dispatch = useDispatch();
   const productForm = useSelector(state => state.product.form);
   console.log('Add Product Form: ', productForm);
@@ -410,7 +410,7 @@ const AddProduct = ({ navigation, route }) => {
   };
 
   // TODO: Add shadows for elevation effect on iOS
-  const renderSettingItem = ({ item }) => {
+  const renderSettingItem = useCallback(({ item }) => {
     const showSubSelector = item.hasConditionalField && item.value;
 
     return (
@@ -457,7 +457,7 @@ const AddProduct = ({ navigation, route }) => {
         </View>
       </LinearGradient>
     );
-  };
+  }, []);
 
   return (
     <>

@@ -8,7 +8,7 @@ import { CONSTANTS } from '../../Config/Constants';
 import { goBack, replace } from '../../Helpers/Navigation';
 import { LoaderModal } from '../../Components/Modals';
 
-const OtpScreen = ({ navigation, route }) => {
+const OtpScreen = ({ route }) => {
   const { countryCode, contactNumber, userToken, userData, from } =
     route.params;
   console.log('User Data: ', userData);
@@ -41,10 +41,10 @@ const OtpScreen = ({ navigation, route }) => {
           const sendGoogleReq = async () => {
             const formData = new FormData();
 
-            formData.append('name', userData.name);
-            formData.append('email', userData.email);
-            formData.append('profile_picture', userData.photo);
-            formData.append('social_id', userData.id);
+            formData.append('name', userData?.name);
+            formData.append('email', userData?.email);
+            formData.append('profile_picture', userData?.photo);
+            formData.append('social_id', userData?.id);
             formData.append('login_type', '3');
 
             const response = await apiService.socialLogin(formData);
@@ -62,11 +62,12 @@ const OtpScreen = ({ navigation, route }) => {
           console.log('Google Auth error: ', error.message);
           return;
         }
+      } else {
         Alert.alert('Congratulations', 'Account registered successfully', [
           {
             text: CONSTANTS.OK,
             onPress: () => {
-              replace(CONSTANTS.NAV.LOGIN);
+              replace(CONSTANTS.NAV.MAIN);
             },
           },
         ]);
