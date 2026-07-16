@@ -29,6 +29,7 @@ import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { LoaderModal, PickerModal, StatusModal } from '../../Components/Modals';
 import { navigate, replace } from '../../Helpers/Navigation';
+import { validateEmail } from '../../Helpers/Validator';
 
 const SignUpScreen = () => {
   const dispatch = useDispatch();
@@ -67,7 +68,7 @@ const SignUpScreen = () => {
 
   const isFormValid = useMemo(() => {
     return (
-      email.trim().length > 0 &&
+      validateEmail(email.trim()) &&
       name.length > 0 &&
       gender &&
       password.length > 0
@@ -305,8 +306,9 @@ const SignUpScreen = () => {
             onChangeText={setEmail}
             placeholder={CONSTANTS.FORM_PLACEHOLDERS.EMAIL}
             onSubmitEditing={() => passwordRef.current?.focus()}
-            showError={showError && !email.trim()}
+            showError={showError && !validateEmail(email.trim())}
             errorStyle={styles.errorBottom}
+            emailValid={validateEmail(email.trim())}
           />
           <FormInput
             label={CONSTANTS.LABELS.GENDER}

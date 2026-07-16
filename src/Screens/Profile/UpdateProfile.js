@@ -29,6 +29,7 @@ import { VARIABLES } from '../../Config/Variables';
 import ImageCropPicker from 'react-native-image-crop-picker';
 import { CONSTANTS } from '../../Config/Constants';
 import { navigate, goBack } from '../../Helpers/Navigation';
+import { validateEmail } from '../../Helpers/Validator';
 
 const UpdateProfile = ({ route }) => {
   const { isEditing } = route.params;
@@ -41,6 +42,7 @@ const UpdateProfile = ({ route }) => {
   const [name, setName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
   const [phone, setPhone] = useState(user?.contact_number || '');
+  const [code, setCode] = useState('+91');
   //console.log('Phone: ', phone);
   const [birthdate, setBirthdate] = useState(user?.birthdate || '');
   //console.log('birthdate: ', birthdate);
@@ -123,7 +125,7 @@ const UpdateProfile = ({ route }) => {
   };
 
   const isFormValid = useMemo(() => {
-    return name.length > 0 && email.trim().length > 0 && phone;
+    return name.length > 0 && validateEmail(email.trim()) && phone;
   }, [name, email, phone]);
 
   const isDataChanged = useMemo(() => {
@@ -283,6 +285,7 @@ const UpdateProfile = ({ route }) => {
             onChangeText={setEmail}
             placeholder={CONSTANTS.FORM_PLACEHOLDERS.EMAIL}
             showError={showError && !email.trim()}
+            emailValid={validateEmail(email.trim())}
           />
           <FormInput
             label={CONSTANTS.LABELS.PHONE}
@@ -291,6 +294,9 @@ const UpdateProfile = ({ route }) => {
             placeholder={CONSTANTS.FORM_PLACEHOLDERS.PHONE}
             keyboardType={CONSTANTS.KEYBOARD.PHONE}
             showError={showError && !phone}
+            isPhone={true}
+            countryCode={code}
+            onCountryChange={code => setCode(code)}
           />
           <FormInput
             label={CONSTANTS.LABELS.DOB}

@@ -63,6 +63,7 @@ export const CONSTANTS = {
   SELECT_YEAR: 'Select Year',
   REQUIRED: '* This field is required',
   SELECTION_REQUIRED: '* Please select an item',
+  INVALID_EMAIL: '* Please enter a valid email (e.g. abc01@email.com)',
 
   TITLES: {
     PRODUCT: 'Product',

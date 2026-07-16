@@ -4,14 +4,16 @@ import {
   View,
   TextInput,
   TouchableOpacity,
+  KeyboardAvoidingView,
 } from 'react-native';
-import React, { memo } from 'react';
+import React, { memo, useState } from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome6';
 import { Dropdown } from 'react-native-element-dropdown';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { GradientIcon } from '../Common';
 import { CONSTANTS } from '../../Config/Constants';
+import { CountryPicker } from 'react-native-country-codes-picker';
 
 export const FormInput = memo(
   ({
@@ -28,6 +30,9 @@ export const FormInput = memo(
     isCalendar = false,
     onCalendarPress,
     isDropdown = false,
+    isPhone = false,
+    countryCode = '+91',
+    onCountryChange,
     dropdownData = [],
     keyboardType = CONSTANTS.KEYBOARD.EMAIL,
     autoFocus,
@@ -35,8 +40,10 @@ export const FormInput = memo(
     returnKeyType = 'default',
     showError = false,
     errorStyle,
+    emailValid,
     ...props
   }) => {
+    const [showPicker, setShowPicker] = useState(false);
     return (
       <View style={styles.inputContainer}>
         <Text style={styles.inputLabel}>{label}</Text>
@@ -48,6 +55,15 @@ export const FormInput = memo(
               Library={Icon}
               style={styles.icon}
             />
+          )}
+          {isPhone && (
+            <TouchableOpacity
+              style={styles.phoneCodeBtn}
+              onPress={() => setShowPicker(true)}
+            >
+              <Text style={styles.phonText}>{countryCode}</Text>
+              <Icon name="chevron-down" size={14} color={COLORS.ICON_BLACK} />
+            </TouchableOpacity>
           )}
           {isDropdown ? (
             <Dropdown
@@ -111,8 +127,31 @@ export const FormInput = memo(
         </View>
         {showError && (
           <Text style={[styles.errorText, errorStyle]}>
-            {CONSTANTS.REQUIRED}
+            {emailValid === false
+              ? CONSTANTS.INVALID_EMAIL
+              : CONSTANTS.REQUIRED}
           </Text>
+        )}
+        {isPhone && (
+          <KeyboardAvoidingView
+            behavior={
+              Platform.OS === CONSTANTS.PLATFORMS.iOS
+                ? CONSTANTS.PADDING
+                : CONSTANTS.HEIGHT
+            }
+          >
+            <CountryPicker
+              show={showPicker}
+              onBackdropPress={() => setShowPicker(false)}
+              pickerButtonOnPress={item => {
+                if (onCountryChange) {
+                  onCountryChange(item.dial_code);
+                }
+                setShowPicker(false);
+              }}
+              style={{ modal: { height: METRICS.verticalScale(600) } }}
+            />
+          </KeyboardAvoidingView>
         )}
       </View>
     );
@@ -172,5 +211,19 @@ const styles = StyleSheet.create({
     fontSize: 12,
     marginTop: METRICS.verticalScale(-18),
     marginBottom: METRICS.verticalScale(15),
+  },
+  phoneCodeBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginRight: METRICS.scale(8),
+    paddingRight: METRICS.scale(4),
+    borderRightWidth: 1,
+    borderRightColor: COLORS.GRAY_350,
+    height: '100%',
+  },
+  phonText: {
+    fontSize: METRICS.moderateScale(15),
+    color: COLORS.BLACK,
+    marginRight: METRICS.scale(4),
   },
 });

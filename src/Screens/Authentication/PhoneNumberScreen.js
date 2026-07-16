@@ -10,7 +10,7 @@ import { LoaderModal } from '../../Components/Modals';
 import { useSelector, useDispatch } from 'react-redux';
 import { setAuthData } from '../../Redux/Slices/authSlice';
 
-const PhoneNumberScreen = ({ navigation, route }) => {
+const PhoneNumberScreen = ({ route }) => {
   const dispatch = useDispatch();
   const { userToken } = route.params;
   const { user } = useSelector(state => state.auth);
@@ -41,7 +41,7 @@ const PhoneNumberScreen = ({ navigation, route }) => {
     try {
       setVisible(true);
       const response = await apiService.sendOTP(phoneFormData, userToken);
-      console.log('Response on Phone Number screen: ', response);
+      //console.log('Response on Phone Number screen: ', response);
       dispatch(setAuthData({ phone: contactNumber }));
       navigate(CONSTANTS.NAV.OTP, {
         countryCode: countryCode.trim(),
@@ -77,6 +77,9 @@ const PhoneNumberScreen = ({ navigation, route }) => {
           autoFocus={true}
           onSubmitEditing={() => Keyboard.dismiss()}
           showError={showError && !contactNumber}
+          isPhone={true}
+          countryCode={countryCode}
+          onCountryChange={code => setCountryCode(code)}
         />
 
         <View style={styles.top}>
