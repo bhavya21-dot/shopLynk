@@ -32,10 +32,13 @@ import { PickerModal, LoaderModal, StatusModal } from '../../Components/Modals';
 import { CONSTANTS } from '../../Config/Constants';
 import { goBack, popToTop, navigate } from '../../Helpers/Navigation';
 
+let persistedScroll = 0;
+
 const AddProduct = ({ route }) => {
+  console.log('Add product rendering...');
   const dispatch = useDispatch();
   const productForm = useSelector(state => state.product.form);
-  console.log('Add Product Form: ', productForm);
+  //console.log('Add Product Form: ', productForm);
   const updateField = field => value =>
     dispatch(updateForm({ [field]: value }));
   const token = useSelector(state => state.auth.token);
@@ -46,56 +49,29 @@ const AddProduct = ({ route }) => {
   const [statusVisible, setStatusVisible] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const [showError, setShowError] = useState(false);
 
+  // ---------- Auto Scroll Refs ----------
   const scrollRef = useRef(null);
   const scrollY = useRef(0);
-  const isFocused = useRef(true);
-
-  const handleScroll = event => {
-    if (isFocused.current) {
-      scrollY.current = event.nativeEvent.contentOffset.y;
-      console.log('Scroll: ', scrollY.current);
-    }
-  };
-
-  useFocusEffect(
-    React.useCallback(() => {
-      isFocused.current = true;
-      const timer = setTimeout(() => {
-        console.log('Restoring scrollTo: ', scrollY.current);
-        if (scrollRef.current && scrollY.current > 0) {
-          console.log('Inside the if statement in useFocusEffect');
-          scrollRef.current?.scrollTo({
-            y: scrollY.current,
-            animated: false,
-          });
-        }
-      }, 250);
-      return () => {
-        isFocused.current = false;
-        clearTimeout(timer);
-      };
-    }, []),
-  );
+  const savedScroll = useRef(0);
+  const isFocused = useRef(false);
 
   // ---------- Form States ---------
   const selectedCategory = productForm.selectedCategory;
-
   //console.log('Selected Category: ', productForm.selectedCategory.id);
   const selectedCategoryId = route.params?.chosenCategoryId;
   const selectedSubCat = productForm.selectedSubCategory;
-
-  console.log('Selected Sub cat in Add product screen: ', selectedSubCat);
-
-  const [condition, setCondition] = useState(productForm.condition);
-  const [offer, setOffer] = useState(productForm.offer);
-  const [chosenSize, setChosenSize] = useState(productForm.size);
-  const [coverPhoto, setCoverPhoto] = useState(productForm.coverPhoto);
-  console.log('Cover Photo: ', coverPhoto);
-  const [photos, setPhotos] = useState(productForm.photos);
-  const [sellMethod, setSellMethod] = useState(productForm.sellMethod);
-  const [productType, setProductType] = useState(productForm.productType);
-  const [gender, setGender] = useState(productForm.gender);
+  //console.log('Selected Sub cat in Add product screen: ', selectedSubCat);
+  const condition = productForm.condition;
+  const offer = productForm.offer;
+  const chosenSize = productForm.size;
+  const coverPhoto = productForm.coverPhoto;
+  //console.log('Cover Photo: ', coverPhoto);
+  const photos = productForm.photos;
+  const sellMethod = productForm.sellMethod;
+  const productType = productForm.productType;
+  const gender = productForm.gender;
   const [colors, setColors] = useState([]);
 
   // ---------- IDs to send to API ----------
@@ -119,21 +95,15 @@ const AddProduct = ({ route }) => {
     if (route.params?.chosenCategory) {
       const chosenCategory = route.params?.chosenCategory;
       console.log('Category received from Categories Screen: ', chosenCategory);
-      //setSelectedCategory(route.params?.chosenCategory);
-      //dispatch(updateForm({ selectedCategory: chosenCategory }));
       updates.selectedCategory = chosenCategory;
     }
     if (route.params?.chosenSubCat) {
       const chosenSubCat = route.params?.chosenSubCat;
       console.log('Received Sub Cat from Sub Cat screen: ', chosenSubCat);
-      //setSelectesSubCat(chosenSubCat);
-      //dispatch(updateForm({ selectedSubCategory: chosenSubCat }));
       updates.selectedSubCategory = chosenSubCat;
     }
     if (route.params?.id && route.params?.label) {
       const conditionObj = { id: route.params?.id, label: route.params?.label };
-      setCondition(conditionObj);
-      //dispatch(updateForm({ condition: conditionObj }));
       updates.condition = conditionObj;
     }
     if (route.params?.prodId && route.params?.prodLabel) {
@@ -141,14 +111,11 @@ const AddProduct = ({ route }) => {
         id: route.params?.prodId,
         label: route.params?.prodLabel,
       };
-      setOffer(offerObj);
-      //dispatch(updateForm({ offer: offerObj }));
       updates.offer = offerObj;
     }
-    if (chosenSize) {
-      updates.size = chosenSize;
-      //dispatch(updateForm({ size: chosenSize }));
-    }
+    // if (chosenSize) {
+    //   updates.size = chosenSize;
+    // }
     if (Object.keys(updates).length > 0) {
       dispatch(updateForm(updates));
     }
@@ -158,6 +125,43 @@ const AddProduct = ({ route }) => {
     route.params?.id,
     chosenSize,
   ]);
+
+  const handleScroll = event => {
+    const y = event.nativeEvent.contentOffset.y;
+    if (isFocused.current) {
+      scrollY.current = y;
+    }
+  };
+
+  useFocusEffect(
+    React.useCallback(() => {
+      isFocused.current = false;
+
+      const timer = setTimeout(() => {
+        console.log('isFocused:', isFocused.current);
+        console.log('scrollY at restore time:', scrollY.current);
+        console.log('scrollRef:', !!scrollRef.current);
+        console.log('Persisted scroll: ', persistedScroll);
+        if (scrollRef.current && persistedScroll > 0) {
+          console.log('Inside the if statement in useFocusEffect');
+          scrollRef.current?.scrollTo({
+            y: persistedScroll,
+            animated: false,
+          });
+        }
+        isFocused.current = true;
+      }, 300);
+      return () => {
+        console.log(
+          'useFocusEffect cleanup — setting isFocused false, scrollY was:',
+          scrollY.current,
+        );
+        persistedScroll = scrollY.current;
+        isFocused.current = false;
+        clearTimeout(timer);
+      };
+    }, []),
+  );
 
   useEffect(() => {
     const fetchColors = async () => {
@@ -181,8 +185,26 @@ const AddProduct = ({ route }) => {
     });
   };
   const handleBack = () => {
-    popToTop();
-    dispatch(resetForm());
+    if (
+      productForm.selectedCategory ||
+      productForm.selectedSubCategory ||
+      productForm.title ||
+      productForm.coverPhoto
+    ) {
+      Alert.alert('Are you sure?', 'Any unsaved changes will be lost', [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Yes',
+          style: 'destructive',
+          onPress: () => {
+            popToTop();
+            dispatch(resetForm());
+          },
+        },
+      ]);
+    } else {
+      popToTop();
+    }
   };
 
   const handleToggleSwitch = id => {
@@ -209,7 +231,6 @@ const AddProduct = ({ route }) => {
         const uri = image.path.startsWith('file://')
           ? image.path
           : `file://${image.path}`;
-        setCoverPhoto(uri);
         dispatch(updateForm({ coverPhoto: uri }));
         setVisible(false);
         setPicker('cover');
@@ -229,7 +250,6 @@ const AddProduct = ({ route }) => {
         const uri = image.path.startsWith('file://')
           ? image.path
           : `file://${image.path}`;
-        setCoverPhoto(uri);
         dispatch(updateForm({ coverPhoto: uri }));
         setVisible(false);
         setPicker('cover');
@@ -257,7 +277,6 @@ const AddProduct = ({ route }) => {
         const next = [...(productForm.photos || []), ...uris];
         console.log('Next: ', next);
         console.log('Uris: ', uris);
-        setPhotos(next);
         dispatch(updateForm({ photos: next }));
         setVisible(false);
         setPicker('photos');
@@ -279,7 +298,6 @@ const AddProduct = ({ route }) => {
             : `file://${image.path}`,
         );
         const next = [...(productForm.photos || []), ...uris];
-        setPhotos(next);
         dispatch(updateForm({ photos: next }));
         setVisible(false);
         setPicker('photos');
@@ -309,36 +327,45 @@ const AddProduct = ({ route }) => {
 
   const handleRemovePhoto = index => {
     const next = photos.filter((_, i) => i !== index);
-    setPhotos(next);
     dispatch(updateForm({ photos: next }));
   };
 
-  const handleGenderChange = value => {
-    setGender(value);
-    dispatch(updateForm({ gender: value }));
-  };
+  const handleGenderChange = value => dispatch(updateForm({ gender: value }));
 
-  const handleProductType = value => {
-    setProductType(value);
+  const handleProductType = value =>
     dispatch(updateForm({ productType: value }));
-  };
 
-  const handleSellMethodChange = value => {
-    setSellMethod(value);
+  const handleSellMethodChange = value =>
     dispatch(updateForm({ sellMethod: value }));
-  };
 
   const handleSubmit = async () => {
     if (
+      !productForm.selectedCategory ||
+      !productForm.selectedSubCategory ||
+      !productForm.condition ||
+      !productForm.offer ||
       !productForm.title ||
+      !productForm.description ||
       !productForm.price ||
       !productForm.quantity ||
-      !chosenSize ||
-      !productForm.color
+      !productForm.size ||
+      !productForm.color ||
+      !productForm.brand ||
+      !productForm.style ||
+      !productForm.occasion
     ) {
+      setShowError(true);
+      return;
+    } else if (!productForm.coverPhoto) {
       Alert.alert(
-        'Missing Fields',
-        'Please make sure to fill in all required fields (Title, Price, Color, Size, and Quantity etc.).',
+        'Cover Photo required',
+        'Please add a cover photo for the product',
+      );
+      return;
+    } else if (productForm.photos.length < 1) {
+      Alert.alert(
+        'Photo required',
+        'Please select at least one photo of the product',
       );
       return;
     }
@@ -412,7 +439,7 @@ const AddProduct = ({ route }) => {
 
     const variety = {
       color_id: String(productForm.color),
-      size_id: String(chosenSize),
+      size_id: String(productForm.size),
       quantity: productForm.quantity || 1,
       height: '5',
       height_unit_id: '2',
@@ -478,12 +505,14 @@ const AddProduct = ({ route }) => {
               placeholder={CONSTANTS.FORM_PLACEHOLDERS.CATEGORY}
               onPress={handleNav}
               value={selectedCategory ? selectedCategory.name : null}
+              showError={showError && !productForm.selectedCategory}
             />
             <FormSelector
               label={CONSTANTS.LABELS.SUB_CAT}
               placeholder={CONSTANTS.FORM_PLACEHOLDERS.SUB_CAT}
               onPress={handleSubNav}
               value={selectedSubCat ? selectedSubCat.name : null}
+              showError={showError && !productForm.selectedSubCategory}
             />
             <FormInput
               value={productForm.title}
@@ -492,6 +521,7 @@ const AddProduct = ({ route }) => {
               placeholder={CONSTANTS.FORM_PLACEHOLDERS.TITLE}
               onSubmitEditing={() => descriptionRef.current?.focus()}
               returnKeyType="next"
+              showError={showError && !productForm.title}
             />
             <FormInput
               ref={descriptionRef}
@@ -502,6 +532,7 @@ const AddProduct = ({ route }) => {
               multiline={true}
               onSubmitEditing={() => brandRef.current?.focus()}
               returnKeyType="next"
+              showError={showError && !productForm.description}
             />
             <FormInput
               ref={brandRef}
@@ -511,6 +542,7 @@ const AddProduct = ({ route }) => {
               onChangeText={updateField('brand')}
               onSubmitEditing={() => styleRef.current?.focus()}
               returnKeyType="next"
+              showError={showError && !productForm.brand}
             />
             <FormInput
               ref={styleRef}
@@ -520,6 +552,7 @@ const AddProduct = ({ route }) => {
               onChangeText={updateField('style')}
               onSubmitEditing={() => occassionRef.current?.focus()}
               returnKeyType="next"
+              showError={showError && !productForm.style}
             />
             <FormInput
               ref={occassionRef}
@@ -528,6 +561,7 @@ const AddProduct = ({ route }) => {
               value={productForm.occasion}
               onChangeText={updateField('occasion')}
               onSubmitEditing={() => instructionRef.current?.focus()}
+              showError={showError && !productForm.occassion}
             />
             <FormInput
               ref={instructionRef}
@@ -550,7 +584,7 @@ const AddProduct = ({ route }) => {
               photos={photos}
               onPickCover={() => openModal('cover')}
               onPickPhotos={() => openModal('photos')}
-              onRemoveCover={() => setCoverPhoto(null)}
+              onRemoveCover={() => dispatch(updateForm({ coverPhoto: null }))}
               onRemovePhoto={handleRemovePhoto}
             />
 
@@ -568,6 +602,7 @@ const AddProduct = ({ route }) => {
               value={productForm.price}
               onChangeText={updateField('price')}
               keyboardType={CONSTANTS.KEYBOARD.NUMBER}
+              showError={showError && !productForm.price}
             />
 
             <RadioButton
@@ -595,7 +630,7 @@ const AddProduct = ({ route }) => {
             />
             <Text style={styles.label}>{CONSTANTS.LABELS.SIZE}</Text>
             <SizeSelector
-              onSizeChange={size => setChosenSize(size)}
+              onSizeChange={size => dispatch(updateForm({ size: size }))}
               selectedSize={chosenSize}
             />
 
@@ -604,6 +639,7 @@ const AddProduct = ({ route }) => {
               value={productForm.quantity}
               onChangeText={updateField('quantity')}
               placeholder={CONSTANTS.FORM_PLACEHOLDERS.QUANTITY}
+              showError={showError && !productForm.quantity}
             />
 
             <FormSelector

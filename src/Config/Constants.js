@@ -62,6 +62,7 @@ export const CONSTANTS = {
   NO_ADDRESS: 'No address selected',
   SELECT_YEAR: 'Select Year',
   REQUIRED: '* This field is required',
+  SELECTION_REQUIRED: '* Please select an item',
 
   TITLES: {
     PRODUCT: 'Product',
@@ -220,7 +221,7 @@ export const CONSTANTS = {
     CATEGORIES: 'Selecting your category...',
     SUB_CATEGORIES: 'Selecting your sub-category...',
     OFFER: 'Applying your selected offer...',
-    CONDITION: 'Setting product condition...',
+    CONDITION: 'Updating product condition...',
   },
   MODAL: {
     PROFILE: 'Your profile has been updated',

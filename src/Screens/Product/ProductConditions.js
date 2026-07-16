@@ -60,11 +60,11 @@ const ProductConditions = ({ navigation }) => {
     } else {
       setTimeout(() => {
         setVisible(false);
+        navigate(CONSTANTS.NAV.ADD_PRODUCT, {
+          id: selectedCondition.id,
+          label: selectedCondition.title_en,
+        });
       }, 1000);
-      navigate(CONSTANTS.NAV.ADD_PRODUCT, {
-        id: selectedCondition.id,
-        label: selectedCondition.title_en,
-      });
     }
   };
 

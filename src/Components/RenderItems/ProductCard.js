@@ -72,12 +72,12 @@ export const ProductCard = memo(
         )}
 
         <View style={styles.bottom}>
-          <View style={styles.timerContainer}>
+          {/* <View style={styles.timerContainer}>
             <View style={styles.timerPill}>
               <Text style={styles.timerText}>{item.countdown}</Text>
             </View>
             <View style={styles.progressLine} />
-          </View>
+          </View> */}
           <Text style={styles.title} numberOfLines={1}>
             {item.product_title}
           </Text>
@@ -176,7 +176,7 @@ const styles = StyleSheet.create({
     width: '75%',
   },
   title: {
-    color: COLORS.WHITE,
+    color: COLORS.TITLE,
     fontSize: METRICS.moderateScale(14),
     fontWeight: '700',
     textAlign: 'center',
@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
     marginBottom: METRICS.verticalScale(2),
   },
   categoryText: {
-    color: COLORS.GRAY_500,
+    color: COLORS.BLACK,
     fontSize: METRICS.moderateScale(12),
     fontWeight: '500',
     textAlign: 'center',

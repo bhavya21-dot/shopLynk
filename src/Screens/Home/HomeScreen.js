@@ -70,10 +70,11 @@ const HomeScreen = () => {
         } catch (error) {
           if (error.status === 401) {
             dispatch(logout());
+            setVisible(true);
             setTimeout(() => {
-              setVisible(true);
+              setVisible(false);
+              replace(CONSTANTS.NAV.AUTH);
             }, 3000);
-            replace(CONSTANTS.NAV.LOGIN);
           } else {
             Alert.alert('Failure', 'Unable to load home products');
             console.log('Error on Home screen: ', error.message);

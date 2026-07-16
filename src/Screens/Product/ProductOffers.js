@@ -14,13 +14,15 @@ import { METRICS, COLORS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { goBack, navigate, replace } from '../../Helpers/Navigation';
 import { useSelector } from 'react-redux';
+import { LoaderModal } from '../../Components/Modals';
 
 const ProductOffers = ({ navigation }) => {
   const { offer } = useSelector(state => state.product.form);
-  console.log('Offer: ', offer);
+  //console.log('Offer: ', offer);
   const [offers, setOffers] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     setLoading(true);
@@ -46,11 +48,16 @@ const ProductOffers = ({ navigation }) => {
   }, [offer]);
 
   const handleContinue = () => {
+    setVisible(true);
     const selectedOffer = offers.find(item => item.id === selectedId);
-    replace(CONSTANTS.NAV.ADD_PRODUCT, {
-      prodId: selectedOffer.id,
-      prodLabel: selectedOffer.discount_text_en,
-    });
+
+    setTimeout(() => {
+      setVisible(false);
+      replace(CONSTANTS.NAV.ADD_PRODUCT, {
+        prodId: selectedOffer.id,
+        prodLabel: selectedOffer.discount_text_en,
+      });
+    }, 1000);
   };
 
   const renderOfferItem = useCallback(
@@ -102,6 +109,10 @@ const ProductOffers = ({ navigation }) => {
       <View style={styles.btnPadding}>
         <Button text={CONSTANTS.CONTINUE} onPress={handleContinue} />
       </View>
+      <LoaderModal
+        visible={visible}
+        message={CONSTANTS.LOADER_MESSAGES.OFFER}
+      />
     </>
   );
 };

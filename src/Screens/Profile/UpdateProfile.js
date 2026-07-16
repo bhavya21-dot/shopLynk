@@ -194,12 +194,29 @@ const UpdateProfile = ({ route }) => {
       console.log('Error while updating profile: ', error);
     }
   };
+
+  const handleBack = () => {
+    if (isDataChanged) {
+      Alert.alert('Are you sure?', 'Any unsaved changes will be lost', [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Yes',
+          style: 'destructive',
+          onPress: () => {
+            goBack();
+          },
+        },
+      ]);
+    } else {
+      goBack();
+    }
+  };
   return (
     <>
       <Header
         title={CONSTANTS.TITLES.EDIT_PROFILE}
         styleForBottom={{ marginBottom: 0 }}
-        back={goBack}
+        back={handleBack}
       />
 
       <View style={styles.profileContainer}>
@@ -260,13 +277,13 @@ const UpdateProfile = ({ route }) => {
             placeholder={CONSTANTS.FORM_PLACEHOLDERS.NAME}
             showError={showError && !name}
           />
-          {/* <FormInput
+          <FormInput
             label={CONSTANTS.LABELS.EMAIL}
             value={email}
             onChangeText={setEmail}
             placeholder={CONSTANTS.FORM_PLACEHOLDERS.EMAIL}
             showError={showError && !email.trim()}
-          /> */}
+          />
           <FormInput
             label={CONSTANTS.LABELS.PHONE}
             value={phone}
@@ -335,6 +352,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scroll: {
+    flex: 1,
     paddingHorizontal: METRICS.scale(20),
   },
   profileContainer: {

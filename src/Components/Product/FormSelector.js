@@ -2,28 +2,40 @@ import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import React from 'react';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { COLORS, METRICS } from '../../Config/AppStyling';
+import { CONSTANTS } from '../../Config/Constants';
 
-const FormSelector = ({ label, value, placeholder, onPress }) => {
+const FormSelector = ({
+  label,
+  value,
+  placeholder,
+  onPress,
+  showError = false,
+}) => {
   return (
-    <View style={styles.container}>
-      {label && <Text style={styles.label}>{label}</Text>}
+    <>
+      <View style={styles.container}>
+        {label && <Text style={styles.label}>{label}</Text>}
 
-      <TouchableOpacity
-        activeOpacity={0.7}
-        style={styles.selector}
-        onPress={onPress}
-      >
-        <Text style={[styles.text, !value && styles.placeholder]}>
-          {value ? value : placeholder}
-        </Text>
+        <TouchableOpacity
+          activeOpacity={0.7}
+          style={styles.selector}
+          onPress={onPress}
+        >
+          <Text style={[styles.text, !value && styles.placeholder]}>
+            {value ? value : placeholder}
+          </Text>
 
-        <Icon
-          name="chevron-forward"
-          size={METRICS.moderateScale(18)}
-          color={COLORS.GRAY_800}
-        />
-      </TouchableOpacity>
-    </View>
+          <Icon
+            name="chevron-forward"
+            size={METRICS.moderateScale(18)}
+            color={COLORS.GRAY_800}
+          />
+        </TouchableOpacity>
+      </View>
+      {showError && (
+        <Text style={styles.errorText}>{CONSTANTS.SELECTION_REQUIRED}</Text>
+      )}
+    </>
   );
 };
 
@@ -55,6 +67,12 @@ const styles = StyleSheet.create({
     fontSize: METRICS.moderateScale(15),
     color: COLORS.TITLE,
     fontWeight: '500',
+  },
+  errorText: {
+    color: COLORS.RED,
+    fontSize: 12,
+    marginTop: METRICS.verticalScale(-18),
+    marginBottom: METRICS.verticalScale(15),
   },
   placeholder: {
     color: COLORS.PLACEHOLDER,
