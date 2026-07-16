@@ -9,6 +9,7 @@ import {
 import React, { useCallback, useEffect, useState } from 'react';
 import { apiService } from '../../Helpers';
 import { Header, Button, LoadingIndicator } from '../../Components/Common/';
+import { LoaderModal } from '../../Components/Modals';
 import { withGradientBG } from '../../Components/HOC';
 import LinearGradient from 'react-native-linear-gradient';
 import { COLORS, METRICS } from '../../Config/AppStyling';
@@ -21,7 +22,7 @@ const SubCategory = ({ route }) => {
   const { selectedSubCategory, selectedCategory } = useSelector(
     state => state.product.form,
   );
-  //console.log('Sub Cat from Redux: ', selectedSubCategory);
+  console.log('Sub Cat from Redux: ', selectedSubCategory);
   // console.log(
   //   'Selected category in Sub Category screen: ',
   //   selectedCategory.id,
@@ -31,15 +32,19 @@ const SubCategory = ({ route }) => {
   const [subCategories, setSubCategories] = useState([]);
   const [selectedSubCatId, setSelectedSubCatId] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     setLoading(true);
     if (selectedSubCategory) {
-      setSelectedSubCatId(selectedSubCategory);
+      setSelectedSubCatId(selectedSubCategory.id);
     }
     const fetchSubCAt = async () => {
       if (!categoryId) {
-        Alert.alert('Error', 'No category ID found');
+        Alert.alert(
+          'Error',
+          "No category ID found. Please make sure that you've selected a category",
+        );
         console.log('Category ID: ', categoryId);
         return;
       }
@@ -80,6 +85,7 @@ const SubCategory = ({ route }) => {
       Alert.alert('Missing', 'Please Select a sub category');
       return;
     }
+    setVisible(true);
     const chosenSubCat = subCategories.find(
       subCat => subCat.id === selectedSubCatId,
     );
@@ -89,6 +95,7 @@ const SubCategory = ({ route }) => {
       { chosenSubCat: chosenSubCat },
       { merge: true },
     );
+    setVisible(false);
   };
 
   const renderItem = useCallback(
@@ -151,6 +158,10 @@ const SubCategory = ({ route }) => {
           <View style={styles.horizontal}>
             <Button text={CONSTANTS.CONTINUE} onPress={handleContinue} />
           </View>
+          <LoaderModal
+            visible={visible}
+            message={CONSTANTS.LOADER_MESSAGES.SUB_CATEGORIES}
+          />
         </>
       )}
     </>

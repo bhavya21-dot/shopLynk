@@ -12,8 +12,9 @@ import { withGradientBG } from '../../Components/HOC';
 import { apiService } from '../../Helpers';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
-import { goBack, replace } from '../../Helpers/Navigation';
+import { goBack, navigate, replace } from '../../Helpers/Navigation';
 import { useSelector } from 'react-redux';
+import { LoaderModal } from '../../Components/Modals';
 
 const ProductConditions = ({ navigation }) => {
   const { condition } = useSelector(state => state.product.form);
@@ -21,6 +22,7 @@ const ProductConditions = ({ navigation }) => {
   const [conditions, setConditions] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     setLoading(true);
@@ -46,19 +48,24 @@ const ProductConditions = ({ navigation }) => {
   }, []);
 
   const handleContinue = () => {
+    setVisible(true);
     const selectedCondition = conditions.find(item => item.id === selectedId);
     if (!selectedCondition) {
       Alert.alert(
         'No condition selected',
         'Please select a condition to continue',
       );
+      setVisible(false);
       return;
+    } else {
+      setTimeout(() => {
+        setVisible(false);
+      }, 1000);
+      navigate(CONSTANTS.NAV.ADD_PRODUCT, {
+        id: selectedCondition.id,
+        label: selectedCondition.title_en,
+      });
     }
-
-    replace(CONSTANTS.NAV.ADD_PRODUCT, {
-      id: selectedCondition.id,
-      label: selectedCondition.title_en,
-    });
   };
 
   const renderConditionItem = useCallback(
@@ -111,6 +118,10 @@ const ProductConditions = ({ navigation }) => {
       <View style={styles.btnPadding}>
         <Button text={CONSTANTS.CONTINUE} onPress={handleContinue} />
       </View>
+      <LoaderModal
+        visible={visible}
+        message={CONSTANTS.LOADER_MESSAGES.CONDITION}
+      />
     </>
   );
 };

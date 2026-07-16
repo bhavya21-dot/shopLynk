@@ -1,6 +1,5 @@
 import {
   Alert,
-  FlatList,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -8,8 +7,9 @@ import {
   KeyboardAvoidingView,
   Platform,
   Keyboard,
+  ScrollView,
 } from 'react-native';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { withGradientBG } from '../../Components/HOC';
 import { Header, FormInput, Button } from '../../Components/Common';
@@ -49,34 +49,43 @@ const AddProduct = ({ route }) => {
 
   const scrollRef = useRef(null);
   const scrollY = useRef(0);
+  const isFocused = useRef(true);
 
   const handleScroll = event => {
-    scrollY.current = event.nativeEvent.contentOffset.y;
+    if (isFocused.current) {
+      scrollY.current = event.nativeEvent.contentOffset.y;
+      console.log('Scroll: ', scrollY.current);
+    }
   };
 
   useFocusEffect(
     React.useCallback(() => {
+      isFocused.current = true;
       const timer = setTimeout(() => {
-        if (scrollRef.current) {
-          scrollRef.current?.scrollToOffset({
-            offset: scrollY.current,
-            animated: true,
+        console.log('Restoring scrollTo: ', scrollY.current);
+        if (scrollRef.current && scrollY.current > 0) {
+          console.log('Inside the if statement in useFocusEffect');
+          scrollRef.current?.scrollTo({
+            y: scrollY.current,
+            animated: false,
           });
         }
       }, 250);
-      return () => clearTimeout(timer);
+      return () => {
+        isFocused.current = false;
+        clearTimeout(timer);
+      };
     }, []),
   );
 
   // ---------- Form States ---------
-  const [selectedCategory, setSelectedCategory] = useState(
-    productForm.selectedCategory,
-  );
-  console.log('Selected Category: ', productForm.selectedCategory.id);
+  const selectedCategory = productForm.selectedCategory;
+
+  //console.log('Selected Category: ', productForm.selectedCategory.id);
   const selectedCategoryId = route.params?.chosenCategoryId;
-  const [selectedSubCat, setSelectesSubCat] = useState(
-    productForm.selectedSubCategory,
-  );
+  const selectedSubCat = productForm.selectedSubCategory;
+
+  console.log('Selected Sub cat in Add product screen: ', selectedSubCat);
 
   const [condition, setCondition] = useState(productForm.condition);
   const [offer, setOffer] = useState(productForm.offer);
@@ -106,22 +115,26 @@ const AddProduct = ({ route }) => {
   const instructionRef = useRef(null);
 
   useEffect(() => {
+    const updates = {};
     if (route.params?.chosenCategory) {
       const chosenCategory = route.params?.chosenCategory;
       console.log('Category received from Categories Screen: ', chosenCategory);
-      setSelectedCategory(route.params?.chosenCategory);
-      dispatch(updateForm({ selectedCategory: chosenCategory }));
+      //setSelectedCategory(route.params?.chosenCategory);
+      //dispatch(updateForm({ selectedCategory: chosenCategory }));
+      updates.selectedCategory = chosenCategory;
     }
     if (route.params?.chosenSubCat) {
-      const chosenSubCat = route.params?.chosenSubCat?.name;
+      const chosenSubCat = route.params?.chosenSubCat;
       console.log('Received Sub Cat from Sub Cat screen: ', chosenSubCat);
-      setSelectesSubCat(route.params?.chosenSubCat?.name);
-      dispatch(updateForm({ selectedSubCategory: chosenSubCat }));
+      //setSelectesSubCat(chosenSubCat);
+      //dispatch(updateForm({ selectedSubCategory: chosenSubCat }));
+      updates.selectedSubCategory = chosenSubCat;
     }
     if (route.params?.id && route.params?.label) {
       const conditionObj = { id: route.params?.id, label: route.params?.label };
       setCondition(conditionObj);
-      dispatch(updateForm({ condition: conditionObj }));
+      //dispatch(updateForm({ condition: conditionObj }));
+      updates.condition = conditionObj;
     }
     if (route.params?.prodId && route.params?.prodLabel) {
       const offerObj = {
@@ -129,10 +142,15 @@ const AddProduct = ({ route }) => {
         label: route.params?.prodLabel,
       };
       setOffer(offerObj);
-      dispatch(updateForm({ offer: offerObj }));
+      //dispatch(updateForm({ offer: offerObj }));
+      updates.offer = offerObj;
     }
     if (chosenSize) {
-      dispatch(updateForm({ size: chosenSize }));
+      updates.size = chosenSize;
+      //dispatch(updateForm({ size: chosenSize }));
+    }
+    if (Object.keys(updates).length > 0) {
+      dispatch(updateForm(updates));
     }
   }, [
     route.params?.chosenCategory,
@@ -424,62 +442,13 @@ const AddProduct = ({ route }) => {
         }, 3000);
       }
     } catch (error) {
+      setLoader(false);
       setError(true);
       setMessage(error?.message || error?.response?.data);
 
       console.log('Server Error:', error?.response?.data || error.message);
     }
   };
-
-  // TODO: Add shadows for elevation effect on iOS
-  const renderSettingItem = useCallback(({ item }) => {
-    const showSubSelector = item.hasConditionalField && item.value;
-
-    return (
-      <LinearGradient
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
-        colors={[
-          COLORS.BG_GRADIENT_1,
-          COLORS.BG_GRADIENT_2,
-          COLORS.BG_GRADIENT_3,
-        ]}
-      >
-        <View style={styles.pillContainer}>
-          <View style={styles.mainRow}>
-            <View style={styles.leftContent}>
-              <MCoIcon />
-              <Text style={styles.label}>{item.label}</Text>
-            </View>
-            <TouchableOpacity
-              style={styles.toggle}
-              activeOpacity={0.8}
-              onPress={() => handleToggleSwitch(item.id)}
-            >
-              <View
-                style={[
-                  styles.toggleContainer,
-                  item.value && styles.toggleActive,
-                ]}
-              >
-                <View style={styles.toggleCircle} />
-              </View>
-            </TouchableOpacity>
-          </View>
-          {showSubSelector && (
-            <View style={styles.conditionalWrapper}>
-              <View style={styles.dividerLine} />
-              <FormSelector
-                label=""
-                placeholder={item.conditionalLabel}
-                style={{ marginTop: 0 }}
-              />
-            </View>
-          )}
-        </View>
-      </LinearGradient>
-    );
-  }, []);
 
   return (
     <>
@@ -497,211 +466,250 @@ const AddProduct = ({ route }) => {
           }
           style={styles.bottom}
         >
-          <FlatList
+          <ScrollView
             ref={scrollRef}
-            data={settings}
-            keyExtractor={item => item.id}
             onScroll={handleScroll}
             scrollEventThrottle={16}
-            renderItem={renderSettingItem}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={styles.scroll}
-            ListHeaderComponent={
-              <>
-                <FormSelector
-                  label={CONSTANTS.LABELS.CATEGORY}
-                  placeholder={CONSTANTS.FORM_PLACEHOLDERS.CATEGORY}
-                  onPress={handleNav}
-                  value={selectedCategory ? selectedCategory.name : null}
-                />
-                <FormSelector
-                  label={CONSTANTS.LABELS.SUB_CAT}
-                  placeholder={CONSTANTS.FORM_PLACEHOLDERS.SUB_CAT}
-                  onPress={handleSubNav}
-                  value={selectedSubCat ? selectedSubCat : null}
-                />
-                <FormInput
-                  value={productForm.title}
-                  onChangeText={updateField('title')}
-                  label={CONSTANTS.LABELS.TITLE}
-                  placeholder={CONSTANTS.FORM_PLACEHOLDERS.TITLE}
-                  onSubmitEditing={() => descriptionRef.current?.focus()}
-                  returnKeyType="next"
-                />
-                <FormInput
-                  ref={descriptionRef}
-                  value={productForm.description}
-                  onChangeText={updateField('description')}
-                  label={CONSTANTS.LABELS.DESCRIPTION}
-                  placeholder={CONSTANTS.FORM_PLACEHOLDERS.DESCRIPTION}
-                  multiline={true}
-                  onSubmitEditing={() => brandRef.current?.focus()}
-                  returnKeyType="next"
-                />
-                <FormInput
-                  ref={brandRef}
-                  label={CONSTANTS.LABELS.BRAND}
-                  placeholder={CONSTANTS.FORM_PLACEHOLDERS.BRAND}
-                  value={productForm.brand}
-                  onChangeText={updateField('brand')}
-                  onSubmitEditing={() => styleRef.current?.focus()}
-                  returnKeyType="next"
-                />
-                <FormInput
-                  ref={styleRef}
-                  label={CONSTANTS.LABELS.STYLE}
-                  placeholder={CONSTANTS.FORM_PLACEHOLDERS.STYLE}
-                  value={productForm.style}
-                  onChangeText={updateField('style')}
-                  onSubmitEditing={() => occassionRef.current?.focus()}
-                  returnKeyType="next"
-                />
-                <FormInput
-                  ref={occassionRef}
-                  label={CONSTANTS.LABELS.OCCASSION}
-                  placeholder={CONSTANTS.FORM_PLACEHOLDERS.OCCASSION}
-                  value={productForm.occasion}
-                  onChangeText={updateField('occasion')}
-                  onSubmitEditing={() => instructionRef.current?.focus()}
-                />
-                <FormInput
-                  ref={instructionRef}
-                  label={CONSTANTS.LABELS.CARE_INSTRUCT}
-                  placeholder={CONSTANTS.FORM_PLACEHOLDERS.CARE_INSTRUCT}
-                  value={productForm.careInstructions}
-                  onChangeText={updateField('careInstructions')}
-                  multiline={true}
-                  onSubmitEditing={() => Keyboard.dismiss()}
-                />
-                <FormSelector
-                  label={CONSTANTS.LABELS.CONDITION}
-                  placeholder={CONSTANTS.FORM_PLACEHOLDERS.CONDITION}
-                  onPress={() => navigate(CONSTANTS.NAV.PRODUCT_CONDITION)}
-                  value={condition.label}
-                />
+          >
+            <FormSelector
+              label={CONSTANTS.LABELS.CATEGORY}
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.CATEGORY}
+              onPress={handleNav}
+              value={selectedCategory ? selectedCategory.name : null}
+            />
+            <FormSelector
+              label={CONSTANTS.LABELS.SUB_CAT}
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.SUB_CAT}
+              onPress={handleSubNav}
+              value={selectedSubCat ? selectedSubCat.name : null}
+            />
+            <FormInput
+              value={productForm.title}
+              onChangeText={updateField('title')}
+              label={CONSTANTS.LABELS.TITLE}
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.TITLE}
+              onSubmitEditing={() => descriptionRef.current?.focus()}
+              returnKeyType="next"
+            />
+            <FormInput
+              ref={descriptionRef}
+              value={productForm.description}
+              onChangeText={updateField('description')}
+              label={CONSTANTS.LABELS.DESCRIPTION}
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.DESCRIPTION}
+              multiline={true}
+              onSubmitEditing={() => brandRef.current?.focus()}
+              returnKeyType="next"
+            />
+            <FormInput
+              ref={brandRef}
+              label={CONSTANTS.LABELS.BRAND}
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.BRAND}
+              value={productForm.brand}
+              onChangeText={updateField('brand')}
+              onSubmitEditing={() => styleRef.current?.focus()}
+              returnKeyType="next"
+            />
+            <FormInput
+              ref={styleRef}
+              label={CONSTANTS.LABELS.STYLE}
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.STYLE}
+              value={productForm.style}
+              onChangeText={updateField('style')}
+              onSubmitEditing={() => occassionRef.current?.focus()}
+              returnKeyType="next"
+            />
+            <FormInput
+              ref={occassionRef}
+              label={CONSTANTS.LABELS.OCCASSION}
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.OCCASSION}
+              value={productForm.occasion}
+              onChangeText={updateField('occasion')}
+              onSubmitEditing={() => instructionRef.current?.focus()}
+            />
+            <FormInput
+              ref={instructionRef}
+              label={CONSTANTS.LABELS.CARE_INSTRUCT}
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.CARE_INSTRUCT}
+              value={productForm.careInstructions}
+              onChangeText={updateField('careInstructions')}
+              multiline={true}
+              onSubmitEditing={() => Keyboard.dismiss()}
+            />
+            <FormSelector
+              label={CONSTANTS.LABELS.CONDITION}
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.CONDITION}
+              onPress={() => navigate(CONSTANTS.NAV.PRODUCT_CONDITION)}
+              value={condition.label}
+            />
 
-                <ProductImageGrid
-                  cover={coverPhoto}
-                  photos={photos}
-                  onPickCover={() => openModal('cover')}
-                  onPickPhotos={() => openModal('photos')}
-                  onRemoveCover={() => setCoverPhoto(null)}
-                  onRemovePhoto={handleRemovePhoto}
-                />
+            <ProductImageGrid
+              cover={coverPhoto}
+              photos={photos}
+              onPickCover={() => openModal('cover')}
+              onPickPhotos={() => openModal('photos')}
+              onRemoveCover={() => setCoverPhoto(null)}
+              onRemovePhoto={handleRemovePhoto}
+            />
 
-                <RadioButton
-                  label={CONSTANTS.LABELS.SELL_METHOD}
-                  selectedOption={sellMethod}
-                  onSelect={handleSellMethodChange}
-                  option1={CONSTANTS.RADIO_OPTIONS.BUY}
-                  option2={CONSTANTS.RADIO_OPTIONS.AUCTION}
-                />
+            <RadioButton
+              label={CONSTANTS.LABELS.SELL_METHOD}
+              selectedOption={sellMethod}
+              onSelect={handleSellMethodChange}
+              option1={CONSTANTS.RADIO_OPTIONS.BUY}
+              option2={CONSTANTS.RADIO_OPTIONS.AUCTION}
+            />
 
-                <FormInput
-                  label={CONSTANTS.LABELS.PRICE}
-                  placeholder={CONSTANTS.FORM_PLACEHOLDERS.PRICE}
-                  value={productForm.price}
-                  onChangeText={updateField('price')}
-                  keyboardType={CONSTANTS.KEYBOARD.NUMBER}
-                />
+            <FormInput
+              label={CONSTANTS.LABELS.PRICE}
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.PRICE}
+              value={productForm.price}
+              onChangeText={updateField('price')}
+              keyboardType={CONSTANTS.KEYBOARD.NUMBER}
+            />
 
-                <RadioButton
-                  label={CONSTANTS.LABELS.PROD_TYPE}
-                  option1={CONSTANTS.RADIO_OPTIONS.GENUINE}
-                  option2={CONSTANTS.RADIO_OPTIONS.COPY}
-                  selectedOption={productType}
-                  onSelect={handleProductType}
-                />
+            <RadioButton
+              label={CONSTANTS.LABELS.PROD_TYPE}
+              option1={CONSTANTS.RADIO_OPTIONS.GENUINE}
+              option2={CONSTANTS.RADIO_OPTIONS.COPY}
+              selectedOption={productType}
+              onSelect={handleProductType}
+            />
 
-                <RadioButton
-                  label={CONSTANTS.LABELS.FOR}
-                  option1={CONSTANTS.RADIO_OPTIONS.MEN}
-                  option2={CONSTANTS.RADIO_OPTIONS.WOMEN}
-                  option3={CONSTANTS.RADIO_OPTIONS.UNI}
-                  selectedOption={gender}
-                  onSelect={handleGenderChange}
-                />
+            <RadioButton
+              label={CONSTANTS.LABELS.FOR}
+              option1={CONSTANTS.RADIO_OPTIONS.MEN}
+              option2={CONSTANTS.RADIO_OPTIONS.WOMEN}
+              option3={CONSTANTS.RADIO_OPTIONS.UNI}
+              selectedOption={gender}
+              onSelect={handleGenderChange}
+            />
 
-                <Text style={styles.label}>{CONSTANTS.LABELS.COLOR}</Text>
-                <ColorGrid
-                  selectedColorId={productForm.color}
-                  onSelectColor={updateField('color')}
-                  colors={colors}
-                />
-                <Text style={styles.label}>{CONSTANTS.LABELS.SIZE}</Text>
-                <SizeSelector
-                  onSizeChange={size => setChosenSize(size)}
-                  selectedSize={chosenSize}
-                />
+            <Text style={styles.label}>{CONSTANTS.LABELS.COLOR}</Text>
+            <ColorGrid
+              selectedColorId={productForm.color}
+              onSelectColor={updateField('color')}
+              colors={colors}
+            />
+            <Text style={styles.label}>{CONSTANTS.LABELS.SIZE}</Text>
+            <SizeSelector
+              onSizeChange={size => setChosenSize(size)}
+              selectedSize={chosenSize}
+            />
 
-                <FormInput
-                  label={CONSTANTS.LABELS.QUANTITY}
-                  value={productForm.quantity}
-                  onChangeText={updateField('quantity')}
-                  placeholder={CONSTANTS.FORM_PLACEHOLDERS.QUANTITY}
-                />
+            <FormInput
+              label={CONSTANTS.LABELS.QUANTITY}
+              value={productForm.quantity}
+              onChangeText={updateField('quantity')}
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.QUANTITY}
+            />
 
-                <FormSelector
-                  label={CONSTANTS.LABELS.OFFER}
-                  placeholder={CONSTANTS.FORM_PLACEHOLDERS.OFFER}
-                  value={offer.label || null}
-                  onPress={() => navigate(CONSTANTS.NAV.PRODUCT_OFFERS)}
-                />
-                <PickerModal
-                  visible={visible}
-                  onClose={() => setVisible(false)}
-                  onCamera={handleCameraSelection}
-                  onGallery={handleGallerySelection}
-                />
-                <LoaderModal
-                  visible={loader}
-                  message={CONSTANTS.LOADER_MESSAGES.ADD_PRODUCT}
-                />
-                <StatusModal
-                  visible={statusVisible}
-                  message={message}
-                  isError={error}
-                />
-              </>
-            }
-            ListFooterComponent={
-              <View style={styles.top}>
-                <Text style={styles.label}>{CONSTANTS.LABELS.SUMMARY}</Text>
+            <FormSelector
+              label={CONSTANTS.LABELS.OFFER}
+              placeholder={CONSTANTS.FORM_PLACEHOLDERS.OFFER}
+              value={offer.label || null}
+              onPress={() => navigate(CONSTANTS.NAV.PRODUCT_OFFERS)}
+            />
+            {settings.map(item => {
+              const showSubSelector = item.hasConditionalField && item.value;
 
-                <View style={styles.summaryRow}>
-                  <Text style={styles.summaryText}>
-                    {CONSTANTS.LABELS.PROD_PRICE}
-                  </Text>
-                  <Text style={styles.summaryText}>
-                    {productForm.price || '22'}
-                  </Text>
-                </View>
-                <View style={styles.summaryRow}>
-                  <Text style={styles.summaryText}>
-                    {offer.label || 'Offer'}
-                  </Text>
-                  <Text style={styles.summaryText}>
-                    {CONSTANTS.LABELS.OFFER_PRICE}
-                  </Text>
-                </View>
-                <View style={styles.summaryRow}>
-                  <Text style={styles.summaryText}>
-                    {CONSTANTS.LABELS.PLATFORM_FEE}
-                  </Text>
-                  <Text style={styles.summaryText}>5.5</Text>
-                </View>
-                <View style={styles.summaryRow}>
-                  <Text style={styles.summaryText}>
-                    {CONSTANTS.LABELS.SHIPPING_FEE}
-                  </Text>
-                  <Text style={styles.summaryText}>5</Text>
-                </View>
-                <View style={styles.summaryRow}>
-                  <Text style={styles.summaryText}>{CONSTANTS.LABELS.TAX}</Text>
-                  <Text style={styles.summaryText}>5.6</Text>
-                </View>
+              return (
+                <LinearGradient
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 0 }}
+                  colors={[
+                    COLORS.BG_GRADIENT_1,
+                    COLORS.BG_GRADIENT_2,
+                    COLORS.BG_GRADIENT_3,
+                  ]}
+                  key={item.id}
+                >
+                  <View style={styles.pillContainer}>
+                    <View style={styles.mainRow}>
+                      <View style={styles.leftContent}>
+                        <MCoIcon />
+                        <Text style={styles.label}>{item.label}</Text>
+                      </View>
+                      <TouchableOpacity
+                        style={styles.toggle}
+                        activeOpacity={0.8}
+                        onPress={() => handleToggleSwitch(item.id)}
+                      >
+                        <View
+                          style={[
+                            styles.toggleContainer,
+                            item.value && styles.toggleActive,
+                          ]}
+                        >
+                          <View style={styles.toggleCircle} />
+                        </View>
+                      </TouchableOpacity>
+                    </View>
+                    {showSubSelector && (
+                      <View style={styles.conditionalWrapper}>
+                        <View style={styles.dividerLine} />
+                        <FormSelector
+                          label=""
+                          placeholder={item.conditionalLabel}
+                          style={{ marginTop: 0 }}
+                        />
+                      </View>
+                    )}
+                  </View>
+                </LinearGradient>
+              );
+            })}
+            <View style={styles.top}>
+              <Text style={styles.label}>{CONSTANTS.LABELS.SUMMARY}</Text>
+
+              <View style={styles.summaryRow}>
+                <Text style={styles.summaryText}>
+                  {CONSTANTS.LABELS.PROD_PRICE}
+                </Text>
+                <Text style={styles.summaryText}>
+                  {productForm.price || '22'}
+                </Text>
               </View>
-            }
+              <View style={styles.summaryRow}>
+                <Text style={styles.summaryText}>{offer.label || 'Offer'}</Text>
+                <Text style={styles.summaryText}>
+                  {CONSTANTS.LABELS.OFFER_PRICE}
+                </Text>
+              </View>
+              <View style={styles.summaryRow}>
+                <Text style={styles.summaryText}>
+                  {CONSTANTS.LABELS.PLATFORM_FEE}
+                </Text>
+                <Text style={styles.summaryText}>5.5</Text>
+              </View>
+              <View style={styles.summaryRow}>
+                <Text style={styles.summaryText}>
+                  {CONSTANTS.LABELS.SHIPPING_FEE}
+                </Text>
+                <Text style={styles.summaryText}>5</Text>
+              </View>
+              <View style={styles.summaryRow}>
+                <Text style={styles.summaryText}>{CONSTANTS.LABELS.TAX}</Text>
+                <Text style={styles.summaryText}>5.6</Text>
+              </View>
+            </View>
+          </ScrollView>
+          <PickerModal
+            visible={visible}
+            onClose={() => setVisible(false)}
+            onCamera={handleCameraSelection}
+            onGallery={handleGallerySelection}
+          />
+          <LoaderModal
+            visible={loader}
+            message={CONSTANTS.LOADER_MESSAGES.ADD_PRODUCT}
+          />
+          <StatusModal
+            visible={statusVisible}
+            message={message}
+            isError={error}
           />
           <Button
             text={CONSTANTS.SUBMIT}

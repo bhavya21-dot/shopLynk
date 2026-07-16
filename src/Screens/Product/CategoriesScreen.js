@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import React, { useCallback, useEffect, useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
-import { Header } from '../../Components/Common';
+import { Header, LoadingIndicator } from '../../Components/Common';
 import { METRICS } from '../../Config/AppStyling/Metrics';
 import { CATEGORIES_DATA } from '../../Data/CATEGORY_DATA';
 import { apiService } from '../../Helpers';
@@ -20,6 +20,7 @@ import { goBack, replace } from '../../Helpers/Navigation';
 import { useSelector } from 'react-redux';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { GradientIcon } from '../../Components/Common';
+import { LoaderModal } from '../../Components/Modals';
 
 const CategoriesScreen = ({ route }) => {
   const { selectedCategory } = useSelector(state => state.product.form);
@@ -31,6 +32,9 @@ const CategoriesScreen = ({ route }) => {
   );
   //console.log('Selected Category ID: ', selectedCategoryId);
   const [categories, setCategories] = useState([]);
+
+  const [loading, setLoading] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   const handleSelectedCategory = id => {
     if (multiSelect) {
@@ -47,6 +51,7 @@ const CategoriesScreen = ({ route }) => {
   };
 
   useEffect(() => {
+    setLoading(true);
     if (selectedCategory) {
       setSelectedCategoryId(selectedCategory.id);
     }
@@ -64,6 +69,7 @@ const CategoriesScreen = ({ route }) => {
           image: `${VARIABLES.BASE_URL}${item.image}`,
         }));
         setCategories(formattedCategories);
+        setLoading(false);
       } catch (error) {
         Alert.alert('Error', 'Error getting categories from master API');
         console.log('Error for master API: ', error.message);
@@ -73,8 +79,10 @@ const CategoriesScreen = ({ route }) => {
   }, []);
 
   const handleContinue = () => {
+    setVisible(true);
     if (multiSelect ? selectedCategoryId.length === 0 : !selectedCategoryId) {
       Alert.alert('Please select a category');
+      setVisible(false);
       return;
     }
     if (multiSelect) {
@@ -87,6 +95,7 @@ const CategoriesScreen = ({ route }) => {
         { merge: true },
       );
     } else {
+      setVisible(true);
       const selectedCategory = categories.find(
         category => category.id === selectedCategoryId,
       );
@@ -95,6 +104,7 @@ const CategoriesScreen = ({ route }) => {
         chosenCategoryId: selectedCategoryId,
         from: 'AddProduct',
       });
+      setVisible(false);
     }
   };
   const renderItem = useCallback(
@@ -161,6 +171,10 @@ const CategoriesScreen = ({ route }) => {
         >
           <Text style={styles.continueBtnText}>{CONSTANTS.CONTINUE}</Text>
         </TouchableOpacity>
+        <LoaderModal
+          visible={visible}
+          message={CONSTANTS.LOADER_MESSAGES.CATEGORIES}
+        />
       </View>
     </>
   );

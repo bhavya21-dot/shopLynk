@@ -65,7 +65,7 @@ const Product = () => {
       };
       fetchProducts();
     }
-  }, [token, products]);
+  }, [token]);
 
   const handleNav = () => {
     navigate(CONSTANTS.NAV.ADD_PRODUCT);

@@ -260,13 +260,13 @@ const UpdateProfile = ({ route }) => {
             placeholder={CONSTANTS.FORM_PLACEHOLDERS.NAME}
             showError={showError && !name}
           />
-          <FormInput
+          {/* <FormInput
             label={CONSTANTS.LABELS.EMAIL}
             value={email}
             onChangeText={setEmail}
             placeholder={CONSTANTS.FORM_PLACEHOLDERS.EMAIL}
             showError={showError && !email.trim()}
-          />
+          /> */}
           <FormInput
             label={CONSTANTS.LABELS.PHONE}
             value={phone}

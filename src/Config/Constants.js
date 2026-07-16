@@ -216,13 +216,18 @@ export const CONSTANTS = {
     ADD_PRODUCT: 'Adding product to the store...',
     DELETE: 'Permanently deleting your account...',
     EMAIL: 'Checking your email...',
-    PASSWORD: 'Setting up your new password',
+    PASSWORD: 'Setting up your new password...',
+    CATEGORIES: 'Selecting your category...',
+    SUB_CATEGORIES: 'Selecting your sub-category...',
+    OFFER: 'Applying your selected offer...',
+    CONDITION: 'Setting product condition...',
   },
   MODAL: {
     PROFILE: 'Your profile has been updated',
     EDIT_ADDRESS: 'Your address has been updated',
     ADD_PRODUCT:
       'Your product has been listed sucessfully. Please wait for Admin approval.',
+    SESSION_EXPIRE: 'Your session has been expired, please log in again.',
   },
   RADIO_OPTIONS: {
     MEN: 'Men',

@@ -24,6 +24,7 @@ import { logout, setGuest } from '../../Redux/Slices/authSlice';
 import { VARIABLES } from '../../Config/Variables';
 import { CONSTANTS } from '../../Config/Constants';
 import { navigate, replace } from '../../Helpers/Navigation';
+import { StatusModal } from '../../Components/Modals';
 
 const HomeScreen = () => {
   const isGuest = useSelector(state => state.auth.isGuest);
@@ -38,6 +39,7 @@ const HomeScreen = () => {
   //console.log('Home Screen Stack: ', navigation.getParent?.());
   const [categories, setCategories] = useState([]);
   //console.log('Categories on HomeScreen: ', categories);
+  const [visible, setVisible] = useState(false);
 
   const handleLogin = () => {
     replace(CONSTANTS.NAV.AUTH);
@@ -68,6 +70,9 @@ const HomeScreen = () => {
         } catch (error) {
           if (error.status === 401) {
             dispatch(logout());
+            setTimeout(() => {
+              setVisible(true);
+            }, 3000);
             replace(CONSTANTS.NAV.LOGIN);
           } else {
             Alert.alert('Failure', 'Unable to load home products');
@@ -212,6 +217,7 @@ const HomeScreen = () => {
       >
         {renderGuestPlaceholder()}
       </ScrollView>
+      <StatusModal visible={visible} message={CONSTANTS.MODAL.SESSION_EXPIRE} />
     </>
   );
 };
