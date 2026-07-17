@@ -10,8 +10,11 @@ import React, { useCallback, useEffect, useState } from 'react';
 import LinearGradient from 'react-native-linear-gradient';
 import { apiService } from '../../Helpers';
 import { COLORS, METRICS } from '../../Config/AppStyling';
+import { useTranslation } from 'react-i18next';
+import { i18nKey } from '../../i18n/locales/keys';
 
 const SizeSelector = ({ selectedSize, onSizeChange }) => {
+  const { t } = useTranslation();
   const [sizes, setSizes] = useState([]);
   //console.log('Sizes: ', sizes);
 
@@ -24,8 +27,8 @@ const SizeSelector = ({ selectedSize, onSizeChange }) => {
         setSizes(receivedSizes);
         return response?.Master.product_color;
       } catch (error) {
-        Alert.alert('Error', 'Unable to fetch sizes');
-        console.log('Sizes Error: ', error);
+        Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.UNABLE_SIZE));
+        //console.log('Sizes Error: ', error);
       }
     };
     fetchSize();

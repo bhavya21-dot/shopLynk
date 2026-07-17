@@ -51,7 +51,7 @@ const ManageAddressScreen = ({ navigation }) => {
         dispatch(selectDefaultAddress(id));
         return response.data;
       } catch (error) {
-        Alert.alert('Failed', 'Unable to set the selected address as default');
+        Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.UNABLE_ADDRESS));
         console.log('Error while setting address as default: ', error.message);
       }
     },
@@ -87,7 +87,10 @@ const ManageAddressScreen = ({ navigation }) => {
                 if (response) {
                   dispatch(deleteAddress(selectedAddressId));
                   setLoading(true);
-                  Alert.alert('Removed', 'Address has been deleted');
+                  Alert.alert(
+                    t(i18nKey.ALERTS.REMOVE),
+                    t(i18nKey.ALERTS.REMOVED),
+                  );
                   setLoading(false);
                 }
               } catch (error) {

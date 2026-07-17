@@ -147,8 +147,32 @@
   "delete": "Delete Account",
   "logout": "Logout",
   "error": "Error",
+  "failed": "Failed",
   "loginError": "Login Failed",
-  "submitFailed": "Submission Failed"
+  "submitFailed": "Submission Failed",
+  "unableSize": "Unable to fetch product sizes",
+  "unableAddress": "Unable to set the selected address as default",
+  "sureDelete": "Are you sure you want to remove this address?",
+  "remove": "Removed",
+  "removed": "Address has been removed",
+  "fieldEmpty": "Field Empty",
+  "emptyFiled": "Please fill in all the required fields",
+  "mismatch": "Mismatch",
+  "passMismatch": "Password fields do not match",
+  "otp": "Incomplete Code",
+  "otpIncomplete": "Please enter the whole code to proceed",
+  "failOtp": "Failed to send OTP",
+  "sessionNotFound": "Session not found",
+  "agreement": "Agreement required",
+  "agreementReq": "Please accept the terms and conditions",
+  "underage": "Underage",
+  "underageWar": "Sorry, you cannot register if you are less than 18 years old",
+  "noToken": "The user token is missing. Please restart the process",
+  "failure": "Failure",
+  "noHome": "Unable to load home products",
+  "sure": "Are you sure?",
+  "unsaved": "Any unsaved changes will be lost"
+
 },
 "texts":
 {
