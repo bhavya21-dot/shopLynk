@@ -246,6 +246,7 @@ const SignUpScreen = () => {
           title={t(i18nKey.HEADER.SIGNUP)}
           subtitle={t(i18nKey.SUBTITLES.SIGNUPSUBTITLE)}
           backBtn={false}
+          isLng={true}
         />
         <View style={styles.mainContainer}>
           {/* Profile Circle */}

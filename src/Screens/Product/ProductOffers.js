@@ -15,8 +15,11 @@ import { CONSTANTS } from '../../Config/Constants';
 import { goBack, navigate, replace } from '../../Helpers/Navigation';
 import { useSelector } from 'react-redux';
 import { LoaderModal } from '../../Components/Modals';
+import { useTranslation } from 'react-i18next';
+import { i18nKey } from '../../i18n/locales/keys';
 
 const ProductOffers = ({ navigation }) => {
+  const { t } = useTranslation();
   const { offer } = useSelector(state => state.product.form);
   //console.log('Offer: ', offer);
   const [offers, setOffers] = useState([]);
@@ -32,10 +35,10 @@ const ProductOffers = ({ navigation }) => {
     const fetchOffers = async () => {
       try {
         const response = await apiService.fetchMasterDetails();
-        // console.log(
-        //   'Response from master API: ',
-        //   response.Master.product_discount,
-        // );
+        console.log(
+          'Response from master API: ',
+          response.Master.product_discount,
+        );
         const allOffers = response.Master.product_discount;
         setOffers(allOffers);
       } catch (error) {
@@ -109,10 +112,7 @@ const ProductOffers = ({ navigation }) => {
       <View style={styles.btnPadding}>
         <Button text={CONSTANTS.CONTINUE} onPress={handleContinue} />
       </View>
-      <LoaderModal
-        visible={visible}
-        message={CONSTANTS.LOADER_MESSAGES.OFFER}
-      />
+      <LoaderModal visible={visible} message={t(i18nKey.LOADERMSG.OFFER)} />
     </>
   );
 };

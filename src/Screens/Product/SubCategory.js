@@ -17,12 +17,16 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useSelector } from 'react-redux';
 import { CONSTANTS } from '../../Config/Constants';
 import { goBack, replace } from '../../Helpers/Navigation';
+import { i18nKey } from '../../i18n/locales/keys';
+import { useTranslation } from 'react-i18next';
 
 const SubCategory = ({ route }) => {
+  const { t } = useTranslation();
   const { selectedSubCategory, selectedCategory } = useSelector(
     state => state.product.form,
   );
-  console.log('Sub Cat from Redux: ', selectedSubCategory);
+  const { lng } = useSelector(state => state.auth);
+  //console.log('Sub Cat from Redux: ', selectedSubCategory);
   // console.log(
   //   'Selected category in Sub Category screen: ',
   //   selectedCategory.id,
@@ -63,6 +67,7 @@ const SubCategory = ({ route }) => {
         const subCatList = subCategories.map(subCat => ({
           id: subCat.id,
           name: subCat.title_en,
+          name_ar: subCat.title_ar,
           image: subCat.image,
         }));
         setSubCategories(subCatList);
@@ -78,6 +83,14 @@ const SubCategory = ({ route }) => {
 
   const handleSelect = id => {
     setSelectedSubCatId(id);
+  };
+
+  const setLng = () => {
+    if (lng === 'en') {
+      return false;
+    } else {
+      return true;
+    }
   };
 
   const handleContinue = () => {
@@ -108,7 +121,7 @@ const SubCategory = ({ route }) => {
           onPress={() => handleSelect(item.id)}
         >
           <Text style={[styles.rowText, isSelected && styles.selectedRowText]}>
-            {item.name}
+            {setLng ? item.name_ar : item.name}
           </Text>
           {isSelected ? (
             <LinearGradient
@@ -160,7 +173,7 @@ const SubCategory = ({ route }) => {
           </View>
           <LoaderModal
             visible={visible}
-            message={CONSTANTS.LOADER_MESSAGES.SUB_CATEGORIES}
+            message={t(i18nKey.LOADERMSG.SUB_CATEGORIES)}
           />
         </>
       )}

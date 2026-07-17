@@ -4,14 +4,14 @@ import { COLORS, METRICS } from '../../Config/AppStyling';
 import { GradientIcon } from '../Common';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
-export const CategoryPills = memo(({ item }) => {
+export const CategoryPills = memo(({ item, lng }) => {
   return (
     <TouchableOpacity activeOpacity={0.8} style={[styles.categoryPill]}>
       <View style={styles.pillContainer}>
         <GradientIcon name="category" size={25} Library={Icon} />
       </View>
       <Text style={styles.categoryText} numberOfLines={2}>
-        {item.name}
+        {lng == 'arabic' ? item.name_ar : item.name}
       </Text>
     </TouchableOpacity>
   );

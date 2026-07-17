@@ -7,6 +7,8 @@ import { useSelector } from 'react-redux';
 import { CONSTANTS } from '../../Config/Constants';
 import { goBack, navigate, replace } from '../../Helpers/Navigation';
 import { LoaderModal } from '../../Components/Modals';
+import { useTranslation } from 'react-i18next';
+import { i18nKey } from '../../i18n/locales/keys';
 
 const OtpScreen = ({ route }) => {
   const { countryCode, contactNumber, userToken, userData, from } =
@@ -77,7 +79,7 @@ const OtpScreen = ({ route }) => {
       <OtpStep back={goBack} onVerify={handleVerify} />
       <LoaderModal
         visible={visible}
-        message={CONSTANTS.LOADER_MESSAGES.VERIFY_OTP}
+        message={t(i18nKey.LOADERMSG.VERIFY_OTP)}
       />
     </>
   );

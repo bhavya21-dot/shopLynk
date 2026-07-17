@@ -10,8 +10,11 @@ import React from 'react';
 import { METRICS, COLORS } from '../../Config/AppStyling';
 import { app_icons } from '../../Config/Icons';
 import { CONSTANTS } from '../../Config/Constants';
+import { useTranslation } from 'react-i18next';
+import { i18nKey } from '../../i18n/locales/keys';
 
 const NoAddressModal = ({ visible, onClose, onManage }) => {
+  const { t } = useTranslation();
   return (
     <Modal
       visible={visible}
@@ -28,19 +31,19 @@ const NoAddressModal = ({ visible, onClose, onManage }) => {
               resizeMode="cover"
             />
           </View>
-          <Text style={styles.messageText}>{CONSTANTS.ADDRESS_MSG}</Text>
+          <Text style={styles.messageText}>{t(i18nKey.MODAL.NOADDRESS)}</Text>
           <View style={styles.divider} />
           <View style={styles.buttonContainer}>
             <TouchableOpacity
               style={[styles.button, styles.borderRight]}
               onPress={onClose}
             >
-              <Text style={styles.cancelText}>{CONSTANTS.CANCEL}</Text>
+              <Text style={styles.cancelText}>{t(i18nKey.BUTTONS.CANCEL)}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.button} onPress={onManage}>
               <Text style={styles.manageText}>
-                {CONSTANTS.TITLES.MANAGE_ADDRESS}
+                {t(i18nKey.BUTTONS.MANAGEADDRESS)}
               </Text>
             </TouchableOpacity>
           </View>

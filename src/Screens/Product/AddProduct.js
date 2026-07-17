@@ -41,6 +41,7 @@ const AddProduct = ({ route }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const productForm = useSelector(state => state.product.form);
+  const { lng } = useSelector(state => state.auth);
   //console.log('Add Product Form: ', productForm);
   const updateField = field => value =>
     dispatch(updateForm({ [field]: value }));
@@ -105,8 +106,13 @@ const AddProduct = ({ route }) => {
       updates.selectedSubCategory = chosenSubCat;
     }
     if (route.params?.id && route.params?.label) {
-      const conditionObj = { id: route.params?.id, label: route.params?.label };
+      const conditionObj = {
+        id: route.params?.id,
+        label: route.params?.label,
+        label_ar: route.params?.label_ar,
+      };
       updates.condition = conditionObj;
+      console.log('Condition Onj: ', conditionObj);
     }
     if (route.params?.prodId && route.params?.prodLabel) {
       const offerObj = {
@@ -463,7 +469,7 @@ const AddProduct = ({ route }) => {
       const response = await apiService.addProduct(formData, token);
       if (response) {
         setLoader(false);
-        setMessage(CONSTANTS.MODAL.ADD_PRODUCT);
+        setMessage(t(i18nKey.MODAL.ADD_PRODUCT));
         setStatusVisible(true);
         setTimeout(() => {
           setStatusVisible(false);
@@ -506,14 +512,26 @@ const AddProduct = ({ route }) => {
               label={t(i18nKey.LABELS.CATEGORY)}
               placeholder={t(i18nKey.FORMPLACEHOLDERS.CATEGORY)}
               onPress={handleNav}
-              value={selectedCategory ? selectedCategory.name : null}
+              value={
+                selectedCategory
+                  ? lng == 'arabic'
+                    ? selectedCategory.name_ar
+                    : selectedCategory.name
+                  : null
+              }
               showError={showError && !productForm.selectedCategory}
             />
             <FormSelector
               label={t(i18nKey.LABELS.SUB_CAT)}
               placeholder={t(i18nKey.FORMPLACEHOLDERS.SUB_CAT)}
               onPress={handleSubNav}
-              value={selectedSubCat ? selectedSubCat.name : null}
+              value={
+                selectedSubCat
+                  ? lng == 'arabic'
+                    ? selectedCategory.name_ar
+                    : selectedSubCat.name
+                  : null
+              }
               showError={showError && !productForm.selectedSubCategory}
             />
             <FormInput
@@ -578,7 +596,7 @@ const AddProduct = ({ route }) => {
               label={t(i18nKey.LABELS.CONDITION)}
               placeholder={t(i18nKey.FORMPLACEHOLDERS.CONDITION)}
               onPress={() => navigate(CONSTANTS.NAV.PRODUCT_CONDITION)}
-              value={condition.label}
+              value={lng == 'arabic' ? condition.label_ar : condition.label}
             />
 
             <ProductImageGrid

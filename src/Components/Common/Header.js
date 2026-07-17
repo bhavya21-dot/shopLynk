@@ -2,7 +2,7 @@ import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import React, { memo } from 'react';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { COLORS, METRICS } from '../../Config/AppStyling';
-import { toggleLng } from '../../Helpers/toggleLng';
+import { useToggleLng } from '../Hooks/useToggleLng';
 
 const Header = ({
   title,
@@ -12,6 +12,7 @@ const Header = ({
   backBtn = true,
   isLng = false,
 }) => {
+  const toggleLng = useToggleLng();
   return (
     <>
       <View style={styles.header}>
@@ -26,7 +27,7 @@ const Header = ({
         )}
         <Text style={styles.title}>{title}</Text>
         {isLng && (
-          <TouchableOpacity style={styles.langBtn} onPress={toggleLng}>
+          <TouchableOpacity style={styles.lngBtn} onPress={toggleLng}>
             <Icon
               name="language"
               size={METRICS.moderateScale(24)}
@@ -74,5 +75,11 @@ const styles = StyleSheet.create({
     lineHeight: METRICS.verticalScale(20),
     paddingHorizontal: METRICS.scale(16),
     marginBottom: METRICS.verticalScale(50),
+  },
+  lngBtn: {
+    position: 'absolute',
+    right: METRICS.scale(8),
+    zIndex: 1,
+    padding: METRICS.moderateScale(4),
   },
 });

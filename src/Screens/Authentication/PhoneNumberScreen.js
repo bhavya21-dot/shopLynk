@@ -10,6 +10,8 @@ import { LoaderModal } from '../../Components/Modals';
 import { useSelector, useDispatch } from 'react-redux';
 import { setAuthData } from '../../Redux/Slices/authSlice';
 import { validatePhone } from '../../Helpers/Validator';
+import { useTranslation } from 'react-i18next';
+import { i18nKey } from '../../i18n/locales/keys';
 
 const PhoneNumberScreen = ({ route }) => {
   const dispatch = useDispatch();

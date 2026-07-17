@@ -36,6 +36,7 @@ const PROFILE_ACTIONS = [
   {
     id: 'addr',
     label: 'Manage Address',
+    label_ar: 'إدارة العناوين',
     icon: 'location',
     iconType: 'ion',
     targetRoute: 'ManageAddress',
@@ -43,6 +44,7 @@ const PROFILE_ACTIONS = [
   {
     id: 'pay',
     label: 'Manage Payments',
+    label_ar: 'إدارة الدفع',
     icon: 'card',
     iconType: 'mco',
     targetRoute: 'ManagePayments',
@@ -50,6 +52,7 @@ const PROFILE_ACTIONS = [
   {
     id: 'rev',
     label: 'My Reviews',
+    label_ar: 'تقييماتي',
     icon: 'bulb',
     iconType: 'mco',
     targetRoute: 'MyReviews',
@@ -57,6 +60,7 @@ const PROFILE_ACTIONS = [
   {
     id: 'set',
     label: 'Settings',
+    label_ar: 'الإعدادات',
     icon: 'settings',
     iconType: 'ion',
     targetRoute: 'Settings',
@@ -66,7 +70,7 @@ const PROFILE_ACTIONS = [
 const ProfileScreen = () => {
   const { t } = useTranslation();
   const IMAGE_URI = `${VARIABLES.BASE_URL}upload/users/`;
-  const isGuest = useSelector(state => state.auth.isGuest);
+  const { lng, isGuest } = useSelector(state => state.auth);
   const dispatch = useDispatch();
   const { user, token } = useSelector(state => state.auth);
   const [loading, setLoading] = useState(false);
@@ -181,7 +185,7 @@ const ProfileScreen = () => {
             style={styles.emptyImage}
           />
           <Text style={styles.placeholderText}>
-            {CONSTANTS.PLACEHOLDER_1}
+            {t(i18nKey.GUEST.PLACEHOLDER1)}
             <Text
               style={[
                 styles.placeholderText,
@@ -189,9 +193,9 @@ const ProfileScreen = () => {
               ]}
               onPress={handleLogin}
             >
-              {CONSTANTS.LOGIN}
+              {t(i18nKey.BUTTONS.LOGIN)}
             </Text>{' '}
-            {CONSTANTS.PLAHOLDER_2}.
+            {t(i18nKey.GUEST.PLACEHOLDER2)}.
           </Text>
         </View>
       );
@@ -257,7 +261,7 @@ const ProfileScreen = () => {
                   </Text>
                 </View>
                 <Text style={styles.balanceLabel}>
-                  {CONSTANTS.BALANCE_AVAILABLE}
+                  {t(i18nKey.TEXTS.AVAILABLEBALANCE)}
                 </Text>
               </View>
             </TouchableOpacity>
@@ -271,7 +275,7 @@ const ProfileScreen = () => {
                 >
                   <View style={styles.innerPill}>{renderIcon(item)}</View>
                   <Text style={styles.pillLabel} numberOfLines={2}>
-                    {item.label}
+                    {lng == 'arabic' ? item.label_ar : item.label}
                   </Text>
                 </TouchableOpacity>
               ))}
@@ -287,7 +291,7 @@ const ProfileScreen = () => {
         </>
       );
     }
-  }, [isGuest, user]);
+  }, [isGuest, user, t, lng]);
 
   const handleUpdateProfile = useCallback(() => {
     navigate(CONSTANTS.NAV.UPDATE_PROFILE, { isEditing: true });
@@ -295,7 +299,7 @@ const ProfileScreen = () => {
   return (
     <>
       {loading ? (
-        <LoadingIndicator size="large" />
+        <LoadingIndicator />
       ) : (
         <ScrollView
           showsVerticalScrollIndicator={false}

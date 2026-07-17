@@ -61,7 +61,7 @@ const UpdateProfile = ({ route }) => {
   const [modalVisible, setModalVisible] = useState(false);
   const [statusModal, setStatusModal] = useState(false);
   const [errorStatus, setErrorStatus] = useState(false);
-  const [errorMsg, setErrorMsg] = useState(CONSTANTS.MODAL.PROFILE);
+  const [errorMsg, setErrorMsg] = useState(t(i18nKey.MODAL.PROFILE));
   const [showError, setShowError] = useState(false);
 
   const checkPhoneChange = useMemo(() => {

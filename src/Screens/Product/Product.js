@@ -33,12 +33,12 @@ const Product = () => {
   const { token, isGuest } = useSelector(state => state.auth);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState('Active');
+  const [activeTab, setActiveTab] = useState(t(i18nKey.RADIOOPTIONS.ACTIVE));
   const [empty, setEmpty] = useState(false);
 
   const renderEmpty = () => (
     <View style={styles.emptyContainer}>
-      <Text style={styles.emptyText}>{CONSTANTS.PROD_PLACEHOLDER}</Text>
+      <Text style={styles.emptyText}>{t(i18nKey.GUEST.PROD_PLACEHOLDER)}</Text>
     </View>
   );
   useEffect(() => {
@@ -53,7 +53,7 @@ const Product = () => {
             formData,
             token,
           );
-          console.log('Seller Products: ', response.product);
+          //console.log('Seller Products: ', response.product);
           setProducts(response.product);
           setLoading(false);
           return response.data;
@@ -92,14 +92,14 @@ const Product = () => {
             style={styles.emptyImage}
           />
           <Text style={styles.placeholderText}>
-            {CONSTANTS.PLACEHOLDER_1}
+            {t(i18nKey.GUEST.PLACEHOLDER1)}
             <Text
               style={[styles.placeholderText, styles.link]}
               onPress={handleLogin}
             >
-              {CONSTANTS.LOGIN}
+              {t(i18nKey.BUTTONS.LOGIN)}
             </Text>{' '}
-            {CONSTANTS.USE_APP}
+            {t(i18nKey.GUEST.USEAPP)}
           </Text>
         </View>
       ) : loading ? (
@@ -109,8 +109,8 @@ const Product = () => {
       ) : (
         <>
           <SectionsTabs
-            option1={CONSTANTS.RADIO_OPTIONS.ACTIVE}
-            option2={CONSTANTS.RADIO_OPTIONS.SOLD}
+            option1={t(i18nKey.RADIOOPTIONS.ACTIVE)}
+            option2={t(i18nKey.RADIOOPTIONS.SOLD)}
             activeTab={activeTab}
             setActiveTab={setActiveTab}
             icon={false}

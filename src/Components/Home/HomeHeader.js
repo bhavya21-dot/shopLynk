@@ -9,8 +9,10 @@ import { METRICS, COLORS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { t } from 'i18next';
 import { i18nKey } from '../../i18n/locales/keys';
+import { useToggleLng } from '../Hooks/useToggleLng';
 
 const HomeHeader = ({ isGuest }) => {
+  const toggleLng = useToggleLng();
   const navigation = useNavigation();
   const { addresses, selectedAddressId } = useSelector(state => state.address);
   console.log('Addresses: ', addresses);
@@ -57,7 +59,7 @@ const HomeHeader = ({ isGuest }) => {
 
         {isGuest ? (
           <View style={styles.guestStyle}>
-            <Text style={styles.addressText}>{CONSTANTS.GUEST_WELCOME}</Text>
+            <Text style={styles.addressText}>{t(i18nKey.GUEST.WELCOME)}</Text>
           </View>
         ) : (
           <View style={styles.addressContainer}>
@@ -75,7 +77,9 @@ const HomeHeader = ({ isGuest }) => {
                   {currentAddress.zipCode}
                 </Text>
               ) : (
-                <Text style={styles.addressText}>{CONSTANTS.NO_ADDRESS}</Text>
+                <Text style={styles.addressText}>
+                  {t(i18nKey.TEXTS.NOADDRESS)}
+                </Text>
               )}
               <Icon name="chevron-down" size={16} color={COLORS.ICON_BLACK} />
             </TouchableOpacity>
@@ -94,6 +98,13 @@ const HomeHeader = ({ isGuest }) => {
         </TouchableOpacity>
         <TouchableOpacity style={[styles.iconBtn, styles.spaceLeft]}>
           <Icon name="grid-outline" size={22} color={COLORS.ICON_BLACK} />
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.lngBtn} onPress={toggleLng}>
+          <Icon
+            name="language"
+            size={METRICS.moderateScale(24)}
+            color={COLORS.BLACK}
+          />
         </TouchableOpacity>
       </View>
       {modalShow && (

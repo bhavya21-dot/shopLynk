@@ -21,9 +21,13 @@ import { useSelector } from 'react-redux';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { GradientIcon } from '../../Components/Common';
 import { LoaderModal } from '../../Components/Modals';
+import { i18nKey } from '../../i18n/locales/keys';
+import { useTranslation } from 'react-i18next';
 
 const CategoriesScreen = ({ route }) => {
+  const { t } = useTranslation();
   const { selectedCategory } = useSelector(state => state.product.form);
+  const { lng } = useSelector(state => state.auth);
   const fromScreen = route.params?.from;
   const multiSelect = fromScreen === 'Filter';
   //console.log('Screen calling Categories screen: ', fromScreen);
@@ -49,6 +53,13 @@ const CategoriesScreen = ({ route }) => {
       setSelectedCategoryId(id);
     }
   };
+  const setLng = () => {
+    if (lng === 'en') {
+      return false;
+    } else {
+      return true;
+    }
+  };
 
   useEffect(() => {
     setLoading(true);
@@ -66,6 +77,7 @@ const CategoriesScreen = ({ route }) => {
         const formattedCategories = categoryArray.map(item => ({
           id: item.id,
           name: item.title_en,
+          name_ar: item.title_ar,
           image: `${VARIABLES.BASE_URL}${item.image}`,
         }));
         setCategories(formattedCategories);
@@ -143,7 +155,7 @@ const CategoriesScreen = ({ route }) => {
               style={[styles.categoryLabel, isSelected && styles.labelSelected]}
               numberOfLines={2}
             >
-              {item.name}
+              {setLng ? item.name_ar : item.name}
             </Text>
           </View>
         </TouchableOpacity>
@@ -173,7 +185,7 @@ const CategoriesScreen = ({ route }) => {
         </TouchableOpacity>
         <LoaderModal
           visible={visible}
-          message={CONSTANTS.LOADER_MESSAGES.CATEGORIES}
+          message={t(i18nKey.LOADERMSG.CATEGORIES)}
         />
       </View>
     </>

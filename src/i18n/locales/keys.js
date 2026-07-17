@@ -20,6 +20,8 @@ export const i18nKey = {
     FILTER: 'header:filter',
     SORT: 'header:sort',
     OFFER: 'header:offer',
+    EDITADDRESS: 'header:editAddress',
+    ADDADDRESS: 'header:addAddress',
   },
   SUBTITLES: {
     MAILSUBTITLE: 'subTitles:mail',
@@ -115,6 +117,10 @@ export const i18nKey = {
     OR: 'texts:or',
     DELIVERAT: 'texts:deliverAt',
     VIEWALL: 'texts:viewAll',
+    NOADDRESS: 'texts:noAddress',
+    NOMANAGEADDRESS: 'texts:manageNoAddress',
+    AVAILABLEBALANCE: 'texts:availableBalance',
+    FETCHING: 'texts:fetching',
   },
   BUTTONS: {
     CONTINUE: 'buttons:continue',
@@ -127,6 +133,8 @@ export const i18nKey = {
     LOGOUT: 'buttons:logout',
     DELETEACC: 'buttons:deleteAcc',
     SUBMIT: 'buttons:submit',
+    MANAGEADDRESS: 'buttons:manageAddress',
+    ADDADDRESS: 'buttons:addAddress',
   },
   LOADERMSG: {
     LOGIN: 'loaderMsg:login',
@@ -159,5 +167,22 @@ export const i18nKey = {
     AUCTION: 'radioOptions:auction',
     ACTIVE: 'radioOptions:active',
     SOLD: 'radioOptions:sold',
+  },
+  GUEST: {
+    PLACEHOLDER: 'guest:placeholder',
+    PLACEHOLDER1: 'guest:placeholder1',
+    PLACEHOLDER2: 'guest:placeholder2',
+    PLACEHOLDER3: 'guest:placeholder3',
+    PROD_PLACEHOLDER: 'guest:prodPlaceholder',
+    WELCOME: 'guest:welcome',
+    USEAPP: 'guest:useApp',
+    ADDACC: 'guest:addAcc',
+  },
+  MODAL: {
+    PROFILE: 'modal:profile',
+    EDIT_ADDRESS: 'modal:editAddress',
+    ADD_PRODUCT: 'modal:addProduct',
+    SESSION_EXPIRE: 'modal:sessionExpire',
+    NOADDRESS: 'modal:noAddress',
   },
 };

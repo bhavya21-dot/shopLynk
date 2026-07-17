@@ -24,13 +24,14 @@ import { FloatingBottomNavBar } from './Components/Common';
 import { useEffect, useState } from 'react';
 
 import { useDispatch, useSelector } from 'react-redux';
-import { setAuthData } from './Redux/Slices/authSlice';
+import { setAuthData, setLng } from './Redux/Slices/authSlice';
 import { apiService, StoreToken } from './Helpers';
 import { setAddresses } from './Redux/Slices/addressSlice';
-import { Alert } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LoadingIndicator } from './Components/Common';
 import { CONSTANTS } from './Config/Constants';
 import { navigationRef } from './Helpers/Navigation';
+import i18next from 'i18next';
 
 const Stack = createNativeStackNavigator();
 const Root = createNativeStackNavigator();
@@ -81,6 +82,11 @@ const Routes = () => {
         if (!savedToken) {
           setIsGuest(false);
           setLoading(false);
+        }
+        const savedLng = await AsyncStorage.getItem('user-language');
+        if (savedLng) {
+          i18next.changeLanguage(savedLng);
+          dispatch(setLng(savedLng));
         }
         if (savedToken) {
           console.log('Token restored from storage', savedToken);
@@ -140,7 +146,7 @@ const Routes = () => {
     <>
       <NavigationContainer ref={navigationRef}>
         {loading && !addressLoaded ? (
-          <LoadingIndicator size="large" />
+          <LoadingIndicator />
         ) : (
           <Root.Navigator
             screenOptions={{ headerShown: false }}

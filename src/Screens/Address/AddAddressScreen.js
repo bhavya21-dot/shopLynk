@@ -20,8 +20,11 @@ import { useDispatch, useSelector } from 'react-redux';
 import { apiService } from '../../Helpers';
 import { CONSTANTS } from '../../Config/Constants';
 import { goBack } from '../../Helpers/Navigation';
+import { i18nKey } from '../../i18n/locales/keys';
+import { useTranslation } from 'react-i18next';
 
 const AddAddressScreen = ({ route }) => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const token = useSelector(state => state.auth.token);
 
@@ -55,7 +58,7 @@ const AddAddressScreen = ({ route }) => {
   const [visible, setVisible] = useState(false);
   const [statusVisible, setStatusVisible] = useState(false);
   const [error, setError] = useState(false);
-  const [message, setMessage] = useState(CONSTANTS.MODAL.EDIT_ADDRESS);
+  const [message, setMessage] = useState(t(i18nKey.MODAL.EDIT_ADDRESS));
   const [showError, setShowError] = useState(false);
 
   useEffect(() => {
@@ -183,7 +186,11 @@ const AddAddressScreen = ({ route }) => {
   return (
     <>
       <Header
-        title={isEditing ? CONSTANTS.EDIT_ADDRESS : CONSTANTS.ADD_ADDRESS}
+        title={
+          isEditing
+            ? t(i18nKey.HEADER.EDITADDRESS)
+            : t(i18nKey.HEADER.ADDADDRESS)
+        }
         back={goBack}
         styleForBottom={{ marginBottom: 0 }}
       />
@@ -212,7 +219,7 @@ const AddAddressScreen = ({ route }) => {
                   latitude: region.latitude,
                   longitude: region.longitude,
                 }}
-                title={CONSTANTS.TITLES.DELIVERY_LOCATION}
+                title={t(i18nKey.HEADER.DELIVERYLOCATION)}
                 description={CONSTANTS.DELIVERY_DESCRIPTION}
               />
             </MapView>
@@ -234,10 +241,10 @@ const AddAddressScreen = ({ route }) => {
           </View>
           <View style={styles.formContainer}>
             <FormInput
-              label={CONSTANTS.LABELS.FULL_NAME}
+              label={t(i18nKey.LABELS.FULL_NAME)}
               value={fullname}
               onChangeText={setFullname}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.FULL_NAME}
+              placeholder={t(i18nKey.FORMPLACEHOLDERS.FULL_NAME)}
               onSubmitEditing={() => houseRef.current?.focus()}
               autoFocus={isEditing ? false : true}
               returnKeyType="next"
@@ -245,70 +252,70 @@ const AddAddressScreen = ({ route }) => {
             />
             <FormInput
               ref={houseRef}
-              label={CONSTANTS.LABELS.HOUSE}
+              label={t(i18nKey.LABELS.HOUSE)}
               value={houseNumber}
               onChangeText={sethouseNumber}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.HOUSE}
+              placeholder={t(i18nKey.FORMPLACEHOLDERS.HOUSE)}
               onSubmitEditing={() => streetRef.current?.focus()}
               returnKeyType="next"
               showError={showError && !houseNumber}
             />
             <FormInput
               ref={streetRef}
-              label={CONSTANTS.LABELS.STREET}
+              label={t(i18nKey.LABELS.STREET)}
               value={streetName}
               onChangeText={setstreetName}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.STREET}
+              placeholder={t(i18nKey.FORMPLACEHOLDERS.STREET)}
               onSubmitEditing={() => landmarkRef.current?.focus()}
               returnKeyType="next"
               showError={showError && !streetName}
             />
             <FormInput
               ref={landmarkRef}
-              label={CONSTANTS.LABELS.LANDMARK}
+              label={t(i18nKey.LABELS.LANDMARK)}
               value={landmark}
               onChangeText={setLandmark}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.LANDMARK}
+              placeholder={t(i18nKey.FORMPLACEHOLDERS.LANDMARK)}
               onSubmitEditing={() => cityRef.current?.focus()}
               returnKeyType="next"
               showError={showError && !landmark}
             />
             <FormInput
               ref={cityRef}
-              label={CONSTANTS.LABELS.CITY}
+              label={t(i18nKey.LABELS.CITY)}
               value={city}
               onChangeText={setCity}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.CITY}
+              placeholder={t(i18nKey.FORMPLACEHOLDERS.CITY)}
               onSubmitEditing={() => stateRef.current?.focus()}
               returnKeyType="next"
               showError={showError && !city}
             />
             <FormInput
               ref={stateRef}
-              label={CONSTANTS.LABELS.STATE}
+              label={t(i18nKey.LABELS.STATE)}
               value={state}
               onChangeText={setState}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.STATE}
+              placeholder={t(i18nKey.FORMPLACEHOLDERS.STATE)}
               onSubmitEditing={() => countryRef.current?.focus()}
               returnKeyType="next"
               showError={showError && !state}
             />
             <FormInput
               ref={countryRef}
-              label={CONSTANTS.LABELS.COUNTRY}
+              label={t(i18nKey.LABELS.COUNTRY)}
               value={country}
               onChangeText={setCountry}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.COUNTRY}
+              placeholder={t(i18nKey.FORMPLACEHOLDERS.COUNTRY)}
               onSubmitEditing={() => zipRef.current?.focus()}
               returnKeyType="next"
               showError={showError && !country}
             />
             <FormInput
               ref={zipRef}
-              label={CONSTANTS.LABELS.ZIP}
+              label={t(i18nKey.LABELS.ZIP)}
               value={zipCode}
               onChangeText={setZipCode}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.ZIP}
+              placeholder={t(i18nKey.FORMPLACEHOLDERS.ZIP)}
               onSubmitEditing={() => Keyboard.dismiss()}
               returnKeyType="done"
               showError={showError && !zipCode}
@@ -319,8 +326,8 @@ const AddAddressScreen = ({ route }) => {
           visible={visible}
           message={
             isEditing
-              ? CONSTANTS.LOADER_MESSAGES.EDIT_ADDRESS
-              : CONSTANTS.LOADER_MESSAGES.ADD_ADDRESS
+              ? t(i18nKey.LOADERMSG.EDIT_ADDRESS)
+              : t(i18nKey.LOADERMSG.ADD_ADDRESS)
           }
         />
         <StatusModal
@@ -331,7 +338,7 @@ const AddAddressScreen = ({ route }) => {
         />
       </KeyboardAvoidingView>
       <Button
-        text={CONSTANTS.SUBMIT}
+        text={t(i18nKey.BUTTONS.SUBMIT)}
         style={styles.submitBtn}
         btnHeight={styles.height}
         onPress={handleSave}

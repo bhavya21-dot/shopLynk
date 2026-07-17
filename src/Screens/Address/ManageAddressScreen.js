@@ -21,8 +21,11 @@ import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { app_icons } from '../../Config/Icons';
 import { goBack, navigate } from '../../Helpers/Navigation';
+import { useTranslation } from 'react-i18next';
+import { i18nKey } from '../../i18n/locales/keys';
 
 const ManageAddressScreen = ({ navigation }) => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { addresses, selectedAddressId } = useSelector(state => state.address);
   const { isGuest } = useSelector(state => state.auth.isGuest);
@@ -137,7 +140,7 @@ const ManageAddressScreen = ({ navigation }) => {
   return (
     <>
       <Header
-        title={CONSTANTS.TITLES.MANAGE_ADDRESS}
+        title={t(i18nKey.HEADER.MANAGEADDRESS)}
         styleForBottom={{ marginBottom: 0 }}
         back={goBack}
       />
@@ -151,7 +154,7 @@ const ManageAddressScreen = ({ navigation }) => {
             style={styles.emptyImage}
           />
           <Text style={styles.placeholderText}>
-            {CONSTANTS.PLACEHOLDER_3}{' '}
+            {t(i18nKey.GUEST.PLACEHOLDER3)}{' '}
             <Text
               style={[
                 styles.placeholderText,
@@ -159,9 +162,9 @@ const ManageAddressScreen = ({ navigation }) => {
               ]}
               onPress={handleLogin}
             >
-              {CONSTANTS.ADD_ACCOUNT}
+              {t(i18nKey.GUEST.ADDACC)}
             </Text>{' '}
-            {CONSTANTS.USE_APP}
+            {t(i18nKey.GUEST.USEAPP)}
           </Text>
         </View>
       ) : (
@@ -174,14 +177,14 @@ const ManageAddressScreen = ({ navigation }) => {
             ListEmptyComponent={
               <View style={styles.emptyContainer}>
                 <Text style={styles.emptyText}>
-                  No registered delivery addresses found!
+                  {t(i18nKey.TEXTS.NOMANAGEADDRESS)}
                 </Text>
               </View>
             }
           />
 
           <View style={styles.paddingScale}>
-            <Button text={CONSTANTS.ADD_ADDRESS} onPress={handleAdd} />
+            <Button text={t(i18nKey.HEADER.ADDADDRESS)} onPress={handleAdd} />
           </View>
         </>
       )}

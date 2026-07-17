@@ -20,7 +20,9 @@
     "subCategory": "Sub Category",
     "filter": "Filter",
     "sort": "Sort",
-    "offer": "Offers"
+    "offer": "Offers",
+    "editAddress": "Edit Address",
+    "addAddress": "Add Address"
 
 },
 
@@ -136,7 +138,8 @@
   "profile": "Your profile has been updated",
   "editAddress": "Your address has been updated",
   "addProduct": "Your product has been listed sucessfully. Please wait for Admin approval.",
-  "sessionExpire": "Your session has been expired, please log in again."
+  "sessionExpire": "Your session has been expired, please log in again.",
+  "noAddress": "Please add address to explore the app"
 },
 
 "alerts":
@@ -161,7 +164,11 @@
   "and": "and",
   "or": "OR",
   "deliverAt": "Deliver At",
-  "viewAll": "View All"
+  "viewAll": "View All",
+  "noAddress": "No address selected",
+  "manageNoAddress": "No registered delivery addresses found!",
+  "availableBalance": "Available balance",
+  "fetching": "Fetching..."
 },
 
 "buttons":
@@ -175,7 +182,8 @@
   "cancel": "Cancel",
   "back":"Back",
   "logout": "Logout",
-  "deleteAcc": "Delete Account"
+  "deleteAcc": "Delete Account",
+  "manageAddress": "Manage Address"
 },
 
 "radioOptions": 
@@ -191,5 +199,16 @@
   "auction": "Auction",
   "active": "Active",
   "sold": "Sold"
+  },
+  "guest":
+  {
+    "placeholder": "Placeholder",
+  "placeholder1": "Oops! Looks like you are not logged in. Please " ,
+  "placeholder2": "to View or Update your profile.",
+  "placeholder3": "Data not shown as you are not logged in. Please",
+  "prodPlaceholder": "No products found. Press the + button below!",
+  "welcome": "Welcome To ShopLynk",
+  "useApp": "to use the app",
+  "addAcc": "add an account"
   }
 }

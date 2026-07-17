@@ -3,9 +3,11 @@ import React from 'react';
 import Icon from 'react-native-vector-icons/Ionicons';
 import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { COLORS, METRICS } from '../../Config/AppStyling';
-import { CONSTANTS } from '../../Config/Constants';
+import { useTranslation } from 'react-i18next';
+import { i18nKey } from '../../i18n/locales/keys';
 
 const SearchBar = ({ search, setSearch, onFilter }) => {
+  const { t } = useTranslation();
   return (
     <View style={styles.searchRow}>
       <View style={styles.searchBar}>
@@ -17,7 +19,7 @@ const SearchBar = ({ search, setSearch, onFilter }) => {
         />
         <TextInput
           style={styles.searchInput}
-          placeholder={CONSTANTS.FORM_PLACEHOLDERS.SEARCH}
+          placeholder={t(i18nKey.FORMPLACEHOLDERS.SEARCH)}
           placeholderTextColor={COLORS.BLACK}
           value={search}
           onChangeText={setSearch}

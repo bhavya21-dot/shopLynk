@@ -30,6 +30,7 @@ import { i18nKey } from '../../i18n/locales/keys';
 
 const HomeScreen = () => {
   const isGuest = useSelector(state => state.auth.isGuest);
+  const lng = useSelector(state => state.auth.lng);
   //console.log('isGuest on Home: ', isGuest);
   const dispatch = useDispatch();
   const { t } = useTranslation();
@@ -102,6 +103,7 @@ const HomeScreen = () => {
         const formattedCategories = categoryArray.map(item => ({
           id: item.id,
           name: item.title_en,
+          name_ar: item.title_ar,
           image: `${VARIABLES.BASE_URL}${item.image}`,
         }));
         setCategories(formattedCategories);
@@ -118,13 +120,32 @@ const HomeScreen = () => {
       navigate(CONSTANTS.NAV.FILTER);
     }
   };
+  const setLng = () => {
+    if (lng === 'en') {
+      return false;
+    } else {
+      return true;
+    }
+  };
 
-  const renderProductCard = useCallback(({ item }) => {
-    return <ProductCard item={item} />;
-  }, []);
-  const renderNewlyAdded = useCallback(({ item }) => {
-    return <NewlyAdded item={item} />;
-  }, []);
+  const renderProductCard = useCallback(
+    ({ item }) => {
+      return <ProductCard item={item} />;
+    },
+    [t, setLng],
+  );
+  const renderNewlyAdded = useCallback(
+    ({ item }) => {
+      return <NewlyAdded item={item} />;
+    },
+    [t, setLng],
+  );
+  const renderPills = useCallback(
+    ({ item }) => {
+      return <CategoryPills item={item} lng={lng} />;
+    },
+    [t, setLng],
+  );
 
   const [search, setSearch] = useState('');
   //const username = route.params?.username;
@@ -139,14 +160,14 @@ const HomeScreen = () => {
             style={styles.emptyImage}
           />
           <Text style={styles.placeholderText}>
-            {CONSTANTS.PLACEHOLDER_3}
+            {t(i18nKey.GUEST.PLACEHOLDER3)}
             <Text
               style={[styles.placeholderText, styles.link]}
               onPress={handleLogin}
             >
-              {CONSTANTS.GUEST_ADD_ACCOUNT}
+              {t(i18nKey.GUEST.ADDACC)}
             </Text>{' '}
-            {CONSTANTS.USE_APP}
+            {t(i18nKey.GUEST.USEAPP)}
           </Text>
         </View>
       );
@@ -198,11 +219,17 @@ const HomeScreen = () => {
         </>
       );
     }
-  }, [isGuest, newlyAdded, trendingProducts, userPost]);
-
-  const renderPills = useCallback(({ item }) => {
-    return <CategoryPills item={item} />;
-  }, []);
+  }, [
+    isGuest,
+    newlyAdded,
+    trendingProducts,
+    userPost,
+    t,
+    categories,
+    renderPills,
+    renderProductCard,
+    renderNewlyAdded,
+  ]);
   return loading ? (
     <LoadingIndicator />
   ) : (
@@ -222,7 +249,10 @@ const HomeScreen = () => {
       >
         {renderGuestPlaceholder()}
       </ScrollView>
-      <StatusModal visible={visible} message={CONSTANTS.MODAL.SESSION_EXPIRE} />
+      <StatusModal
+        visible={visible}
+        message={t(i18nKey.MODAL.SESSION_EXPIRE)}
+      />
     </>
   );
 };

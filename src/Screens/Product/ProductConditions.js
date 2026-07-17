@@ -15,9 +15,13 @@ import { CONSTANTS } from '../../Config/Constants';
 import { goBack, navigate, replace } from '../../Helpers/Navigation';
 import { useSelector } from 'react-redux';
 import { LoaderModal } from '../../Components/Modals';
+import { i18nKey } from '../../i18n/locales/keys';
+import { useTranslation } from 'react-i18next';
 
 const ProductConditions = ({ navigation }) => {
+  const { t } = useTranslation();
   const { condition } = useSelector(state => state.product.form);
+  const { lng } = useSelector(state => state.auth);
   //console.log('Condition: ', condition);
   const [conditions, setConditions] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
@@ -63,8 +67,17 @@ const ProductConditions = ({ navigation }) => {
         navigate(CONSTANTS.NAV.ADD_PRODUCT, {
           id: selectedCondition.id,
           label: selectedCondition.title_en,
+          label_ar: selectedCondition.title_ar,
         });
       }, 1000);
+    }
+  };
+
+  const setLng = () => {
+    if (lng === 'en') {
+      return false;
+    } else {
+      return true;
     }
   };
 
@@ -79,8 +92,12 @@ const ProductConditions = ({ navigation }) => {
           onPress={() => setSelectedId(item.id)}
         >
           <View style={styles.textContainer}>
-            <Text style={styles.itemTitle}>{item.title_en}</Text>
-            <Text style={styles.itemDescription}>{item.description_en}</Text>
+            <Text style={styles.itemTitle}>
+              {setLng ? item.title_ar : item.title_en}
+            </Text>
+            <Text style={styles.itemDescription}>
+              {setLng ? item.description_ar : item.description_en}
+            </Text>
           </View>
 
           <View style={styles.radioContainer}>
@@ -118,10 +135,7 @@ const ProductConditions = ({ navigation }) => {
       <View style={styles.btnPadding}>
         <Button text={CONSTANTS.CONTINUE} onPress={handleContinue} />
       </View>
-      <LoaderModal
-        visible={visible}
-        message={CONSTANTS.LOADER_MESSAGES.CONDITION}
-      />
+      <LoaderModal visible={visible} message={t(i18nKey.LOADERMSG.CONDITION)} />
     </>
   );
 };
