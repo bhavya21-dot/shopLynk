@@ -30,8 +30,11 @@ import { CONSTANTS } from '../../Config/Constants';
 import { LoaderModal, PickerModal, StatusModal } from '../../Components/Modals';
 import { navigate, replace } from '../../Helpers/Navigation';
 import { validateEmail } from '../../Helpers/Validator';
+import { useTranslation } from 'react-i18next';
+import { i18nKey } from '../../i18n/locales/keys';
 
 const SignUpScreen = () => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { user, isGuest } = useSelector(state => state.auth);
   console.log('User Data in SignUp: ', user);
@@ -240,8 +243,8 @@ const SignUpScreen = () => {
         keyboardShouldPersistTaps="handled"
       >
         <Header
-          title={CONSTANTS.TITLES.SIGN_UP}
-          subtitle={CONSTANTS.SUBTITLES.SIGNUP_SUBTITLE}
+          title={t(i18nKey.HEADER.SIGNUP)}
+          subtitle={t(i18nKey.SUBTITLES.SIGNUPSUBTITLE)}
           backBtn={false}
         />
         <View style={styles.mainContainer}>
@@ -289,10 +292,10 @@ const SignUpScreen = () => {
           </View>
 
           <FormInput
-            label={CONSTANTS.LABELS.NAME}
+            label={t(i18nKey.LABELS.NAME)}
             value={name}
             onChangeText={setName}
-            placeholder={CONSTANTS.FORM_PLACEHOLDERS.NAME}
+            placeholder={t(i18nKey.FORMPLACEHOLDERS.NAME)}
             autoFocus
             onSubmitEditing={() => emailRef.current?.focus()}
             returnKeyType="next"
@@ -301,20 +304,20 @@ const SignUpScreen = () => {
           />
           <FormInput
             ref={emailRef}
-            label={CONSTANTS.LABELS.EMAIL}
+            label={t(i18nKey.LABELS.EMAIL)}
             value={email}
             onChangeText={setEmail}
-            placeholder={CONSTANTS.FORM_PLACEHOLDERS.EMAIL}
+            placeholder={t(i18nKey.FORMPLACEHOLDERS.EMAIL)}
             onSubmitEditing={() => passwordRef.current?.focus()}
             showError={showError && !validateEmail(email.trim())}
             errorStyle={styles.errorBottom}
             emailValid={validateEmail(email.trim())}
           />
           <FormInput
-            label={CONSTANTS.LABELS.GENDER}
+            label={t(i18nKey.LABELS.GENDER)}
             value={gender}
             onChangeText={setGender}
-            placeholder={CONSTANTS.FORM_PLACEHOLDERS.GENDER}
+            placeholder={t(i18nKey.FORMPLACEHOLDERS.GENDER)}
             isDropdown={true}
             dropdownData={genderOptions}
             showError={showError && !gender}
@@ -322,10 +325,10 @@ const SignUpScreen = () => {
           />
           <FormInput
             ref={passwordRef}
-            label={CONSTANTS.PASSWORD}
+            label={t(i18nKey.LABELS.PASSWORD)}
             value={password}
             onChangeText={setPassowrd}
-            placeholder={CONSTANTS.FORM_PLACEHOLDERS.PASSWORD}
+            placeholder={t(i18nKey.FORMPLACEHOLDERS.PASSWORD)}
             isPassword={true}
             passwordVisible={passwordVisible}
             setPasswordVisible={setPasswordVisible}
@@ -356,10 +359,12 @@ const SignUpScreen = () => {
               )}
             </TouchableOpacity>
             <Text style={styles.checkboxLabel}>
-              {CONSTANTS.AGREEMENT}{' '}
-              <Text style={styles.bold}>{CONSTANTS.PRIVACY_POLICY}</Text>{' '}
-              {CONSTANTS.AND}{' '}
-              <Text style={styles.bold}>{CONSTANTS.TERMS_CONDITIONS}</Text>
+              {t(i18nKey.TEXTS.AGREE)}{' '}
+              <Text style={styles.bold}>{t(i18nKey.TEXTS.PRIVACYPOLICY)}</Text>{' '}
+              {t(i18nKey.TEXTS.AND)}{' '}
+              <Text style={styles.bold}>
+                {t(i18nKey.TEXTS.TERMSCONDITIONS)}
+              </Text>
             </Text>
           </View>
           {/* Over 18 checbox */}
@@ -389,14 +394,14 @@ const SignUpScreen = () => {
                 <View style={styles.checkboxEmpty} />
               )}
             </TouchableOpacity>
-            <Text style={styles.checkboxLabel}>{CONSTANTS.OVER_18}</Text>
+            <Text style={styles.checkboxLabel}>{t(i18nKey.TEXTS.OVER18)}</Text>
           </View>
-          <Button text={CONSTANTS.CONTINUE} onPress={handleRegister} />
+          <Button text={t(i18nKey.BUTTONS.CONTINUE)} onPress={handleRegister} />
           <Divider />
           <SocialBtn onPress={handleGoogleSignUp} />
           <LoaderModal
             visible={visible}
-            message={CONSTANTS.LOADER_MESSAGES.SIGNUP}
+            message={t(i18nKey.LOADERMSG.SIGNUP)}
           />
           <PickerModal
             visible={pickerVisible}
@@ -411,8 +416,8 @@ const SignUpScreen = () => {
             message={message}
           />
           <Footer
-            text={CONSTANTS.NO_ACC}
-            type={CONSTANTS.LOGIN}
+            text={t(i18nKey.TEXTS.HAVEACCOUNT)}
+            type={t(i18nKey.BUTTONS.LOGIN)}
             onPress={() => navigate(CONSTANTS.NAV.LOGIN)}
             guestBtn={handleGuest}
           />

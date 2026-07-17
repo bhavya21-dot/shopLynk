@@ -30,15 +30,20 @@ import ImageCropPicker from 'react-native-image-crop-picker';
 import { CONSTANTS } from '../../Config/Constants';
 import { navigate, goBack } from '../../Helpers/Navigation';
 import { validateEmail } from '../../Helpers/Validator';
+import { useTranslation } from 'react-i18next';
+import { i18nKey } from '../../i18n/locales/keys';
 
 const UpdateProfile = ({ route }) => {
+  const { t } = useTranslation();
   const { isEditing } = route.params;
   console.log('Is Editing? ', isEditing);
   const IMAGE_URI = `${VARIABLES.BASE_URL}upload/users/`;
   const dispatch = useDispatch();
   const { user, token } = useSelector(state => state.auth);
-  //console.log('User for update screen: ', user);
-  const [selectedOption, setSelectedOption] = useState('Male');
+  console.log('User for update screen: ', user);
+  const [selectedOption, setSelectedOption] = useState(
+    t(i18nKey.RADIOOPTIONS.MALE),
+  );
   const [name, setName] = useState(user?.name || '');
   const [email, setEmail] = useState(user?.email || '');
   const [phone, setPhone] = useState(user?.contact_number || '');
@@ -49,7 +54,8 @@ const UpdateProfile = ({ route }) => {
   const [profilePhoto, setProfilePhoto] = useState(user?.profile_picture);
   // console.log('Profile Photo: ', profilePhoto);
   // console.log('Redux profile photo object: ', user?.profile_picture);
-  const gender = user?.gender;
+  const gender = selectedOption == t(i18nKey.RADIOOPTIONS.MALE) ? 1 : 0;
+  //console.log('Gender: ', gender);
   const [calendarVisible, setCalendarVisible] = useState(false);
   const [loaderVisible, setLoaderVisible] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
@@ -65,7 +71,14 @@ const UpdateProfile = ({ route }) => {
   const isNewPhone = useMemo(() => {
     return checkPhoneChange ? 1 : 0;
   }, [checkPhoneChange]);
-  console.log('Is New Phone: ', isNewPhone);
+  //console.log('Is New Phone: ', isNewPhone);
+
+  const handleOptionChange = value => {
+    //console.log('Dispatched value: ', value);
+    setSelectedOption(value);
+    dispatch(updateProfile({ gender: gender }));
+  };
+  //console.log('Selected Gender: ', selectedOption);
 
   const openCalendar = () => {
     setCalendarVisible(true);
@@ -135,10 +148,11 @@ const UpdateProfile = ({ route }) => {
         user?.name !== name ||
         user?.email !== email.trim() ||
         user?.contact_number !== phone ||
-        user?.profile_picture !== profilePhoto
+        user?.profile_picture !== profilePhoto ||
+        user?.gender !== gender
       );
     }
-  }, [birthdate, name, email, phone, profilePhoto]);
+  }, [birthdate, name, email, phone, profilePhoto, gender]);
   //console.log('Has the data been changed? ', isDataChanged());
 
   const handleSave = async () => {
@@ -163,6 +177,7 @@ const UpdateProfile = ({ route }) => {
       });
     }
     formData.append('profile_picture', profilePhoto);
+    console.log('Form Data: ', formData);
 
     try {
       setLoaderVisible(true);
@@ -216,7 +231,7 @@ const UpdateProfile = ({ route }) => {
   return (
     <>
       <Header
-        title={CONSTANTS.TITLES.EDIT_PROFILE}
+        title={t(i18nKey.HEADER.EDITPROFILE)}
         styleForBottom={{ marginBottom: 0 }}
         back={handleBack}
       />
@@ -273,25 +288,25 @@ const UpdateProfile = ({ route }) => {
           showsVerticalScrollIndicator={false}
         >
           <FormInput
-            label={CONSTANTS.LABELS.NAME}
+            label={t(i18nKey.LABELS.NAME)}
             value={name}
             onChangeText={setName}
-            placeholder={CONSTANTS.FORM_PLACEHOLDERS.NAME}
+            placeholder={t(i18nKey.FORMPLACEHOLDERS.NAME)}
             showError={showError && !name}
           />
           <FormInput
-            label={CONSTANTS.LABELS.EMAIL}
+            label={t(i18nKey.LABELS.EMAIL)}
             value={email}
             onChangeText={setEmail}
-            placeholder={CONSTANTS.FORM_PLACEHOLDERS.EMAIL}
+            placeholder={i18nKey.FORMPLACEHOLDERS.EMAIL}
             showError={showError && !email.trim()}
             emailValid={validateEmail(email.trim())}
           />
           <FormInput
-            label={CONSTANTS.LABELS.PHONE}
+            label={t(i18nKey.LABELS.PHONE)}
             value={phone}
             onChangeText={setPhone}
-            placeholder={CONSTANTS.FORM_PLACEHOLDERS.PHONE}
+            placeholder={t(i18nKey.FORMPLACEHOLDERS.PHONE)}
             keyboardType={CONSTANTS.KEYBOARD.PHONE}
             showError={showError && !phone}
             isPhone={true}
@@ -299,29 +314,29 @@ const UpdateProfile = ({ route }) => {
             onCountryChange={code => setCode(code)}
           />
           <FormInput
-            label={CONSTANTS.LABELS.DOB}
+            label={t(i18nKey.LABELS.DOB)}
             value={birthdate}
             onChangeText={setBirthdate}
             isCalendar={true}
             onCalendarPress={openCalendar}
-            placeholder={CONSTANTS.FORM_PLACEHOLDERS.DOB}
+            placeholder={t(i18nKey.FORMPLACEHOLDERS.DOB)}
           />
-          <Text style={styles.label}>{CONSTANTS.LABELS.GENDER}</Text>
+          <Text style={styles.label}>{t(i18nKey.LABELS.GENDER)}</Text>
           <RadioButton
-            option1="Male"
-            option2="Female"
+            option1={t(i18nKey.RADIOOPTIONS.MALE)}
+            option2={t(i18nKey.RADIOOPTIONS.FEMALE)}
             selectedOption={selectedOption}
-            setSelectedOption={setSelectedOption}
+            onSelect={handleOptionChange}
           />
           <Button
-            text={CONSTANTS.SAVE}
+            text={t(i18nKey.BUTTONS.SAVE)}
             onPress={handleSave}
             disabled={!isDataChanged}
           />
         </ScrollView>
         <LoaderModal
           visible={loaderVisible}
-          message={CONSTANTS.LOADER_MESSAGES.UPDATE_PROFILE}
+          message={t(i18nKey.LOADERMSG.UPDATE_PROFILE)}
         />
         <PickerModal
           visible={modalVisible}
@@ -402,7 +417,3 @@ const styles = StyleSheet.create({
     marginBottom: METRICS.verticalScale(20),
   },
 });
-
-// uri: selectedImage.path.startsWith('file://')
-//   ? selectedImage.path
-//   : `file://${selectedImage.path}`,

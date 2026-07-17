@@ -12,6 +12,7 @@ const initialState = {
     balance: '',
     birthdate: '',
     profile_picture: null,
+    lng: 'en',
   },
   token: null,
   isGuest: false,
@@ -25,7 +26,7 @@ const authSlice = createSlice({
     ...AuthReducer,
   },
 });
-export const { setAuthData, updateProfile, logout, setGuest } =
+export const { setAuthData, updateProfile, logout, setGuest, setLng } =
   authSlice.actions;
 
 const authReducer = authSlice.reducer;

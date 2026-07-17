@@ -1,14 +1,16 @@
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import React from 'react';
 import { COLORS, METRICS } from '../../Config/AppStyling';
-import { CONSTANTS } from '../../Config/Constants';
+import { useTranslation } from 'react-i18next';
+import { i18nKey } from '../../i18n/locales/keys';
 
 const HomeTitle = ({ titleText, onPress }) => {
+  const { t } = useTranslation();
   return (
     <View style={styles.categoryHeader}>
       <Text style={styles.title}>{titleText}</Text>
       <TouchableOpacity onPress={onPress}>
-        <Text style={styles.viewAll}>{CONSTANTS.VIEW_ALL}</Text>
+        <Text style={styles.viewAll}>{t(i18nKey.TEXTS.VIEWALL)}</Text>
       </TouchableOpacity>
     </View>
   );

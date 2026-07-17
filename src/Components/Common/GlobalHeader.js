@@ -4,6 +4,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import MDIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
+import { useToggleLng } from '../Hooks/useToggleLng';
 
 const GlobalHeader = ({
   title,
@@ -15,8 +16,10 @@ const GlobalHeader = ({
   onSearchPress,
   onFilterPress,
   onGridPress,
+  isLng = false,
   onNotificationPress,
 }) => {
+  const toggleLng = useToggleLng();
   return (
     <View style={styles.headerContainer}>
       <View style={styles.leftRow}>
@@ -69,6 +72,15 @@ const GlobalHeader = ({
             />
           </TouchableOpacity>
         )}
+        {isLng && (
+          <TouchableOpacity style={styles.langBtn} onPress={toggleLng}>
+            <Icon
+              name="language"
+              size={METRICS.moderateScale(24)}
+              color={COLORS.BLACK}
+            />
+          </TouchableOpacity>
+        )}
       </View>
     </View>
   );
@@ -112,5 +124,8 @@ const styles = StyleSheet.create({
   iconPadding: {
     padding: METRICS.moderateScale(6),
     marginLeft: METRICS.scale(10),
+  },
+  langBtn: {
+    padding: METRICS.moderateScale(4),
   },
 });

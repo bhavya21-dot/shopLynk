@@ -1,0 +1,195 @@
+{
+  "header":
+{
+    "product": "Product",
+    "addProduct": "Add Product",
+    "profile": "Profile",
+    "editProfile": "Edit Profile",
+    "categories": "Categories",
+    "deliveryLoc": "Delivery Location",
+    "manageAddress": "Manage Address",
+    "forgotPass": "Forgot Password?",
+    "newPass": "New Password",
+    "verifyCode": "Verification Code",
+    "phoneNumber": "Phone Number",
+    "signUp": "Sign Up",
+    "trending": "What's Trending",
+    "newlyAdded": "Newly Added",
+    "userPost": "Post from Users",
+    "conditions": "Conditions",
+    "subCategory": "Sub Category",
+    "filter": "Filter",
+    "sort": "Sort",
+    "offer": "Offers"
+
+},
+
+"subTitles": 
+{
+    "mail": "Please provide your registered email ID. We will share further steps via email.",
+    "password": "Create New Password",
+    "verify": "Please enter OTP received via SMS on the mobile number you have provided.",
+    "credential": "Enter your credentials to continue",
+    "phoneVerify": "We will send you a verificaton code to verify your phone number",
+    "signUp": "Fill out all the required information to create an account"
+},
+
+"formPlaceholders": 
+{
+  "fullName": "Enter your full name",
+  "house": "Enter your House/Plot No.",
+  "street": "Enter you street name",
+  "landmark": "Enter landmark",
+  "city": "Enter city name",
+  "state": "Enter State/Province/Region",
+  "country": "Enter country name",
+  "zip": "Enter you Postal Code",
+  "name": "Enter your name",
+  "email": "Enter your email ID",
+  "password": "Enter your password",
+  "phone": "Enter your contact number",
+  "dob": "Select your birthdate",
+  "gender": "e.g. Male / Female",
+  "category": "Select a category",
+  "subCategory": "Select a sub-category",
+  "title": "Add Product Title",
+  "description": "Add Product Description",
+  "brand": "e.g. Denim, cotton",
+  "style": "e.g. Western, Indo-Western, traditional",
+  "occasion": "e.g. casual, meetings, weddings",
+  "careInstruction": "e.g. Don't dry clean",
+  "condition": "Select Product Condition",
+  "price": "Set the price of the item",
+  "quantity": "How many items are available?",
+  "offer": "Select the type of offer on this product",
+  "search": "Search Products...",
+  "addCover": "Upload Cover Photo",
+  "addPhoto": "Add Photo"
+},
+
+"labels":{  
+  "password": "Password",
+  "fullName": "Full Name",
+  "house": "House /Building No.",
+  "street": "Street Name",
+  "landmark": "Landmark",
+  "city": "City",
+  "state": "State/Province/Region",
+  "country": "Country",
+  "zip": "Zip Code(Postal Code)",
+  "name": "Name",
+  "email": "Email ID",
+  "phone": "Phone Number",
+  "dob": "Date Of Birth",
+  "gender": "Gender",
+  "category": "Category",
+  "subCategory": "Sub Category",
+  "title": "Title",
+  "description": "Description",
+  "brand": "Brand",
+  "style": "Style",
+  "occassion": "Occassion",
+  "careInstruction": "Care Instructions",
+  "condition": "Condition",
+  "cover": "Cover Photo",
+  "photo": "Photo",
+  "sellMethod": "Selling Method",
+  "price": "Price",
+  "prodType": "Product Type",
+  "for": "For",
+  "color": "Color",
+  "size": "Size",
+  "offer": "Offer",
+  "quantity": "Available Quantity",
+  "summary": "Summary",
+  "prodPrice": "Product Price",
+  "offerPrice": "Offer Price",
+  "platformFee": "Platform Fee",
+  "shippingFee": "Shipping Fee",
+  "tax": "Tax"
+
+},
+
+"loaderMsg": 
+{
+  "login": "Logging you in...",
+  "logout": "Logging you out...",
+  "signup": "Securing your details...",
+  "sendOtp": "Sending secure code via SMS...",
+  "verifyOtp": "Verifying Code...",
+  "resendOtp": "Resending the code...",
+  "updateProfile": "Updating your profile...",
+  "editAddress": "Updating your address",
+  "addAddress": "Locating delivery zone",
+  "addProduct": "Adding product to the store...",
+  "delete": "Permanently deleting your account...",
+  "email": "Checking your email...",
+  "password": "Setting up your new password...",
+  "categories": "Selecting your category...",
+  "subCategories": "Selecting your sub-category...",
+  "offer": "Applying your selected offer...",
+  "condition": "Updating product condition..."
+},
+
+"modal":
+{
+  "profile": "Your profile has been updated",
+  "editAddress": "Your address has been updated",
+  "addProduct": "Your product has been listed sucessfully. Please wait for Admin approval.",
+  "sessionExpire": "Your session has been expired, please log in again."
+},
+
+"alerts":
+{
+  "delete": "Delete Account",
+  "logout": "Logout",
+  "error": "Error",
+  "loginError": "Login Failed",
+  "submitFailed": "Submission Failed"
+},
+"texts":
+{
+  "agree": "I agree with",
+  "age": "Are you over 18?",
+  "terms": "Terms and Conditions",
+  "privacyPolicy": "Privacy Policy",
+  "remember": "Remember Me",
+  "continueGuest": "Continue as Guest",
+  "noAccount": "Don't have an account?",
+  "haveAccount": "Already have an account?",
+  "forgotPass": "Forgot Password?",
+  "and": "and",
+  "or": "OR",
+  "deliverAt": "Deliver At",
+  "viewAll": "View All"
+},
+
+"buttons":
+{
+  "login": "Login",
+  "signUp": "SignUp",
+  "continue": "Continue",
+  "submit": "Submit",
+  "save": "Save",
+  "select": "Select",
+  "cancel": "Cancel",
+  "back":"Back",
+  "logout": "Logout",
+  "deleteAcc": "Delete Account"
+},
+
+"radioOptions": 
+{
+  "male": "Male",
+  "men": "Men",
+  "female": "Female",
+  "women": "Women",
+  "uni": "Unisex",
+  "genuine": "Genuine",
+  "copy": "Copy",
+  "buy": "Buy Now",
+  "auction": "Auction",
+  "active": "Active",
+  "sold": "Sold"
+  }
+}

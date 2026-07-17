@@ -20,6 +20,7 @@ import {
   Button,
   GradientIcon,
   LoadingIndicator,
+  GlobalHeader,
 } from '../../Components/Common';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { VARIABLES } from '../../Config/Variables';
@@ -28,6 +29,8 @@ import { app_icons } from '../../Config/Icons';
 import { CONSTANTS } from '../../Config/Constants';
 import { navigate, replace } from '../../Helpers/Navigation';
 import { LoaderModal } from '../../Components/Modals';
+import { useTranslation } from 'react-i18next';
+import { i18nKey } from '../../i18n/locales/keys';
 
 const PROFILE_ACTIONS = [
   {
@@ -61,6 +64,7 @@ const PROFILE_ACTIONS = [
 ];
 
 const ProfileScreen = () => {
+  const { t } = useTranslation();
   const IMAGE_URI = `${VARIABLES.BASE_URL}upload/users/`;
   const isGuest = useSelector(state => state.auth.isGuest);
   const dispatch = useDispatch();
@@ -113,7 +117,7 @@ const ProfileScreen = () => {
         text: 'Logout',
         style: 'destructive',
         onPress: async () => {
-          setMessage(CONSTANTS.LOADER_MESSAGES.LOGOUT);
+          setMessage(t(i18nKey.LOADERMSG.LOGOUT));
           setLoaderVisible(true);
           await StoreToken.removeToken(token);
           dispatch(logout());
@@ -134,7 +138,7 @@ const ProfileScreen = () => {
           text: 'Delete',
           style: 'destructive',
           onPress: async () => {
-            setMessage(CONSTANTS.LOADER_MESSAGES.DELETE);
+            setMessage(t(i18nKey.LOADERMSG.DELETE));
             setLoaderVisible(true);
             try {
               const result = await apiService.deleteUser(token);
@@ -272,8 +276,13 @@ const ProfileScreen = () => {
                 </TouchableOpacity>
               ))}
             </View>
-            {user && <Button text={CONSTANTS.LOGOUT} onPress={handleLogout} />}
-            <Button text={CONSTANTS.DELETE_ACC} onPress={handleDelete} />
+            {user && (
+              <Button text={t(i18nKey.BUTTONS.LOGOUT)} onPress={handleLogout} />
+            )}
+            <Button
+              text={t(i18nKey.BUTTONS.DELETEACC)}
+              onPress={handleDelete}
+            />
           </View>
         </>
       );
@@ -293,16 +302,12 @@ const ProfileScreen = () => {
           contentContainerStyle={styles.container}
           bounces={!isGuest}
         >
-          <View style={styles.header}>
-            <Text style={styles.title}>{CONSTANTS.TITLES.PROFILE}</Text>
-            <Icon
-              name="grid"
-              size={METRICS.moderateScale(22)}
-              color={COLORS.BLACK}
-              style={styles.grid}
-            />
-            <LoaderModal visible={loaderVisible} message={message} />
-          </View>
+          <GlobalHeader
+            title={t(i18nKey.HEADER.PROFILE)}
+            isGrid={true}
+            isLng={true}
+          />
+          <LoaderModal visible={loaderVisible} message={message} />
           {renderContent()}
         </ScrollView>
       )}

@@ -3,6 +3,8 @@ import React from 'react';
 import { METRICS, COLORS } from '../../Config/AppStyling';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { CONSTANTS } from '../../Config/Constants';
+import { useTranslation } from 'react-i18next';
+import { i18nKey } from '../../i18n/locales/keys';
 
 const ProductImageGrid = ({
   cover,
@@ -12,9 +14,10 @@ const ProductImageGrid = ({
   onRemoveCover,
   onRemovePhoto,
 }) => {
+  const { t } = useTranslation();
   return (
     <View style={styles.container}>
-      <Text style={styles.label}>{CONSTANTS.COVER_PHOTO}</Text>
+      <Text style={styles.label}>{t(i18nKey.LABELS.COVER)}</Text>
 
       {cover ? (
         <View style={styles.coverContainer}>
@@ -45,12 +48,14 @@ const ProductImageGrid = ({
             size={METRICS.moderateScale(32)}
             color={COLORS.GRAY_900}
           />
-          <Text style={styles.uploadText}>{CONSTANTS.UPLOAD_COVER}</Text>
+          <Text style={styles.uploadText}>
+            {t(i18nKey.FORMPLACEHOLDERS.UPLOADCOVER)}
+          </Text>
         </TouchableOpacity>
       )}
 
       <Text style={[styles.sectionLabel, styles.spaceVertical]}>
-        {CONSTANTS.PHOTO}
+        {t(i18nKey.LABELS.PHOTO)}
       </Text>
 
       <View style={styles.gridContainer}>
@@ -82,7 +87,9 @@ const ProductImageGrid = ({
               size={METRICS.moderateScale(26)}
               color={COLORS.TITLE}
             />
-            <Text style={styles.addText}>{CONSTANTS.ADD_PHOTO}</Text>
+            <Text style={styles.addText}>
+              {t(i18nKey.FORMPLACEHOLDERS.ADDPHOTO)}
+            </Text>
           </TouchableOpacity>
         )}
       </View>

@@ -1,9 +1,11 @@
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import React, { memo } from 'react';
 import { COLORS, METRICS } from '../../Config/AppStyling';
-import { CONSTANTS } from '../../Config/Constants';
+import { useTranslation } from 'react-i18next';
+import { i18nKey } from '../../i18n/locales/keys';
 
 const Footer = ({ text, type, onPress, guestBtn }) => {
+  const { t } = useTranslation();
   return (
     <View style={styles.footer}>
       <View style={styles.footerRow}>
@@ -13,7 +15,7 @@ const Footer = ({ text, type, onPress, guestBtn }) => {
         </TouchableOpacity>
       </View>
       <TouchableOpacity style={styles.guestBtn} onPress={guestBtn}>
-        <Text style={styles.guestText}>{CONSTANTS.GUEST}</Text>
+        <Text style={styles.guestText}>{t(i18nKey.TEXTS.GUEST)}</Text>
       </TouchableOpacity>
     </View>
   );

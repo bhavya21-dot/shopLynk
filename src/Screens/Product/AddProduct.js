@@ -31,11 +31,14 @@ import { COLORS, METRICS } from '../../Config/AppStyling';
 import { PickerModal, LoaderModal, StatusModal } from '../../Components/Modals';
 import { CONSTANTS } from '../../Config/Constants';
 import { goBack, popToTop, navigate } from '../../Helpers/Navigation';
+import { useTranslation } from 'react-i18next';
+import { i18nKey } from '../../i18n/locales/keys';
 
 let persistedScroll = 0;
 
 const AddProduct = ({ route }) => {
   console.log('Add product rendering...');
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const productForm = useSelector(state => state.product.form);
   //console.log('Add Product Form: ', productForm);
@@ -54,7 +57,6 @@ const AddProduct = ({ route }) => {
   // ---------- Auto Scroll Refs ----------
   const scrollRef = useRef(null);
   const scrollY = useRef(0);
-  const savedScroll = useRef(0);
   const isFocused = useRef(false);
 
   // ---------- Form States ---------
@@ -480,7 +482,7 @@ const AddProduct = ({ route }) => {
   return (
     <>
       <Header
-        title={CONSTANTS.TITLES.ADD_PRODUCT}
+        title={t(i18nKey.HEADER.ADDPRODUCT)}
         styleForBottom={{ marginBottom: 0 }}
         back={handleBack}
       />
@@ -501,15 +503,15 @@ const AddProduct = ({ route }) => {
             contentContainerStyle={styles.scroll}
           >
             <FormSelector
-              label={CONSTANTS.LABELS.CATEGORY}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.CATEGORY}
+              label={t(i18nKey.LABELS.CATEGORY)}
+              placeholder={t(i18nKey.FORMPLACEHOLDERS.CATEGORY)}
               onPress={handleNav}
               value={selectedCategory ? selectedCategory.name : null}
               showError={showError && !productForm.selectedCategory}
             />
             <FormSelector
-              label={CONSTANTS.LABELS.SUB_CAT}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.SUB_CAT}
+              label={t(i18nKey.LABELS.SUB_CAT)}
+              placeholder={t(i18nKey.FORMPLACEHOLDERS.SUB_CAT)}
               onPress={handleSubNav}
               value={selectedSubCat ? selectedSubCat.name : null}
               showError={showError && !productForm.selectedSubCategory}
@@ -517,8 +519,8 @@ const AddProduct = ({ route }) => {
             <FormInput
               value={productForm.title}
               onChangeText={updateField('title')}
-              label={CONSTANTS.LABELS.TITLE}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.TITLE}
+              label={t(i18nKey.LABELS.TITLE)}
+              placeholder={t(i18nKey.FORMPLACEHOLDERS.TITLE)}
               onSubmitEditing={() => descriptionRef.current?.focus()}
               returnKeyType="next"
               showError={showError && !productForm.title}
@@ -527,8 +529,8 @@ const AddProduct = ({ route }) => {
               ref={descriptionRef}
               value={productForm.description}
               onChangeText={updateField('description')}
-              label={CONSTANTS.LABELS.DESCRIPTION}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.DESCRIPTION}
+              label={t(i18nKey.LABELS.DESCRIPTION)}
+              placeholder={t(i18nKey.FORMPLACEHOLDERS.DESCRIPTION)}
               multiline={true}
               onSubmitEditing={() => brandRef.current?.focus()}
               returnKeyType="next"
@@ -536,8 +538,8 @@ const AddProduct = ({ route }) => {
             />
             <FormInput
               ref={brandRef}
-              label={CONSTANTS.LABELS.BRAND}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.BRAND}
+              label={t(i18nKey.LABELS.BRAND)}
+              placeholder={t(i18nKey.FORMPLACEHOLDERS.BRAND)}
               value={productForm.brand}
               onChangeText={updateField('brand')}
               onSubmitEditing={() => styleRef.current?.focus()}
@@ -546,8 +548,8 @@ const AddProduct = ({ route }) => {
             />
             <FormInput
               ref={styleRef}
-              label={CONSTANTS.LABELS.STYLE}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.STYLE}
+              label={t(i18nKey.LABELS.STYLE)}
+              placeholder={t(i18nKey.FORMPLACEHOLDERS.STYLE)}
               value={productForm.style}
               onChangeText={updateField('style')}
               onSubmitEditing={() => occassionRef.current?.focus()}
@@ -556,8 +558,8 @@ const AddProduct = ({ route }) => {
             />
             <FormInput
               ref={occassionRef}
-              label={CONSTANTS.LABELS.OCCASSION}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.OCCASSION}
+              label={t(i18nKey.LABELS.OCCASSION)}
+              placeholder={t(i18nKey.FORMPLACEHOLDERS.OCCASSION)}
               value={productForm.occasion}
               onChangeText={updateField('occasion')}
               onSubmitEditing={() => instructionRef.current?.focus()}
@@ -565,16 +567,16 @@ const AddProduct = ({ route }) => {
             />
             <FormInput
               ref={instructionRef}
-              label={CONSTANTS.LABELS.CARE_INSTRUCT}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.CARE_INSTRUCT}
+              label={t(i18nKey.LABELS.CARE_INSTRUCT)}
+              placeholder={t(i18nKey.LABELS.CARE_INSTRUCT)}
               value={productForm.careInstructions}
               onChangeText={updateField('careInstructions')}
               multiline={true}
               onSubmitEditing={() => Keyboard.dismiss()}
             />
             <FormSelector
-              label={CONSTANTS.LABELS.CONDITION}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.CONDITION}
+              label={t(i18nKey.LABELS.CONDITION)}
+              placeholder={t(i18nKey.FORMPLACEHOLDERS.CONDITION)}
               onPress={() => navigate(CONSTANTS.NAV.PRODUCT_CONDITION)}
               value={condition.label}
             />
@@ -589,16 +591,16 @@ const AddProduct = ({ route }) => {
             />
 
             <RadioButton
-              label={CONSTANTS.LABELS.SELL_METHOD}
+              label={t(i18nKey.LABELS.SELL_METHOD)}
               selectedOption={sellMethod}
               onSelect={handleSellMethodChange}
-              option1={CONSTANTS.RADIO_OPTIONS.BUY}
-              option2={CONSTANTS.RADIO_OPTIONS.AUCTION}
+              option1={t(i18nKey.RADIOOPTIONS.BUY)}
+              option2={t(i18nKey.RADIOOPTIONS.AUCTION)}
             />
 
             <FormInput
-              label={CONSTANTS.LABELS.PRICE}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.PRICE}
+              label={t(i18nKey.LABELS.PRICE)}
+              placeholder={t(i18nKey.FORMPLACEHOLDERS.PRICE)}
               value={productForm.price}
               onChangeText={updateField('price')}
               keyboardType={CONSTANTS.KEYBOARD.NUMBER}
@@ -606,45 +608,45 @@ const AddProduct = ({ route }) => {
             />
 
             <RadioButton
-              label={CONSTANTS.LABELS.PROD_TYPE}
-              option1={CONSTANTS.RADIO_OPTIONS.GENUINE}
-              option2={CONSTANTS.RADIO_OPTIONS.COPY}
+              label={t(i18nKey.LABELS.PROD_TYPE)}
+              option1={t(i18nKey.RADIOOPTIONS.GENUINE)}
+              option2={t(i18nKey.RADIOOPTIONS.COPY)}
               selectedOption={productType}
               onSelect={handleProductType}
             />
 
             <RadioButton
-              label={CONSTANTS.LABELS.FOR}
-              option1={CONSTANTS.RADIO_OPTIONS.MEN}
-              option2={CONSTANTS.RADIO_OPTIONS.WOMEN}
-              option3={CONSTANTS.RADIO_OPTIONS.UNI}
+              label={t(i18nKey.LABELS.FOR)}
+              option1={t(i18nKey.RADIOOPTIONS.MEN)}
+              option2={t(i18nKey.RADIOOPTIONS.WOMEN)}
+              option3={t(i18nKey.RADIOOPTIONS.UNI)}
               selectedOption={gender}
               onSelect={handleGenderChange}
             />
 
-            <Text style={styles.label}>{CONSTANTS.LABELS.COLOR}</Text>
+            <Text style={styles.label}>{t(i18nKey.LABELS.COLOR)}</Text>
             <ColorGrid
               selectedColorId={productForm.color}
               onSelectColor={updateField('color')}
               colors={colors}
             />
-            <Text style={styles.label}>{CONSTANTS.LABELS.SIZE}</Text>
+            <Text style={styles.label}>{t(i18nKey.LABELS.SIZE)}</Text>
             <SizeSelector
               onSizeChange={size => dispatch(updateForm({ size: size }))}
               selectedSize={chosenSize}
             />
 
             <FormInput
-              label={CONSTANTS.LABELS.QUANTITY}
+              label={t(i18nKey.LABELS.QUANTITY)}
               value={productForm.quantity}
               onChangeText={updateField('quantity')}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.QUANTITY}
+              placeholder={t(i18nKey.FORMPLACEHOLDERS.QUANTITY)}
               showError={showError && !productForm.quantity}
             />
 
             <FormSelector
-              label={CONSTANTS.LABELS.OFFER}
-              placeholder={CONSTANTS.FORM_PLACEHOLDERS.OFFER}
+              label={t(i18nKey.LABELS.OFFER)}
+              placeholder={t(i18nKey.FORMPLACEHOLDERS.OFFER)}
               value={offer.label || null}
               onPress={() => navigate(CONSTANTS.NAV.PRODUCT_OFFERS)}
             />
@@ -698,11 +700,11 @@ const AddProduct = ({ route }) => {
               );
             })}
             <View style={styles.top}>
-              <Text style={styles.label}>{CONSTANTS.LABELS.SUMMARY}</Text>
+              <Text style={styles.label}>{t(i18nKey.LABELS.SUMMARY)}</Text>
 
               <View style={styles.summaryRow}>
                 <Text style={styles.summaryText}>
-                  {CONSTANTS.LABELS.PROD_PRICE}
+                  {t(i18nKey.LABELS.PROD_PRICE)}
                 </Text>
                 <Text style={styles.summaryText}>
                   {productForm.price || '22'}
@@ -711,23 +713,23 @@ const AddProduct = ({ route }) => {
               <View style={styles.summaryRow}>
                 <Text style={styles.summaryText}>{offer.label || 'Offer'}</Text>
                 <Text style={styles.summaryText}>
-                  {CONSTANTS.LABELS.OFFER_PRICE}
+                  {t(i18nKey.LABELS.OFFER_PRICE)}
                 </Text>
               </View>
               <View style={styles.summaryRow}>
                 <Text style={styles.summaryText}>
-                  {CONSTANTS.LABELS.PLATFORM_FEE}
+                  {t(i18nKey.LABELS.PLATFORM_FEE)}
                 </Text>
                 <Text style={styles.summaryText}>5.5</Text>
               </View>
               <View style={styles.summaryRow}>
                 <Text style={styles.summaryText}>
-                  {CONSTANTS.LABELS.SHIPPING_FEE}
+                  {t(i18nKey.LABELS.SHIPPING_FEE)}
                 </Text>
                 <Text style={styles.summaryText}>5</Text>
               </View>
               <View style={styles.summaryRow}>
-                <Text style={styles.summaryText}>{CONSTANTS.LABELS.TAX}</Text>
+                <Text style={styles.summaryText}>{t(i18nKey.LABELS.TAX)}</Text>
                 <Text style={styles.summaryText}>5.6</Text>
               </View>
             </View>
@@ -740,7 +742,7 @@ const AddProduct = ({ route }) => {
           />
           <LoaderModal
             visible={loader}
-            message={CONSTANTS.LOADER_MESSAGES.ADD_PRODUCT}
+            message={t(i18nKey.LOADERMSG.ADD_PRODUCT)}
           />
           <StatusModal
             visible={statusVisible}
@@ -748,9 +750,8 @@ const AddProduct = ({ route }) => {
             isError={error}
           />
           <Button
-            text={CONSTANTS.SUBMIT}
+            text={t(i18nKey.BUTTONS.SUBMIT)}
             style={styles.submitBtn}
-            height={styles.height}
             onPress={handleSubmit}
           />
         </KeyboardAvoidingView>
@@ -838,9 +839,6 @@ const styles = StyleSheet.create({
     borderRadius: 0,
     marginBottom: METRICS.verticalScale(-40),
     marginHorizontal: METRICS.scale(0),
-  },
-  height: {
-    height: METRICS.verticalScale(0),
   },
   top: {
     marginTop: METRICS.verticalScale(8),

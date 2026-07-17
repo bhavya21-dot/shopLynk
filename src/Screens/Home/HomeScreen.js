@@ -25,11 +25,15 @@ import { VARIABLES } from '../../Config/Variables';
 import { CONSTANTS } from '../../Config/Constants';
 import { navigate, replace } from '../../Helpers/Navigation';
 import { StatusModal } from '../../Components/Modals';
+import { useTranslation } from 'react-i18next';
+import { i18nKey } from '../../i18n/locales/keys';
 
 const HomeScreen = () => {
   const isGuest = useSelector(state => state.auth.isGuest);
   //console.log('isGuest on Home: ', isGuest);
   const dispatch = useDispatch();
+  const { t } = useTranslation();
+  console.log('Value of t: ', t(i18nKey.HEADER.CATEGORIES));
   const { token } = useSelector(state => state.auth);
   console.log('Token in Home Screen: ', token);
   const [trendingProducts, setTrendingProducts] = useState([]);
@@ -150,7 +154,7 @@ const HomeScreen = () => {
       return (
         <>
           <HomeTitle
-            titleText={CONSTANTS.TITLES.CATEGORIES}
+            titleText={t(i18nKey.HEADER.CATEGORIES)}
             onPress={() => navigate(CONSTANTS.NAV.CATEGORIES)}
           />
           <View style={styles.listWrapper}>
@@ -163,7 +167,7 @@ const HomeScreen = () => {
               contentContainerStyle={styles.contentContainerStyle}
             />
           </View>
-          <HomeTitle titleText={CONSTANTS.TITLES.TRENDING} />
+          <HomeTitle titleText={t(i18nKey.HEADER.TRENDING)} />
           <View style={styles.listWrapper}>
             <FlatList
               data={trendingProducts}
@@ -174,7 +178,7 @@ const HomeScreen = () => {
             />
           </View>
 
-          <HomeTitle titleText={CONSTANTS.TITLES.NEWLY_ADDED} />
+          <HomeTitle titleText={t(i18nKey.HEADER.NEWLYADDED)} />
           <FlatList
             data={newlyAdded}
             keyExtractor={item => item.id}
@@ -183,7 +187,7 @@ const HomeScreen = () => {
             renderItem={renderNewlyAdded}
           />
 
-          <HomeTitle titleText={CONSTANTS.TITLES.USER_POST} />
+          <HomeTitle titleText={t(i18nKey.HEADER.USERPOST)} />
           <FlatList
             data={userPost}
             keyExtractor={item => item.id}

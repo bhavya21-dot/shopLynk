@@ -1,14 +1,16 @@
 import { StyleSheet, Text, View } from 'react-native';
 import React, { memo } from 'react';
 import { COLORS, METRICS } from '../../Config/AppStyling';
-import { CONSTANTS } from '../../Config/Constants';
+import { useTranslation } from 'react-i18next';
+import { i18nKey } from '../../i18n/locales/keys';
 
 const Divider = () => {
+  const { t } = useTranslation();
   // TODO: Add Linear Gradient to lines, fading at the end
   return (
     <View style={styles.dividerContainer}>
       <View style={styles.dividerLine} />
-      <Text style={styles.dividerText}>{CONSTANTS.OR}</Text>
+      <Text style={styles.dividerText}>{t(i18nKey.TEXTS.OR)}</Text>
       <View style={styles.dividerLine} />
     </View>
   );

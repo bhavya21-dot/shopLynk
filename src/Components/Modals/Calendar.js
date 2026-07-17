@@ -12,11 +12,14 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import { todayDate } from '../../Helpers/DateTimeFormat';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
+import { useTranslation } from 'react-i18next';
+import { i18nKey } from '../../i18n/locales/keys';
 
 const currentYear = new Date().getFullYear();
 const years = Array.from({ length: 50 }, (_, i) => currentYear - i);
 
 export const CalendarComp = ({ visible, onClose, onSelect }) => {
+  const { t } = useTranslation();
   const today = todayDate();
   console.log('Today Date: ', today);
   const [selectedDate, setSelectedDate] = useState(today);
@@ -98,7 +101,7 @@ export const CalendarComp = ({ visible, onClose, onSelect }) => {
                 style={styles.closeYearBtn}
                 onPress={() => setShowYearPicker(false)}
               >
-                <Text style={styles.cancelText}>{CONSTANTS.BACK}</Text>
+                <Text style={styles.cancelText}>{t(i18nKey.BUTTONS.BACK)}</Text>
               </TouchableOpacity>
             </View>
           ) : (
@@ -134,13 +137,17 @@ export const CalendarComp = ({ visible, onClose, onSelect }) => {
               />
               <View style={styles.buttonRow}>
                 <TouchableOpacity style={styles.cancelBtn} onPress={onClose}>
-                  <Text style={styles.cancelText}>{CONSTANTS.CANCEL}</Text>
+                  <Text style={styles.cancelText}>
+                    {t(i18nKey.BUTTONS.CANCEL)}
+                  </Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={styles.selectBtn}
                   onPress={handleSelect}
                 >
-                  <Text style={styles.selectText}>{CONSTANTS.SELECT}</Text>
+                  <Text style={styles.selectText}>
+                    {t(i18nKey.BUTTONS.SELECT)}
+                  </Text>
                 </TouchableOpacity>
               </View>
             </>

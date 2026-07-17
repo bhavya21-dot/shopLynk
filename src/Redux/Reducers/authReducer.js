@@ -8,6 +8,7 @@ const initialState = {
     balance: '',
     dob: '',
     profile_picture: null,
+    lng: 'en',
   },
   token: null,
   isGuest: false,
@@ -44,6 +45,9 @@ const authReducer = {
     (state.isGuest = !state.isGuest),
       (state.user = initialState.user),
       (state.token = null);
+  },
+  setLng: (state, action) => {
+    state.lng = action.payload;
   },
 };
 

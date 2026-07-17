@@ -24,8 +24,11 @@ import { app_icons } from '../../Config/Icons';
 import { setGuest } from '../../Redux/Slices/authSlice';
 import { CONSTANTS } from '../../Config/Constants';
 import { navigate, replace } from '../../Helpers/Navigation';
+import { useTranslation } from 'react-i18next';
+import { i18nKey } from '../../i18n/locales/keys';
 
 const Product = () => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { token, isGuest } = useSelector(state => state.auth);
   const [products, setProducts] = useState([]);
@@ -77,7 +80,7 @@ const Product = () => {
   return (
     <View style={styles.screenWrapper}>
       <GlobalHeader
-        title={CONSTANTS.TITLES.PRODUCT}
+        title={t(i18nKey.HEADER.PRODUCT)}
         isSearch={true}
         isGrid={true}
       />

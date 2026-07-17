@@ -24,11 +24,14 @@ import { setAuthData, setGuest } from '../../Redux/Slices/authSlice';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { navigate, replace } from '../../Helpers/Navigation';
+import { useTranslation } from 'react-i18next';
+import { i18nKey } from '../../i18n/locales/keys';
 
 const LoginScreen = () => {
   const isGuest = useSelector(state => state.auth.isGuest);
   //console.log('isGuest: ', isGuest);
   const dispatch = useDispatch();
+  const { t } = useTranslation();
   const [email, setEmial] = useState('');
   const [password, setPassword] = useState('');
   const [passwordVisible, setPasswordVisible] = useState(false);
@@ -129,13 +132,13 @@ const LoginScreen = () => {
           style={styles.logo}
         />
         <Text style={styles.subtitle}>
-          {CONSTANTS.SUBTITLES.CREDENTIAL_SUBTITLE}
+          {t(i18nKey.SUBTITLES.CREDENTIALSUBTITLE)}
         </Text>
         <View style={styles.inputContainer}>
           <FormInput
-            label={CONSTANTS.LABELS.EMAIL}
+            label={t(i18nKey.LABELS.EMAIL)}
             iconName="email-outline"
-            placeholder={CONSTANTS.FORM_PLACEHOLDERS.EMAIL}
+            placeholder={t(i18nKey.FORMPLACEHOLDERS.EMAIL)}
             value={email}
             onChangeText={setEmial}
             autoFocus={true}
@@ -148,13 +151,13 @@ const LoginScreen = () => {
           <FormInput
             iconName="lock-outline"
             ref={passwordRef}
-            label={CONSTANTS.PASSWORD}
+            label={t(i18nKey.LABELS.PASSWORD)}
             value={password}
             onChangeText={setPassword}
             isPassword={true}
             passwordVisible={passwordVisible}
             setPasswordVisible={setPasswordVisible}
-            placeholder={CONSTANTS.FORM_PLACEHOLDERS.PASSWORD}
+            placeholder={t(i18nKey.FORMPLACEHOLDERS.PASSWORD)}
             onSubmitEditing={() => Keyboard.dismiss()}
             showError={showError && !isFormValid()}
           />
@@ -184,18 +187,18 @@ const LoginScreen = () => {
                 ]}
               />
             )}
-            <Text style={styles.checkboxLabel}>{CONSTANTS.REMEMBER}</Text>
+            <Text style={styles.checkboxLabel}>
+              {t(i18nKey.TEXTS.REMEMBERME)}
+            </Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => navigate(CONSTANTS.NAV.FORGOT_PASS)}
             activeOpacity={0.8}
           >
-            <Text style={styles.forgotText}>
-              {CONSTANTS.TITLES.FORGOT_PASSWORD}
-            </Text>
+            <Text style={styles.forgotText}>{t(i18nKey.TEXTS.FORGOTPASS)}</Text>
           </TouchableOpacity>
         </View>
-        <Button text={CONSTANTS.LOGIN} onPress={handleLogin} />
+        <Button text={t(i18nKey.BUTTONS.LOGIN)} onPress={handleLogin} />
         <Divider />
         <View style={styles.socialContainer}>
           <TouchableOpacity style={styles.socialBtn} onPress={handleGoogle}>
@@ -206,13 +209,10 @@ const LoginScreen = () => {
             />
           </TouchableOpacity>
         </View>
-        <LoaderModal
-          visible={visible}
-          message={CONSTANTS.LOADER_MESSAGES.LOGIN}
-        />
+        <LoaderModal visible={visible} message={t(i18nKey.LOADERMSG.LOGIN)} />
         <Footer
-          text={CONSTANTS.NO_ACC}
-          type={CONSTANTS.SIGNUP}
+          text={t(i18nKey.TEXTS.NOACCOUNT)}
+          type={t(i18nKey.BUTTONS.SIGNUP)}
           onPress={() => navigate(CONSTANTS.NAV.SIGNUP)}
           guestBtn={handleGuest}
         />

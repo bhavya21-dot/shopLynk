@@ -7,6 +7,8 @@ import { useSelector } from 'react-redux';
 import { NoAddressModal } from '../Modals';
 import { METRICS, COLORS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
+import { t } from 'i18next';
+import { i18nKey } from '../../i18n/locales/keys';
 
 const HomeHeader = ({ isGuest }) => {
   const navigation = useNavigation();
@@ -59,7 +61,7 @@ const HomeHeader = ({ isGuest }) => {
           </View>
         ) : (
           <View style={styles.addressContainer}>
-            <Text style={styles.deliverText}>{CONSTANTS.DELIVER_AT}</Text>
+            <Text style={styles.deliverText}>{t(i18nKey.TEXTS.DELIVERAT)}</Text>
             <TouchableOpacity
               style={styles.addressArrow}
               activeOpacity={0.8}

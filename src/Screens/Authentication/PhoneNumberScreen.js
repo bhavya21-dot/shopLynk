@@ -9,6 +9,7 @@ import { CONSTANTS } from '../../Config/Constants';
 import { LoaderModal } from '../../Components/Modals';
 import { useSelector, useDispatch } from 'react-redux';
 import { setAuthData } from '../../Redux/Slices/authSlice';
+import { validatePhone } from '../../Helpers/Validator';
 
 const PhoneNumberScreen = ({ route }) => {
   const dispatch = useDispatch();
@@ -25,6 +26,7 @@ const PhoneNumberScreen = ({ route }) => {
   const handlePress = async () => {
     if (!contactNumber) {
       setShowError(true);
+      return;
     }
     if (!userToken) {
       Alert.alert(

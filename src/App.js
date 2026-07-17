@@ -1,3 +1,4 @@
+import './i18n';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Routes from './Routes';
 import { Provider } from 'react-redux';

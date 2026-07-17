@@ -2,8 +2,16 @@ import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import React, { memo } from 'react';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { COLORS, METRICS } from '../../Config/AppStyling';
+import { toggleLng } from '../../Helpers/toggleLng';
 
-const Header = ({ title, subtitle, back, styleForBottom, backBtn = true }) => {
+const Header = ({
+  title,
+  subtitle,
+  back,
+  styleForBottom,
+  backBtn = true,
+  isLng = false,
+}) => {
   return (
     <>
       <View style={styles.header}>
@@ -17,6 +25,15 @@ const Header = ({ title, subtitle, back, styleForBottom, backBtn = true }) => {
           </TouchableOpacity>
         )}
         <Text style={styles.title}>{title}</Text>
+        {isLng && (
+          <TouchableOpacity style={styles.langBtn} onPress={toggleLng}>
+            <Icon
+              name="language"
+              size={METRICS.moderateScale(24)}
+              color={COLORS.BLACK}
+            />
+          </TouchableOpacity>
+        )}
       </View>
       <View style={styles.subtitleContainer}>
         <Text style={[styles.subtitle, styleForBottom]}>{subtitle}</Text>
