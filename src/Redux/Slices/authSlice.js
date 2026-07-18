@@ -26,8 +26,16 @@ const authSlice = createSlice({
     ...AuthReducer,
   },
 });
-export const { setAuthData, updateProfile, logout, setGuest, setLng } =
-  authSlice.actions;
+export const {
+  setAuthData,
+  updateProfile,
+  logout,
+  setGuest,
+  setLng,
+  loginRequest,
+  loginSuccess,
+  loginFailed,
+} = authSlice.actions;
 
 const authReducer = authSlice.reducer;
 export default authReducer;

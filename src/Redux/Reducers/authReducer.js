@@ -13,9 +13,26 @@ const initialState = {
   token: null,
   isGuest: false,
   error: null,
+  loginApiRes: { status: 'NULL', response: null },
 };
 
 const authReducer = {
+  loginRequest: state => {
+    state.loginApiRes = { status: 'NULL', response: null };
+  },
+  loginSuccess: (state, action) => {
+    state.loginApiRes = { status: 'SUCCESS', response: action.payload };
+
+    if (action.payload.token) {
+      (state.token = action.payload.token), (state.isGuest = false);
+    }
+    if (action.payload.user) {
+      state.user = { ...state.user, ...action.payload.user };
+    }
+  },
+  loginFailed: (state, action) => {
+    state.loginApiRes = { status: 'FAILED', response: action.payload };
+  },
   setAuthData: (state, action) => {
     if (action.payload.token) {
       state.token = action.payload.token;

@@ -5,7 +5,7 @@ const BASE_URL_DEV = VARIABLES.BASE_URL;
 const ACCESS_KEY = VARIABLES.ACCESS_KEY;
 const SECRET_KEY = VARIABLES.SECRET_KEY;
 
-const apiClient = axios.create({
+export const apiClient = axios.create({
   baseURL: BASE_URL_DEV,
   timeout: 15000,
   headers: {
@@ -30,7 +30,11 @@ apiClient.interceptors.request.use(config => {
   return config;
 });
 
-export default apiClient;
+export const apiService = {
+  login(params) {
+    return apiClient.post(APIs.LOGIN, params).then(response => response?.data);
+  },
+};
 
 export const APIs = {
   REGISTER: `${BASE_URL_DEV}auth/register`,

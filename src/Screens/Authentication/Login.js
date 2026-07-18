@@ -20,7 +20,11 @@ import { VARIABLES } from '../../Config/Variables';
 import { app_icons } from '../../Config/Icons';
 import { googleAuth, apiService, StoreToken } from '../../Helpers';
 import { useDispatch, useSelector } from 'react-redux';
-import { setAuthData, setGuest } from '../../Redux/Slices/authSlice';
+import {
+  setAuthData,
+  setGuest,
+  loginRequest,
+} from '../../Redux/Slices/authSlice';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { navigate, replace } from '../../Helpers/Navigation';
@@ -28,7 +32,7 @@ import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
 
 const LoginScreen = () => {
-  const isGuest = useSelector(state => state.auth.isGuest);
+  const { isGuest, loginApiRes } = useSelector(state => state.auth);
   //console.log('isGuest: ', isGuest);
   const dispatch = useDispatch();
   const { t } = useTranslation();
@@ -81,37 +85,35 @@ const LoginScreen = () => {
   };
 
   const handleLogin = async () => {
+    if (!isFormValid) {
+      setShowError(true);
+      return;
+    }
     const loginFormData = new FormData();
     loginFormData.append('email', email.trim());
     loginFormData.append('password', password);
 
-    if (!isFormValid) {
-      setShowError(true);
-      return;
-    } else {
-      try {
-        setVisible(true);
-        const response = await apiService.login(loginFormData);
-        if (rememberMe === true) {
-          await StoreToken.saveToken(response.token);
-        }
-        if (response && response.token) {
-          dispatch(
-            setAuthData({
-              token: response.token,
-              user: response.user || {},
-              isGuest: false,
-            }),
-          );
-          replace(CONSTANTS.NAV.MAIN);
-          setVisible(false);
-        }
-      } catch (error) {
-        Alert.alert('Login failed', error.message || 'Please try again');
-        console.log('Login error: ', error);
-      }
-    }
+    dispatch(loginRequest(loginFormData));
   };
+  useEffect(() => {
+    if (!loginApiRes) return;
+
+    const { status, response } = loginApiRes;
+
+    if (status === 'NULL') {
+      setVisible(true);
+    } else if (status === 'SUCCESS') {
+      setVisible(false);
+
+      if (rememberMe == true && response?.token) {
+        StoreToken.saveToken(response.token);
+      }
+      replace(CONSTANTS.NAV.MAIN);
+    } else if (status === 'FAILED') {
+      setVisible(false);
+      Alert.alert('Login Failed', response?.message);
+    }
+  }, [loginApiRes]);
 
   const handleGuest = () => {
     if (!isGuest) {
