@@ -1,12 +1,14 @@
 import { call, put, takeEvery } from 'redux-saga/effects';
 import { loginFailed, loginRequest, loginSuccess } from '../Slices/authSlice';
 import { apiService } from '../API/apis';
+import { global } from '../../Helpers/Global';
 
 function* loginWorkerSaga({ payload }) {
   try {
     const response = yield call(apiService.login, payload);
 
     if (response && response.token) {
+      global.userToken = response.token;
       yield put(loginSuccess(response));
     } else {
       yield put(loginFailed(response));

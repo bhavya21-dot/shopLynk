@@ -1,5 +1,6 @@
 import { VARIABLES } from '../../Config/Variables';
 import axios from 'axios';
+import { global } from '../../Helpers/Global';
 
 const BASE_URL_DEV = VARIABLES.BASE_URL;
 const ACCESS_KEY = VARIABLES.ACCESS_KEY;
@@ -20,6 +21,9 @@ export const apiClient = axios.create({
 });
 
 apiClient.interceptors.request.use(config => {
+  if (global.userToken) {
+    config.headers['x-access-token'] = global.userToken;
+  }
   if (config.data instanceof FormData) {
     console.log('Form Data is being sent');
 
