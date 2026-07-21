@@ -33,6 +33,22 @@ const authReducer = {
   loginFailed: (state, action) => {
     state.loginApiRes = { status: 'FAILED', response: action.payload };
   },
+  signUpRequest: state => {
+    state.signUpRes = { status: 'NULL', response: null };
+  },
+  signUpSuccess: (state, action) => {
+    state.signUpRes = { status: 'SUCCESS', response: action.payload };
+
+    if (action.payload.token) {
+      state.token = action.payload.token;
+    }
+    if (action.payload.user) {
+      state.user = action.payload.user;
+    }
+  },
+  signUpFailed: (state, action) => {
+    state.signUpRes = { status: 'FAILED', response: action.payload };
+  },
   setAuthData: (state, action) => {
     if (action.payload.token) {
       state.token = action.payload.token;

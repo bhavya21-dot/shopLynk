@@ -27,7 +27,7 @@ const SizeSelector = ({ selectedSize, onSizeChange }) => {
         setSizes(receivedSizes);
         return response?.Master.product_color;
       } catch (error) {
-        Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.UNABLE_SIZE));
+        Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.UNABLESIZE));
         //console.log('Sizes Error: ', error);
       }
     };

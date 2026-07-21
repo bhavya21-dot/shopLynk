@@ -96,10 +96,29 @@ export const apiService = {
       .then(response => response?.data)
       .catch(error => {
         console.log('400 error: ', error?.response?.data);
-        throw error;
       });
   },
   signup(params) {
-    let config = {};
+    let config = {
+      method: POST,
+      url: APIs.LOGIN,
+      headers: {
+        'User-Agent': userAgent,
+        devicetype: deviceType,
+        devicetoken: global.devicetoken,
+        istestdata: VARIABLES.is_testdata,
+        language: 'en',
+        accesskey: ACCESS_KEY,
+        secretkey: SECRET_KEY,
+      },
+      signal: abortSignal(),
+      data: params,
+    };
+    return axios
+      .request(config)
+      .then(response => response?.data)
+      .catch(error => {
+        console.log('SignUp Error: ', error?.response?.data);
+      });
   },
 };

@@ -1,9 +1,16 @@
 import { call, put, takeEvery } from 'redux-saga/effects';
-import { loginFailed, loginRequest, loginSuccess } from '../Slices/authSlice';
+import {
+  loginFailed,
+  loginRequest,
+  loginSuccess,
+  signUpFailed,
+  signUpRequest,
+  signUpSuccess,
+} from '../Slices/authSlice';
 import { apiService } from '../API/apis';
 import { global } from '../../Helpers/Global';
 
-function* loginWorkerSaga({ payload }) {
+const userLoginSaga = function* loginWorkerSaga({ payload }) {
   try {
     const response = yield call(apiService.login, payload);
 
@@ -18,8 +25,22 @@ function* loginWorkerSaga({ payload }) {
   } catch (error) {
     yield put(loginFailed({ message: error?.message }));
   }
-}
+};
+
+const userSignUpSaga = function* signUpWorkerSaga({ payload }) {
+  try {
+    const response = yield call(apiService.signup, payload);
+
+    if (response) {
+      yield put(signUpSuccess(response));
+    } else {
+      yield put(signUpFailed(response));
+    }
+  } catch (error) {
+    yield put(signUpFailed({ message: error?.message }));
+  }
+};
 
 export function* watchAuthSaga() {
-  yield takeEvery(loginRequest.toString(), loginWorkerSaga);
+  yield takeEvery(loginRequest.toString(), userLoginSaga);
 }
