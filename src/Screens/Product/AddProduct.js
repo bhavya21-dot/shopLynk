@@ -37,7 +37,7 @@ import { i18nKey } from '../../i18n/locales/keys';
 let persistedScroll = 0;
 
 const AddProduct = ({ route }) => {
-  console.log('Add product rendering...');
+  //console.log('Add product rendering...');
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const productForm = useSelector(state => state.product.form);
@@ -146,12 +146,12 @@ const AddProduct = ({ route }) => {
       isFocused.current = false;
 
       const timer = setTimeout(() => {
-        console.log('isFocused:', isFocused.current);
-        console.log('scrollY at restore time:', scrollY.current);
-        console.log('scrollRef:', !!scrollRef.current);
-        console.log('Persisted scroll: ', persistedScroll);
+        // console.log('isFocused:', isFocused.current);
+        // console.log('scrollY at restore time:', scrollY.current);
+        // console.log('scrollRef:', scrollRef.current);
+        // console.log('Persisted scroll: ', persistedScroll);
         if (scrollRef.current && persistedScroll > 0) {
-          console.log('Inside the if statement in useFocusEffect');
+          //console.log('Inside the if statement in useFocusEffect');
           scrollRef.current?.scrollTo({
             y: persistedScroll,
             animated: false,
@@ -160,10 +160,10 @@ const AddProduct = ({ route }) => {
         isFocused.current = true;
       }, 300);
       return () => {
-        console.log(
-          'useFocusEffect cleanup — setting isFocused false, scrollY was:',
-          scrollY.current,
-        );
+        // console.log(
+        //   'useFocusEffect cleanup — setting isFocused false, scrollY was:',
+        //   scrollY.current,
+        // );
         persistedScroll = scrollY.current;
         isFocused.current = false;
         clearTimeout(timer);
@@ -199,8 +199,8 @@ const AddProduct = ({ route }) => {
       productForm.title ||
       productForm.coverPhoto
     ) {
-      Alert.alert('Are you sure?', 'Any unsaved changes will be lost', [
-        { text: 'Cancel', style: 'cancel' },
+      Alert.alert(t(i18nKey.ALERTS.SURE), t(i18nKey.ALERTS.UNSAVED), [
+        { text: t(i18nKey.BUTTONS.CANCEL), style: 'cancel' },
         {
           text: 'Yes',
           style: 'destructive',
@@ -363,18 +363,13 @@ const AddProduct = ({ route }) => {
       !productForm.occasion
     ) {
       setShowError(true);
+      Alert.alert(t(i18nKey.ALERTS.FIELDEMPTY), t(i18nKey.ALERTS.EMPTYFILED));
       return;
     } else if (!productForm.coverPhoto) {
-      Alert.alert(
-        'Cover Photo required',
-        'Please add a cover photo for the product',
-      );
+      Alert.alert(t(i18nKey.ALERTS.COVERREQ), t(i18nKey.ALERTS.COVERADD));
       return;
     } else if (productForm.photos.length < 1) {
-      Alert.alert(
-        'Photo required',
-        'Please select at least one photo of the product',
-      );
+      Alert.alert(t(i18nKey.ALERTS.PHOTOREQ), t(i18nKey.ALERTS.PHOTOADD));
       return;
     }
 

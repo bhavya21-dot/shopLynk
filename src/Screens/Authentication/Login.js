@@ -74,7 +74,7 @@ const LoginScreen = () => {
       console.log('Login Response: ', response);
       return response;
     } catch (error) {
-      Alert.alert('Failed', 'Unable to login socially');
+      Alert.alert(t(i18nKey.ALERTS.FAILED), t(i18nKey.ALERTS.UNABLESOCIAL));
       console.log('Google Auth error: ', error);
       return;
     }
@@ -107,7 +107,10 @@ const LoginScreen = () => {
           setVisible(false);
         }
       } catch (error) {
-        Alert.alert('Login failed', error.message || 'Please try again');
+        Alert.alert(
+          t(i18nKey.ALERTS.LOGINERROR),
+          error.message || 'Please try again',
+        );
         console.log('Login error: ', error);
       }
     }

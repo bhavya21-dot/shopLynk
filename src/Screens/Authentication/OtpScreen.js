@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
 
 const OtpScreen = ({ route }) => {
+  const { t } = useTranslation();
   const { countryCode, contactNumber, userToken, userData, from } =
     route.params;
   console.log('User Data in OTP : ', userData);
@@ -21,7 +22,10 @@ const OtpScreen = ({ route }) => {
 
   const handleVerify = async otp => {
     if (!otp) {
-      Alert.alert('Empty Field', 'Plase enter the OTP to register');
+      Alert.alert(
+        t(i18nKey.ALERTS.FIELDEMPTY),
+        t(i18nKey.ALERTS.OTPINCOMPLETE),
+      );
       return;
     }
 
@@ -62,7 +66,10 @@ const OtpScreen = ({ route }) => {
           };
           sendGoogleReq();
         } catch (error) {
-          Alert.alert('Failed', 'Unable to register user socially');
+          Alert.alert(
+            t(i18nKey.ALERTS.FAILED),
+            'Unable to register user socially',
+          );
           console.log('Google Auth error: ', error.message);
           return;
         }
@@ -70,7 +77,10 @@ const OtpScreen = ({ route }) => {
         replace(CONSTANTS.NAV.MAIN);
       }
     } catch (error) {
-      Alert.alert('Error' || error.message, 'Invalid code entered');
+      Alert.alert(
+        t(i18nKey.ALERTS.ERROR) || error.message,
+        'Invalid code entered',
+      );
       console.log('OTP error: ', error.message);
     }
   };

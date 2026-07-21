@@ -81,7 +81,7 @@ const HomeScreen = () => {
               replace(CONSTANTS.NAV.AUTH);
             }, 3000);
           } else {
-            Alert.alert('Failure', 'Unable to load home products');
+            Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.UNABLEHOME));
             console.log('Error on Home screen: ', error.message);
           }
           return;
@@ -108,7 +108,10 @@ const HomeScreen = () => {
         }));
         setCategories(formattedCategories);
       } catch (error) {
-        Alert.alert('Error', 'Error getting categories from master API');
+        Alert.alert(
+          t(i18nKey.ALERTS.ERROR),
+          'Error getting categories from master API',
+        );
         console.log('Error for master API: ', error.message);
       }
     };

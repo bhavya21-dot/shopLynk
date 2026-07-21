@@ -214,8 +214,8 @@ const UpdateProfile = ({ route }) => {
 
   const handleBack = () => {
     if (isDataChanged) {
-      Alert.alert('Are you sure?', 'Any unsaved changes will be lost', [
-        { text: 'Cancel', style: 'cancel' },
+      Alert.alert(t(i18nKey.ALERTS.SURE), t(i18nKey.ALERTS.UNSAVED), [
+        { text: t(i18nKey.BUTTONS.CANCEL), style: 'cancel' },
         {
           text: 'Yes',
           style: 'destructive',

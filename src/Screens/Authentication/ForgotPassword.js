@@ -20,6 +20,7 @@ import { replace } from '../../Helpers/Navigation';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { LoaderModal } from '../../Components/Modals';
+import { i18nKey } from '../../i18n/locales/keys';
 
 export const EmailStep = ({ email, setEmail, onNext, back }) => {
   const [visible, setVisible] = useState(false);
@@ -38,7 +39,10 @@ export const EmailStep = ({ email, setEmail, onNext, back }) => {
       }
     } catch (error) {
       setVisible(false);
-      Alert.alert('Failed', error.message || 'Unable to find your mail');
+      Alert.alert(
+        t(i18nKey.ALERTS.FAILED),
+        error.message || 'Unable to find your mail',
+      );
     }
   };
 
@@ -103,15 +107,12 @@ const PasswordStep = ({
 
   const handleSubmit = () => {
     if (!password || !confirmPassword) {
-      Alert.alert('Field Empty', 'Please fill in both the password fields');
+      Alert.alert(t(i18nKey.ALERTS.FIELDEMPTY), t(i18nKey.ALERTS.EMPTYFILED));
       return;
     }
 
     if (password !== confirmPassword) {
-      Alert.alert(
-        'Mismatch',
-        'The password and confirm password fields do not match',
-      );
+      Alert.alert(t(i18nKey.ALERTS.MISMATCH), t(i18nKey.ALERTS.PASSMISMATCH));
       return;
     }
     setVisible(true);
@@ -240,7 +241,7 @@ export const OtpStep = ({ onVerify, back, onResend }) => {
     const fullOTP = otp.join('');
 
     if (fullOTP.length < 4) {
-      Alert.alert('Incomplete Code', 'Please enter the full code');
+      Alert.alert(t(i18nKey.ALERTS.OTPINCOMPLETE), t(i18nKey.OTPINCOMPLETE));
       return;
     }
     setMesaage(CONSTANTS.LOADER_MESSAGES.VERIFY_OTP);
@@ -261,7 +262,7 @@ export const OtpStep = ({ onVerify, back, onResend }) => {
         setTimer(119);
       } catch (error) {
         setVisible(false);
-        Alert.alert('Error', 'Failed to send otp');
+        Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.FAILOTP));
       }
     }
   };

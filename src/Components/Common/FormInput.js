@@ -14,6 +14,8 @@ import { COLORS, METRICS } from '../../Config/AppStyling';
 import { GradientIcon } from '../Common';
 import { CONSTANTS } from '../../Config/Constants';
 import { CountryPicker } from 'react-native-country-codes-picker';
+import { i18nKey } from '../../i18n/locales/keys';
+import { useTranslation } from 'react-i18next';
 
 export const FormInput = memo(
   ({
@@ -43,6 +45,7 @@ export const FormInput = memo(
     emailValid,
     ...props
   }) => {
+    const { t } = useTranslation();
     const [showPicker, setShowPicker] = useState(false);
     return (
       <View style={styles.inputContainer}>
@@ -129,7 +132,7 @@ export const FormInput = memo(
           <Text style={[styles.errorText, errorStyle]}>
             {emailValid === false
               ? CONSTANTS.INVALID_EMAIL
-              : CONSTANTS.REQUIRED}
+              : t(i18nKey.TEXTS.FIELDREQ)}
           </Text>
         )}
         {isPhone && (

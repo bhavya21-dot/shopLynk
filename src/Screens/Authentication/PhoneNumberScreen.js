@@ -31,10 +31,7 @@ const PhoneNumberScreen = ({ route }) => {
       return;
     }
     if (!userToken) {
-      Alert.alert(
-        'Session not found',
-        'The user token is missing. Please restart the process',
-      );
+      Alert.alert(t(i18nKey.ALERTS.SESSIONNOTFOUND), t(i18nKey.ALERTS.NOTOKEN));
       return;
     }
 
@@ -57,7 +54,10 @@ const PhoneNumberScreen = ({ route }) => {
       setVisible(false);
       return response.data;
     } catch (error) {
-      Alert.alert('Error' || error.message, 'Failed to send OTP');
+      Alert.alert(
+        t(i18nKey.ALERTS.ERROR) || error.message,
+        t(i18nKey.ALERTS.FAILOTP),
+      );
       console.log('Error: ', error);
     }
   };

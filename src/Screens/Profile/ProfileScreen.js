@@ -97,10 +97,7 @@ const ProfileScreen = () => {
           }
         } catch (error) {
           console.log('Profile Sync Error Details:', error);
-          Alert.alert(
-            'Sync Error',
-            'Could not refresh account details from server.',
-          );
+          Alert.alert(t(i18nKey.ALERTS.SYNCERR), t(i18nKey.ALERTS.PROFILE_ERR));
         } finally {
           if (isMounted);
         }
@@ -115,10 +112,10 @@ const ProfileScreen = () => {
   }, [dispatch, token]);
 
   const handleLogout = () => {
-    Alert.alert('Logout', 'Are you sure you want to logout?', [
-      { text: 'Cancel', style: 'cancel' },
+    Alert.alert(t(i18nKey.ALERTS.LOGOUT), t(i18nKey.ALERTS.SURELOGOUT), [
+      { text: t(i18nKey.BUTTONS.CANCEL), style: 'cancel' },
       {
-        text: 'Logout',
+        text: t(i18nKey.BUTTONS.LOGOUT),
         style: 'destructive',
         onPress: async () => {
           setMessage(t(i18nKey.LOADERMSG.LOGOUT));
@@ -133,34 +130,33 @@ const ProfileScreen = () => {
   };
 
   const handleDelete = async () => {
-    Alert.alert(
-      'Delete Account',
-      'Are you sure you want to delete this account? This action cannot be reverted',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Delete',
-          style: 'destructive',
-          onPress: async () => {
-            setMessage(t(i18nKey.LOADERMSG.DELETE));
-            setLoaderVisible(true);
-            try {
-              const result = await apiService.deleteUser(token);
-              await StoreToken.removeToken(token);
-              dispatch(logout());
-              replace(CONSTANTS.NAV.AUTH);
-              setLoaderVisible(false);
-              return result;
-            } catch (error) {
-              console.log('Error deleting account: ', error.message);
-              setLoaderVisible(false);
-              Alert.alert('Error', 'Unable to delete your account');
-              return;
-            }
-          },
+    Alert.alert(t(i18nKey.ALERTS.DELETE), t(i18nKey.ALERTS.SUREDELETE_ACC), [
+      { text: t(i18nKey.BUTTONS.CANCEL), style: 'cancel' },
+      {
+        text: t(i18nKey.BUTTONS.DELETEACC),
+        style: 'destructive',
+        onPress: async () => {
+          setMessage(t(i18nKey.LOADERMSG.DELETE));
+          setLoaderVisible(true);
+          try {
+            const result = await apiService.deleteUser(token);
+            await StoreToken.removeToken(token);
+            dispatch(logout());
+            replace(CONSTANTS.NAV.AUTH);
+            setLoaderVisible(false);
+            return result;
+          } catch (error) {
+            console.log('Error deleting account: ', error.message);
+            setLoaderVisible(false);
+            Alert.alert(
+              t(i18nKey.ALERTS.ERROR),
+              'Unable to delete your account',
+            );
+            return;
+          }
         },
-      ],
-    );
+      },
+    ]);
   };
   const handleLogin = useCallback(() => {
     replace(CONSTANTS.NAV.AUTH);

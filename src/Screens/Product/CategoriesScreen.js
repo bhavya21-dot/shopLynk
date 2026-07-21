@@ -83,7 +83,10 @@ const CategoriesScreen = ({ route }) => {
         setCategories(formattedCategories);
         setLoading(false);
       } catch (error) {
-        Alert.alert('Error', 'Error getting categories from master API');
+        Alert.alert(
+          t(i18nKey.ALERTS.ERROR),
+          'Error getting categories from master API',
+        );
         console.log('Error for master API: ', error.message);
       }
     };

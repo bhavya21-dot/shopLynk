@@ -139,17 +139,11 @@ const SignUpScreen = () => {
       return;
     }
     if (!agreeTerms) {
-      Alert.alert(
-        'Agreement required',
-        'Please accept the Terms and Conditions',
-      );
+      Alert.alert(t(i18nKey.ALERTS.AGREEMENT), t(i18nKey.ALERTS.AGREEMENT_REQ));
       return;
     }
     if (!isOver18) {
-      Alert.alert(
-        'Underage',
-        'Sorry! You cannot register if your age is less than 18 Years',
-      );
+      Alert.alert(t(i18nKey.ALERTS.UNDERAGE), t(i18nKey.ALERTS.UNDERAGEWAR));
       return;
     }
 

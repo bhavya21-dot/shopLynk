@@ -45,10 +45,7 @@ const SubCategory = ({ route }) => {
     }
     const fetchSubCAt = async () => {
       if (!categoryId) {
-        Alert.alert(
-          'Error',
-          "No category ID found. Please make sure that you've selected a category",
-        );
+        Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.SUBCATERR));
         console.log('Category ID: ', categoryId);
         return;
       }
@@ -74,7 +71,10 @@ const SubCategory = ({ route }) => {
         setLoading(false);
       } catch (error) {
         console.log('Error getting saub categories: ', error);
-        Alert.alert('Error', 'Unable to fetch sub categories for the category');
+        Alert.alert(
+          t(i18nKey.ALERTS.ERROR),
+          t(i18nKey.ALERTS.SUBCATNETWORKERR),
+        );
       }
     };
     fetchSubCAt();
@@ -95,7 +95,7 @@ const SubCategory = ({ route }) => {
 
   const handleContinue = () => {
     if (!selectedSubCatId) {
-      Alert.alert('Missing', 'Please Select a sub category');
+      Alert.alert(t(i18nKey.ALERTS.MISSING), t(i18nKey.ALERTS.NOSUBCAT));
       return;
     }
     setVisible(true);

@@ -3,6 +3,8 @@ import React from 'react';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
+import { useTranslation } from 'react-i18next';
+import { i18nKey } from '../../i18n/locales/keys';
 
 const FormSelector = ({
   label,
@@ -11,6 +13,7 @@ const FormSelector = ({
   onPress,
   showError = false,
 }) => {
+  const { t } = useTranslation();
   return (
     <>
       <View style={styles.container}>
@@ -33,7 +36,7 @@ const FormSelector = ({
         </TouchableOpacity>
       </View>
       {showError && (
-        <Text style={styles.errorText}>{CONSTANTS.SELECTION_REQUIRED}</Text>
+        <Text style={styles.errorText}>{t(i18nKey.TEXTS.SELECTITEM)}</Text>
       )}
     </>
   );

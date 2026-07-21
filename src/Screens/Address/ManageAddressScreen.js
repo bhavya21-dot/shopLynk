@@ -68,10 +68,10 @@ const ManageAddressScreen = ({ navigation }) => {
   const handleDeleteAddress = useCallback(
     id => {
       Alert.alert(
-        'Delete Address',
-        'Are you sure you want to remove this address?',
+        t(i18nKey.ALERTS.DELETEADDRESS),
+        t(i18nKey.ALERTS.SUREDELETE),
         [
-          { text: 'Cancel', style: 'cancel' },
+          { text: t(i18nKey.BUTTONS.CANCEL), style: 'cancel' },
           {
             text: 'Remove',
             style: 'destructive',

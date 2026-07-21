@@ -44,7 +44,7 @@ const ProductConditions = ({ navigation }) => {
         setConditions(allConditions);
         setLoading(false);
       } catch (error) {
-        Alert.alert('Error', 'Failed to get conditions from the API');
+        Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.CONDITIONERR));
         console.log('Error for conditions: ', error);
       }
     };
@@ -55,10 +55,7 @@ const ProductConditions = ({ navigation }) => {
     setVisible(true);
     const selectedCondition = conditions.find(item => item.id === selectedId);
     if (!selectedCondition) {
-      Alert.alert(
-        'No condition selected',
-        'Please select a condition to continue',
-      );
+      Alert.alert(t(i18nKey.ALERTS.NOCONDITION), t(i18nKey.ALERTS.CONDITION));
       setVisible(false);
       return;
     } else {

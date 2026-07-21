@@ -178,7 +178,7 @@ const AddAddressScreen = ({ route }) => {
       setMessage(error?.message);
       console.log('Address Save Error:', error);
       Alert.alert(
-        t(i18nKey.ALERTS.SUBMIT_FAILED),
+        t(i18nKey.ALERTS.SUBMITFAILED),
         error?.message || 'Unable to store delivery address on your profile.',
       );
     }

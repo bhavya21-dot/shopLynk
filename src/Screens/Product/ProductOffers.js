@@ -42,7 +42,7 @@ const ProductOffers = ({ navigation }) => {
         const allOffers = response.Master.product_discount;
         setOffers(allOffers);
       } catch (error) {
-        Alert.alert('Error', 'Failed to get offers from the API');
+        Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.OFFERERR));
         console.log('Error for conditions: ', error);
       }
     };
