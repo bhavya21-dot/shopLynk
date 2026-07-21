@@ -112,6 +112,7 @@ const LoginScreen = () => {
     } else if (status === 'FAILED') {
       setVisible(false);
       Alert.alert('Login Failed', response?.message);
+      console.log('Login Error: ', response?.message);
     }
   }, [loginApiRes]);
 

@@ -37,7 +37,7 @@ const SignUpScreen = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { user, isGuest } = useSelector(state => state.auth);
-  console.log('User Data in SignUp: ', user);
+  //console.log('User Data in SignUp: ', user);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const emailRef = useRef(null);

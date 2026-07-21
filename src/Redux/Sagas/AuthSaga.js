@@ -9,6 +9,8 @@ function* loginWorkerSaga({ payload }) {
 
     if (response && response.token) {
       global.userToken = response.token;
+      console.log('Response from Auth Saga: ', response.token);
+      console.log('User token: ', global.userToken);
       yield put(loginSuccess(response));
     } else {
       yield put(loginFailed(response));

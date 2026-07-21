@@ -1,10 +1,19 @@
 import { VARIABLES } from '../../Config/Variables';
 import axios from 'axios';
 import { global } from '../../Helpers/Global';
+import { Platform } from 'react-native';
 
 const BASE_URL_DEV = VARIABLES.BASE_URL;
 const ACCESS_KEY = VARIABLES.ACCESS_KEY;
 const SECRET_KEY = VARIABLES.SECRET_KEY;
+
+const deviceType = Platform.OS === 'ios' ? '1' : '0';
+const userAgent = Platform.OS === 'ios' ? 'iOS' : 'android';
+
+const POST = 'Post',
+  GET = 'Get',
+  PATCH = 'patch',
+  PUT = 'Put';
 
 export const apiClient = axios.create({
   baseURL: BASE_URL_DEV,
@@ -13,7 +22,7 @@ export const apiClient = axios.create({
     'User-Agent': 'iOS',
     devicetype: '1',
     devicetoken: '12345',
-    istestdata: '1',
+    istestdata: VARIABLES.is_testdata,
     language: 'en',
     accesskey: ACCESS_KEY,
     secretkey: SECRET_KEY,
@@ -33,12 +42,6 @@ apiClient.interceptors.request.use(config => {
   }
   return config;
 });
-
-export const apiService = {
-  login(params) {
-    return apiClient.post(APIs.LOGIN, params).then(response => response?.data);
-  },
-};
 
 export const APIs = {
   REGISTER: `${BASE_URL_DEV}auth/register`,
@@ -60,4 +63,43 @@ export const APIs = {
   GET_SELLER_PRODUCTS: `${BASE_URL_DEV}product/sellerProductList`,
   GET_HOME_PRODUCTS: `${BASE_URL_DEV}product/homeProducts`,
   DELETE_USER: `${BASE_URL_DEV}user/deleteAccount`,
+};
+console.log('Login URL: ', APIs.LOGIN);
+
+const timeout = 1000 * 10;
+
+const abortSignal = (timeOutMs = timeout) => {
+  const abortController = new AbortController();
+  setTimeout(() => abortController.abort(), timeOutMs || 0);
+  return abortController.signal;
+};
+export const apiService = {
+  login(params) {
+    console.log('Login params: ', JSON.stringify(params));
+    let config = {
+      method: POST,
+      url: APIs.LOGIN,
+      headers: {
+        'User-Agent': userAgent,
+        devicetype: deviceType,
+        devicetoken: global.devicetoken,
+        istestdata: VARIABLES.is_testdata,
+        language: 'en',
+        accesskey: ACCESS_KEY,
+        secretkey: SECRET_KEY,
+      },
+      signal: abortSignal(),
+      data: params,
+    };
+    return axios
+      .request(config)
+      .then(response => response?.data)
+      .catch(error => {
+        console.log('400 error: ', error?.response?.data);
+        throw error;
+      });
+  },
+  signup(params) {
+    let config = {};
+  },
 };
