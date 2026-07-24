@@ -18,7 +18,7 @@ const initialState = {
     size: '9',
     quantity: '',
     color: '',
-    offer: { id: '0', label: 'Buy 1 Get 1' },
+    offer: { id: '', label: '' },
     outOfStock: true,
     cancelOrder: false,
     returnOrder: true,
