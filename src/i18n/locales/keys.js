@@ -43,6 +43,7 @@ export const i18nKey = {
     NAME: 'formPlaceholders:name',
     EMAIL: 'formPlaceholders:email',
     PASSWORD: 'formPlaceholders:password',
+    CONFIRMPASS: 'formPlaceholders:confirmPass',
     PHONE: 'formPlaceholders:phone',
     DOB: 'formPlaceholders:dob',
     GENDER: 'formPlaceholders:gender',
@@ -64,6 +65,7 @@ export const i18nKey = {
   },
   LABELS: {
     PASSWORD: 'labels:password',
+    CONFIRMPASSWORD: 'labels:confirmPassword',
     FULL_NAME: 'labels:fullName',
     HOUSE: 'labels:house',
     STREET: 'labels:street',

@@ -1,4 +1,11 @@
-import { StyleSheet, Text, View, Modal, TouchableOpacity } from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  View,
+  Modal,
+  TouchableOpacity,
+  Image,
+} from 'react-native';
 import React from 'react';
 import Icon from 'react-native-vector-icons/Entypo';
 import { COLORS, METRICS } from '../../Config/AppStyling';

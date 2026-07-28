@@ -45,7 +45,7 @@ export const CONSTANTS = {
   FETCHING: 'Fetching...',
   INR: 'INR',
   BALANCE_AVAILABLE: 'Available balance',
-  DELIVERY_DESCRIPTION: 'Drag pin or tap a location to pinpoint the location',
+  DELIVERY_DESCRIPTION: 'Tap a location to pinpoint the location',
   LATITUDE: 'Latitude:',
   LONGITUDE: 'Longitude:',
   EMAIL_ID: 'Email ID',

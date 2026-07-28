@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderWidth: 1,
     borderColor: COLORS.BLACK_14,
-    borderRadius: METRICS.moderateScale(18),
+    borderRadius: METRICS.moderateScale(8),
   },
   activeCard: {
     width: METRICS.scale(65),

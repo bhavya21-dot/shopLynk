@@ -16,7 +16,7 @@ import {
   ProductCard,
   CategoryPills,
 } from '../../Components/RenderItems';
-import { app_icons } from '../../Config/Icons';
+import { app_icons, app_images } from '../../Config/Icons';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { apiService } from '../../Helpers';
 import { useSelector, useDispatch } from 'react-redux';
@@ -56,7 +56,7 @@ const HomeScreen = () => {
       setLoading(true);
       const fetchHomeProducts = async () => {
         try {
-          const formData = new FormData();
+          var formData = new FormData();
 
           formData.append('category_ids', '0');
 
@@ -81,6 +81,7 @@ const HomeScreen = () => {
               replace(CONSTANTS.NAV.AUTH);
             }, 3000);
           } else {
+            setVisible(false);
             Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.UNABLEHOME));
             console.log('Error on Home screen: ', error.message);
           }
@@ -158,8 +159,8 @@ const HomeScreen = () => {
       return (
         <View style={styles.body}>
           <Image
-            source={app_icons.emptyHome}
-            resizeMode="cover"
+            source={app_images.GUESTPLACEHOLDER}
+            resizeMode="contain"
             style={styles.emptyImage}
           />
           <Text style={styles.placeholderText}>

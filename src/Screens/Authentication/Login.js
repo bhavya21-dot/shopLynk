@@ -74,6 +74,7 @@ const LoginScreen = () => {
       console.log('Login Response: ', response);
       return response;
     } catch (error) {
+      setVisible(false);
       Alert.alert(t(i18nKey.ALERTS.FAILED), t(i18nKey.ALERTS.UNABLESOCIAL));
       console.log('Google Auth error: ', error);
       return;
@@ -107,6 +108,7 @@ const LoginScreen = () => {
           setVisible(false);
         }
       } catch (error) {
+        setVisible(false);
         Alert.alert(
           t(i18nKey.ALERTS.LOGINERROR),
           error.message || 'Please try again',
@@ -130,7 +132,7 @@ const LoginScreen = () => {
         bounces={false}
       >
         <Image
-          source={app_icons.main}
+          source={app_icons.MAIN}
           resizeMode="contain"
           style={styles.logo}
         />
@@ -140,7 +142,7 @@ const LoginScreen = () => {
         <View style={styles.inputContainer}>
           <FormInput
             label={t(i18nKey.LABELS.EMAIL)}
-            iconName="email-outline"
+            iconName={app_icons.EMAIL}
             placeholder={t(i18nKey.FORMPLACEHOLDERS.EMAIL)}
             value={email}
             onChangeText={setEmial}
@@ -152,7 +154,7 @@ const LoginScreen = () => {
         </View>
         <View style={styles.inputContainer}>
           <FormInput
-            iconName="lock-outline"
+            iconName={app_icons.PASSWORD}
             ref={passwordRef}
             label={t(i18nKey.LABELS.PASSWORD)}
             value={password}
@@ -172,23 +174,13 @@ const LoginScreen = () => {
             activeOpacity={0.8}
           >
             {rememberMe ? (
-              <LinearGradient
-                colors={[
-                  COLORS.GRADIENT_1,
-                  COLORS.GRADIENT_2,
-                  COLORS.GRADIENT_3,
-                ]}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
-                style={styles.checkboxGradient}
+              <Image
+                source={app_icons.REMEMBERTICK}
+                resizeMode="contain"
+                style={styles.checkIcon}
               />
             ) : (
-              <View
-                style={[
-                  styles.checkboxGradient,
-                  { backgroundColor: COLORS.GRAY_350 },
-                ]}
-              />
+              <Image source={app_icons.REMEMBERUNTICK} resizeMode="contain" />
             )}
             <Text style={styles.checkboxLabel}>
               {t(i18nKey.TEXTS.REMEMBERME)}
@@ -205,11 +197,7 @@ const LoginScreen = () => {
         <Divider />
         <View style={styles.socialContainer}>
           <TouchableOpacity style={styles.socialBtn} onPress={handleGoogle}>
-            <Icon
-              name="google"
-              size={METRICS.moderateScale(24)}
-              color={COLORS.GOOGLE_ICON}
-            />
+            <Image source={app_icons.GOOGLEICON} resizeMode="contain" />
           </TouchableOpacity>
         </View>
         <LoaderModal visible={visible} message={t(i18nKey.LOADERMSG.LOGIN)} />
@@ -233,6 +221,7 @@ const styles = StyleSheet.create({
   scroll: {
     flexGrow: 1,
     paddingHorizontal: METRICS.scale(24),
+    paddingTop: METRICS.verticalScale(50),
     paddingBottom: METRICS.verticalScale(90),
     justifyContent: 'center',
   },
@@ -250,7 +239,7 @@ const styles = StyleSheet.create({
     marginBottom: METRICS.verticalScale(40),
   },
   inputContainer: {
-    marginBottom: METRICS.verticalScale(24),
+    marginBottom: METRICS.verticalScale(10),
   },
   inputLabel: {
     fontSize: METRICS.moderateScale(12),
@@ -270,6 +259,7 @@ const styles = StyleSheet.create({
   icon: {
     marginRight: METRICS.scale(10),
   },
+  checkIcon: {},
   textInput: {
     flex: 1,
     fontSize: METRICS.moderateScale(15),
@@ -280,7 +270,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: METRICS.verticalScale(36),
+    marginBottom: METRICS.verticalScale(38),
   },
   checkboxContainer: {
     flexDirection: 'row',
@@ -295,6 +285,7 @@ const styles = StyleSheet.create({
   checkboxLabel: {
     fontSize: METRICS.moderateScale(14),
     color: COLORS.TEXT_GRAY,
+    marginLeft: METRICS.scale(5),
   },
   forgotText: {
     fontSize: METRICS.moderateScale(14),

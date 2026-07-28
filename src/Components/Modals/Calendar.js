@@ -38,10 +38,10 @@ export const CalendarComp = ({ visible, onClose, onSelect }) => {
 
   const renderHeader = useCallback(date => {
     const month = date.toString('MMMM');
-    console.log('Month: ', month);
+    //console.log('Month: ', month);
     const year = date.getFullYear();
     const formattedMonth = `${month} ${year}`;
-    console.log('Formatted Month: ', formattedMonth);
+    //console.log('Formatted Month: ', formattedMonth);
     return (
       <TouchableOpacity
         style={styles.headerTrigger}
@@ -76,7 +76,11 @@ export const CalendarComp = ({ visible, onClose, onSelect }) => {
       transparent
       animationType="slide"
     >
-      <View style={styles.modalOverlay}>
+      <TouchableOpacity
+        style={styles.modalOverlay}
+        onPress={onClose}
+        activeOpacity={1}
+      >
         <View style={styles.container}>
           {showYearPicker ? (
             <View style={styles.yearPickerContainer}>
@@ -116,7 +120,7 @@ export const CalendarComp = ({ visible, onClose, onSelect }) => {
                 renderHeader={renderHeader}
                 hideArrows={false}
                 disableArrowLeft={false}
-                disableArrowRight={false}
+                disableArrowRight={currentMonth >= today.substring(0, 7)}
                 markedDates={{
                   [selectedDate]: {
                     selected: true,
@@ -153,7 +157,7 @@ export const CalendarComp = ({ visible, onClose, onSelect }) => {
             </>
           )}
         </View>
-      </View>
+      </TouchableOpacity>
     </Modal>
   );
 };

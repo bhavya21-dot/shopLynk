@@ -1,17 +1,12 @@
-import { StyleSheet, Text, View } from 'react-native';
-import React, { memo } from 'react';
-import { COLORS, METRICS } from '../../Config/AppStyling';
-import { useTranslation } from 'react-i18next';
-import { i18nKey } from '../../i18n/locales/keys';
+import { Image, StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { METRICS } from '../../Config/AppStyling';
+import { app_images } from '../../Config/Icons';
 
 const Divider = () => {
-  const { t } = useTranslation();
-  // TODO: Add Linear Gradient to lines, fading at the end
   return (
     <View style={styles.dividerContainer}>
-      <View style={styles.dividerLine} />
-      <Text style={styles.dividerText}>{t(i18nKey.TEXTS.OR)}</Text>
-      <View style={styles.dividerLine} />
+      <Image source={app_images.OR} resizeMode="contain" style={styles.image} />
     </View>
   );
 };
@@ -20,20 +15,15 @@ export default Divider;
 
 const styles = StyleSheet.create({
   dividerContainer: {
-    flexDirection: 'row',
+    width: METRICS.WIDTH,
+    height: METRICS.moderateScale(36),
     alignItems: 'center',
     justifyContent: 'center',
+    alignSelf: 'center',
     marginBottom: METRICS.verticalScale(32),
   },
-  dividerLine: {
-    flex: 0.2,
-    height: METRICS.verticalScale(1),
-    backgroundColor: COLORS.DIVIDER,
-  },
-  dividerText: {
-    marginHorizontal: METRICS.scale(12),
-    fontSize: METRICS.moderateScale(12),
-    fontWeight: '700',
-    color: COLORS.PURPLE_TEXT,
+  image: {
+    width: '100%',
+    height: '100%',
   },
 });

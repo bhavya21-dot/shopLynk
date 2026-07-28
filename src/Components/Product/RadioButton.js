@@ -1,8 +1,9 @@
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import React from 'react';
 import Icon from 'react-native-vector-icons/Fontisto';
 import { GradientIcon } from '../Common';
 import { COLORS, METRICS } from '../../Config/AppStyling';
+import { app_icons } from '../../Config/Icons';
 
 const RadioButton = ({
   label,
@@ -25,14 +26,13 @@ const RadioButton = ({
                 onPress={() => onSelect(option)}
                 activeOpacity={0.8}
               >
-                <GradientIcon
-                  name={
+                <Image
+                  source={
                     selectedOption === option
-                      ? 'radio-btn-active'
-                      : 'radio-btn-passive'
+                      ? app_icons.RADIOON
+                      : app_icons.RADIOFF
                   }
-                  size={METRICS.moderateScale(22)}
-                  Library={Icon}
+                  resizeMode="contain"
                 />
 
                 <Text style={styles.optionText}>{option}</Text>

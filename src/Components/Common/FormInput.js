@@ -5,6 +5,7 @@ import {
   TextInput,
   TouchableOpacity,
   KeyboardAvoidingView,
+  Image,
 } from 'react-native';
 import React, { memo, useState } from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -16,6 +17,7 @@ import { CONSTANTS } from '../../Config/Constants';
 import { CountryPicker } from 'react-native-country-codes-picker';
 import { i18nKey } from '../../i18n/locales/keys';
 import { useTranslation } from 'react-i18next';
+import { app_icons } from '../../Config/Icons';
 
 export const FormInput = memo(
   ({
@@ -52,12 +54,7 @@ export const FormInput = memo(
         <Text style={styles.inputLabel}>{label}</Text>
         <View style={styles.inputRow}>
           {iconName && (
-            <GradientIcon
-              name={iconName}
-              size={METRICS.moderateScale(22)}
-              Library={Icon}
-              style={styles.icon}
-            />
+            <Image source={iconName} resizeMode="contain" style={styles.icon} />
           )}
           {isPhone && (
             <TouchableOpacity
@@ -111,20 +108,16 @@ export const FormInput = memo(
             <TouchableOpacity
               onPress={() => setPasswordVisible(!passwordVisible)}
             >
-              <Icon
-                name={passwordVisible ? 'eye-outline' : 'eye-off-outline'}
-                size={METRICS.moderateScale(20)}
-                color={COLORS.BLACK_LIGHT}
+              <Image
+                source={passwordVisible ? app_icons.HIDE : app_icons.SHOW}
+                resizeMode="contain"
+                //style={styles.icon}
               />
             </TouchableOpacity>
           )}
           {isCalendar && (
             <TouchableOpacity onPress={onCalendarPress}>
-              <GradientIcon
-                name="calendar-days"
-                Library={FontAwesome}
-                size={20}
-              />
+              <Image source={app_icons.CALENDAR} resizeMode="contain" />
             </TouchableOpacity>
           )}
         </View>
@@ -176,6 +169,8 @@ const styles = StyleSheet.create({
     marginBottom: METRICS.verticalScale(24),
   },
   icon: {
+    height: METRICS.moderateScale(25),
+    width: METRICS.moderateScale(25),
     marginRight: METRICS.scale(10),
   },
   textInput: {

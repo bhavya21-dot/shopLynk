@@ -25,7 +25,7 @@ import {
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { VARIABLES } from '../../Config/Variables';
 import { logout } from '../../Redux/Slices/authSlice';
-import { app_icons } from '../../Config/Icons';
+import { app_icons, app_images } from '../../Config/Icons';
 import { CONSTANTS } from '../../Config/Constants';
 import { navigate, replace } from '../../Helpers/Navigation';
 import { LoaderModal } from '../../Components/Modals';
@@ -37,7 +37,7 @@ const PROFILE_ACTIONS = [
     id: 'addr',
     label: 'Manage Address',
     label_ar: 'إدارة العناوين',
-    icon: 'location',
+    icon: app_icons.MANAGEADDRESS,
     iconType: 'ion',
     targetRoute: 'ManageAddress',
   },
@@ -45,7 +45,7 @@ const PROFILE_ACTIONS = [
     id: 'pay',
     label: 'Manage Payments',
     label_ar: 'إدارة الدفع',
-    icon: 'card',
+    icon: app_icons.MANAGEPAYMENT,
     iconType: 'mco',
     targetRoute: 'ManagePayments',
   },
@@ -53,7 +53,7 @@ const PROFILE_ACTIONS = [
     id: 'rev',
     label: 'My Reviews',
     label_ar: 'تقييماتي',
-    icon: 'bulb',
+    icon: app_icons.REVIEW,
     iconType: 'mco',
     targetRoute: 'MyReviews',
   },
@@ -61,7 +61,7 @@ const PROFILE_ACTIONS = [
     id: 'set',
     label: 'Settings',
     label_ar: 'الإعدادات',
-    icon: 'settings',
+    icon: app_icons.SETTING,
     iconType: 'ion',
     targetRoute: 'Settings',
   },
@@ -96,6 +96,7 @@ const ProfileScreen = () => {
             setLoading(false);
           }
         } catch (error) {
+          setLoading(false);
           console.log('Profile Sync Error Details:', error);
           Alert.alert(t(i18nKey.ALERTS.SYNCERR), t(i18nKey.ALERTS.PROFILE_ERR));
         } finally {
@@ -163,21 +164,15 @@ const ProfileScreen = () => {
     dispatch(setGuest());
   }, []);
 
-  const renderIcon = item => (
-    <GradientIcon
-      name={item.icon}
-      size={METRICS.moderateScale(26)}
-      Library={IonIcon}
-    />
-  );
+  const renderIcon = item => <Image source={item.icon} resizeMode="contain" />;
 
   const renderContent = useCallback(() => {
     if (isGuest) {
       return (
         <View style={styles.body}>
           <Image
-            source={app_icons.emptyHome}
-            resizeMode="cover"
+            source={app_images.GUESTPLACEHOLDER}
+            resizeMode="contain"
             style={styles.emptyImage}
           />
           <Text style={styles.placeholderText}>
@@ -213,22 +208,11 @@ const ProfileScreen = () => {
               activeOpacity={0.8}
               onPress={handleUpdateProfile}
             >
-              <LinearGradient
-                colors={[
-                  COLORS.GRADIENT_1,
-                  COLORS.GRADIENT_2,
-                  COLORS.GRADIENT_3,
-                ]}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
-                style={styles.cameraGradient}
-              >
-                <Icon
-                  name="edit-3"
-                  size={METRICS.moderateScale(14)}
-                  color={COLORS.WHITE}
-                />
-              </LinearGradient>
+              <Image
+                source={app_icons.EDITPROFIE}
+                resizeMode="contain"
+                //style={styles.cameraGradient}
+              />
             </TouchableOpacity>
           </View>
           <Text style={styles.username}>
@@ -238,20 +222,11 @@ const ProfileScreen = () => {
           <View style={styles.balanceContainer}>
             <TouchableOpacity activeOpacity={0.9} style={styles.balanceCard}>
               <View style={styles.balanceRow}>
-                <GradientIcon
-                  name="home"
-                  size={METRICS.moderateScale(24)}
-                  Library={IonIcon}
-                />
+                <Image source={app_icons.HOMEPROFILE} resizeMode="contain" />
               </View>
               <View style={styles.balanceColumn}>
                 <View style={styles.innerBalanceRow}>
-                  <Entypo
-                    name="back-in-time"
-                    size={METRICS.moderateScale(18)}
-                    color={COLORS.YELLOW}
-                    style={styles.right}
-                  />
+                  <Image source={app_icons.EARNHISTORY} resizeMode="contain" />
                   <Text style={styles.balanceText}>
                     {user?.balance || 2026} {CONSTANTS.INR}
                   </Text>
@@ -368,7 +343,7 @@ const styles = StyleSheet.create({
   profileCamera: {
     position: 'absolute',
     right: METRICS.scale(130),
-    bottom: METRICS.verticalScale(8),
+    bottom: METRICS.verticalScale(6),
   },
   cameraGradient: {
     width: METRICS.moderateScale(40),
@@ -426,6 +401,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   balanceText: {
+    marginLeft: METRICS.scale(5),
     fontSize: METRICS.moderateScale(18),
     fontWeight: '800',
     color: COLORS.PURPLE_TEXT,

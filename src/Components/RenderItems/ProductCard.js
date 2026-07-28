@@ -1,8 +1,8 @@
 import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import React, { memo } from 'react';
-import Icon from 'react-native-vector-icons/Ionicons';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { VARIABLES } from '../../Config/Variables';
+import { app_icons } from '../../Config/Icons';
 
 export const ProductCard = memo(
   ({
@@ -36,11 +36,7 @@ export const ProductCard = memo(
               onPress={onStar}
               activeOpacity={0.7}
             >
-              <Icon
-                name="star-outline"
-                size={METRICS.moderateScale(16)}
-                color={COLORS.WHITE}
-              />
+              <Image source={app_icons.FAV} resizeMode="contain" />
               <Text style={styles.favouriteText}>{favouriteCount}</Text>
             </TouchableOpacity>
           </View>
@@ -51,21 +47,16 @@ export const ProductCard = memo(
               onPress={onStar}
               activeOpacity={0.7}
             >
-              <Icon
-                name="star-outline"
-                size={METRICS.moderateScale(16)}
-                color={COLORS.WHITE}
-              />
+              <Image source={app_icons.FAV} resizeMode="contain" />
             </TouchableOpacity>
             <TouchableOpacity
               style={[styles.icon, onFavourite && styles.heartBadge]}
               onPress={onFavourite}
               activeOpacity={0.7}
             >
-              <Icon
-                name={onFavourite ? 'heart' : 'heart-outline'}
-                size={METRICS.moderateScale(16)}
-                color={onFavourite ? COLORS.RED : COLORS.WHITE}
+              <Image
+                source={onFavourite ? app_icons.LIKEDCARD : app_icons.LIKE}
+                resizeMode="contain"
               />
             </TouchableOpacity>
           </View>
@@ -91,15 +82,12 @@ export const ProductCard = memo(
 const styles = StyleSheet.create({
   cardContainer: {
     width: METRICS.PRODUCT_CARD_WIDTH,
-    height: METRICS.PRODUCT_CARD_WIDTH,
+    height: METRICS.PRODUCT_CARD_HEIGHT,
     borderRadius: METRICS.moderateScale(24),
     overflow: 'hidden',
     backgroundColor: COLORS.GRAY_320,
     position: 'relative',
     marginVertical: METRICS.verticalScale(8),
-    marginLeft: METRICS.scale(1),
-    marginRight: METRICS.scale(16),
-    marginBottom: METRICS.verticalScale(10),
     shadowColor: COLORS.SHADOW,
     shadowOpacity: 0.05,
     shadowOffset: { width: 0, height: 4 },

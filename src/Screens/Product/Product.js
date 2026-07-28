@@ -3,12 +3,10 @@ import {
   View,
   FlatList,
   TouchableOpacity,
-  Alert,
   Image,
   Text,
 } from 'react-native';
 import React, { useEffect, useState } from 'react';
-import LinearGradient from 'react-native-linear-gradient';
 import {
   GlobalHeader,
   LoadingIndicator,
@@ -17,10 +15,9 @@ import {
 import { withGradientBG } from '../../Components/HOC';
 import { ProductCard } from '../../Components/RenderItems';
 import { METRICS, COLORS } from '../../Config/AppStyling';
-import Icon from 'react-native-vector-icons/Ionicons';
 import { apiService } from '../../Helpers';
 import { useSelector, useDispatch } from 'react-redux';
-import { app_icons } from '../../Config/Icons';
+import { app_icons, app_images } from '../../Config/Icons';
 import { setGuest } from '../../Redux/Slices/authSlice';
 import { CONSTANTS } from '../../Config/Constants';
 import { navigate, replace } from '../../Helpers/Navigation';
@@ -62,6 +59,7 @@ const Product = () => {
             setEmpty(true);
             setLoading(false);
           }
+          setLoading(false);
           console.log('Error fetching seller list: ', error);
           return;
         }
@@ -87,8 +85,8 @@ const Product = () => {
       {isGuest ? (
         <View style={styles.body}>
           <Image
-            source={app_icons.emptyHome}
-            resizeMode="cover"
+            source={app_images.GUESTPLACEHOLDER}
+            resizeMode="contain"
             style={styles.emptyImage}
           />
           <Text style={styles.placeholderText}>
@@ -146,18 +144,7 @@ const Product = () => {
           activeOpacity={0.8}
           onPress={handleNav}
         >
-          <LinearGradient
-            colors={[COLORS.GRADIENT_1, COLORS.GRADIENT_2, COLORS.GRADIENT_3]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 0 }}
-            style={styles.btnGradient}
-          >
-            <Icon
-              name="add"
-              size={METRICS.moderateScale(28)}
-              color={COLORS.WHITE}
-            />
-          </LinearGradient>
+          <Image source={app_icons.PRODUCTADD} resizeMode="contain" />
         </TouchableOpacity>
       )}
     </View>
@@ -178,6 +165,7 @@ const styles = StyleSheet.create({
   rowWrapper: {
     justifyContent: 'space-between',
     marginBottom: METRICS.verticalScale(16),
+    gap: 20,
   },
   floatingBtn: {
     position: 'absolute',

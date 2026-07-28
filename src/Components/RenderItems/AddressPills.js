@@ -4,11 +4,13 @@ import {
   View,
   TouchableOpacity,
   ScrollView,
+  Image,
 } from 'react-native';
 import React, { memo, useRef } from 'react';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import LinearGradient from 'react-native-linear-gradient';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import { app_icons } from '../../Config/Icons';
 
 export const AddressPills = memo(
   ({
@@ -42,32 +44,12 @@ export const AddressPills = memo(
               activeOpacity={0.7}
             >
               {isSelected ? (
-                <LinearGradient
-                  colors={[
-                    COLORS.GRADIENT_1,
-                    COLORS.GRADIENT_2,
-                    COLORS.GRADIENT_3,
-                  ]}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 0 }}
-                  style={styles.gradient}
-                >
-                  <Icon
-                    name="check"
-                    size={METRICS.moderateScale(22)}
-                    color={COLORS.WHITE}
-                    style={styles.checkmark}
-                  />
-                </LinearGradient>
+                <Image source={app_icons.ADDRESSSELECT} resizeMode="contain" />
               ) : (
-                <View style={styles.emptyCircle}>
-                  <Icon
-                    name="check"
-                    size={METRICS.moderateScale(22)}
-                    color={COLORS.GRAY_800}
-                    style={styles.checkmark}
-                  />
-                </View>
+                <Image
+                  source={app_icons.ADDRESSUNSELECT}
+                  resizeMode="contain"
+                />
               )}
             </TouchableOpacity>
             <View style={styles.addressInfoWrapper}>
@@ -82,50 +64,24 @@ export const AddressPills = memo(
               </Text>
             </View>
             <View style={styles.actionButtonsColumn}>
-              <LinearGradient
-                colors={[
-                  COLORS.GRADIENT_1,
-                  COLORS.GRADIENT_2,
-                  COLORS.GRADIENT_3,
-                ]}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
-                style={styles.gradient}
+              <TouchableOpacity
+                style={styles.circleButton}
+                onPress={() => handleEditAddress(item)}
+                activeOpacity={0.7}
               >
-                <TouchableOpacity
-                  style={styles.circleButton}
-                  onPress={() => handleEditAddress(item)}
-                  activeOpacity={0.7}
-                >
-                  <Icon
-                    name="edit"
-                    size={METRICS.moderateScale(20)}
-                    color={COLORS.WHITE}
-                  />
-                </TouchableOpacity>
-              </LinearGradient>
-              <LinearGradient
-                colors={[
-                  COLORS.GRADIENT_1,
-                  COLORS.GRADIENT_2,
-                  COLORS.GRADIENT_3,
-                ]}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
-                style={styles.gradient}
+                <Image source={app_icons.ADDRESSEDIT} resizeMode="contain" />
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.circleButton}
+                onPress={opneMaps}
+                activeOpacity={0.7}
               >
-                <TouchableOpacity
-                  style={styles.circleButton}
-                  onPress={opneMaps}
-                  activeOpacity={0.7}
-                >
-                  <Icon
-                    name="navigation"
-                    size={METRICS.moderateScale(20)}
-                    color={COLORS.WHITE}
-                  />
-                </TouchableOpacity>
-              </LinearGradient>
+                <Image
+                  source={app_icons.ADDRESSNAVIGATE}
+                  resizeMode="contain"
+                />
+              </TouchableOpacity>
             </View>
           </View>
 
@@ -203,7 +159,7 @@ const styles = StyleSheet.create({
   actionButtonsColumn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: METRICS.moderateScale(8),
+    gap: METRICS.moderateScale(4),
   },
   circleButton: {
     width: METRICS.scale(32),

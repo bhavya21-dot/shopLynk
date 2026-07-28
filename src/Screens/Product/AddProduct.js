@@ -8,6 +8,7 @@ import {
   Platform,
   Keyboard,
   ScrollView,
+  Image,
 } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
@@ -33,6 +34,7 @@ import { CONSTANTS } from '../../Config/Constants';
 import { goBack, popToTop, navigate } from '../../Helpers/Navigation';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
+import { app_icons } from '../../Config/Icons';
 
 let persistedScroll = 0;
 
@@ -684,18 +686,19 @@ const AddProduct = ({ route }) => {
                         <Text style={styles.label}>{item.label}</Text>
                       </View>
                       <TouchableOpacity
-                        style={styles.toggle}
+                        //style={styles.toggle}
                         activeOpacity={0.8}
                         onPress={() => handleToggleSwitch(item.id)}
                       >
-                        <View
-                          style={[
-                            styles.toggleContainer,
-                            item.value && styles.toggleActive,
-                          ]}
-                        >
-                          <View style={styles.toggleCircle} />
-                        </View>
+                        <Image
+                          source={
+                            item.value
+                              ? app_icons.SWITCHON
+                              : app_icons.SWITCHOFF
+                          }
+                          resizeMode="contain"
+                          style={styles.toggle}
+                        />
                       </TouchableOpacity>
                     </View>
                     {showSubSelector && (

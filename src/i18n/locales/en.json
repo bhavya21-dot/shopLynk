@@ -49,6 +49,7 @@
   "name": "Enter your name",
   "email": "Enter your email ID",
   "password": "Enter your password",
+  "confirmPass": "Confirm your new password",
   "phone": "Enter your contact number",
   "dob": "Select your birthdate",
   "gender": "e.g. Male / Female",
@@ -71,6 +72,7 @@
 
 "labels":{  
   "password": "Password",
+  "confirmPassword": "Confirm Password",
   "fullName": "Full Name",
   "house": "House /Building No.",
   "street": "Street Name",

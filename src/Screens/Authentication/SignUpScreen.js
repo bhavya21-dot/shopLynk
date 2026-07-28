@@ -32,6 +32,7 @@ import { navigate, replace } from '../../Helpers/Navigation';
 import { validateEmail } from '../../Helpers/Validator';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
+import { app_icons } from '../../Config/Icons';
 
 const SignUpScreen = () => {
   const { t } = useTranslation();
@@ -128,6 +129,7 @@ const SignUpScreen = () => {
         console.log('Selected Image from camera: ', selectedImage);
       })
       .catch(error => {
+        setVisible(false);
         if (error.message !== 'User cancelled image selection') {
         }
       });
@@ -267,22 +269,11 @@ const SignUpScreen = () => {
               activeOpacity={0.8}
               onPress={() => setPickerVisible(true)}
             >
-              <LinearGradient
-                colors={[
-                  COLORS.GRADIENT_1,
-                  COLORS.GRADIENT_2,
-                  COLORS.GRADIENT_3,
-                ]}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
+              <Image
+                source={app_icons.PROFILECAMERA}
+                resizeMode="contain"
                 style={styles.cameraGradient}
-              >
-                <MCoIcon
-                  name="camera"
-                  size={METRICS.moderateScale(14)}
-                  color={COLORS.WHITE}
-                />
-              </LinearGradient>
+              />
             </TouchableOpacity>
           </View>
 

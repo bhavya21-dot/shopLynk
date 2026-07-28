@@ -1,26 +1,28 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, ImageBackground, Image } from 'react-native';
 import React from 'react';
-import { LinearGradient } from 'react-native-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { COLORS } from '../../Config/AppStyling';
+import { app_icons, app_images } from '../../Config/Icons';
+import { METRICS } from '../../Config/AppStyling';
 
 const withGradientBG = WrappedComp => {
   return function WofG(props) {
     return (
-      <LinearGradient
-        colors={[
-          COLORS.BG_GRADIENT_1,
-          COLORS.BG_GRADIENT_2,
-          COLORS.BG_GRADIENT_3,
-        ]}
-        start={{ x: 0, y: 1 }}
-        end={{ x: 1, y: 0 }}
-        style={styles.container}
-      >
-        <SafeAreaView style={styles.safe}>
-          <WrappedComp {...props} />
-        </SafeAreaView>
-      </LinearGradient>
+      <>
+        <ImageBackground
+          source={app_images.BACKGROUND}
+          style={styles.container}
+          resizeMode="cover"
+        >
+          <Image
+            source={app_icons.BGLOGO}
+            style={styles.watermarkImage}
+            resizeMode="contain"
+          />
+          <SafeAreaView style={styles.safe}>
+            <WrappedComp {...props} />
+          </SafeAreaView>
+        </ImageBackground>
+      </>
     );
   };
 };
@@ -33,5 +35,13 @@ const styles = StyleSheet.create({
   },
   safe: {
     flex: 1,
+  },
+  watermarkImage: {
+    position: 'absolute',
+    top: 40,
+    right: 60,
+    width: 280,
+    height: 120,
+    alignSelf: 'center',
   },
 });

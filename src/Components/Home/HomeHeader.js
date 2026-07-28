@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import LinearGradient from 'react-native-linear-gradient';
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -10,6 +10,7 @@ import { CONSTANTS } from '../../Config/Constants';
 import { t } from 'i18next';
 import { i18nKey } from '../../i18n/locales/keys';
 import { useToggleLng } from '../Hooks/useToggleLng';
+import { app_icons } from '../../Config/Icons';
 
 const HomeHeader = ({ isGuest }) => {
   const toggleLng = useToggleLng();
@@ -48,14 +49,11 @@ const HomeHeader = ({ isGuest }) => {
   return (
     <View style={styles.headerContainer}>
       <View style={styles.profileRow}>
-        <LinearGradient
-          colors={[COLORS.GRADIENT_1, COLORS.GRADIENT_2, COLORS.GRADIENT_3]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
-          style={styles.profileCircle}
-        >
-          <Text style={styles.logoText}>S</Text>
-        </LinearGradient>
+        <Image
+          source={app_icons.HEADERLOGO}
+          resizeMode="contain"
+          style={styles.logoImage}
+        />
 
         {isGuest ? (
           <View style={styles.guestStyle}>
@@ -89,15 +87,11 @@ const HomeHeader = ({ isGuest }) => {
 
       <View style={styles.headerIcons}>
         <TouchableOpacity style={styles.iconBtn}>
-          <Icon
-            name="notifications-outline"
-            size={METRICS.moderateScale(24)}
-            color={COLORS.ICON_BLACK}
-          />
+          <Image source={app_icons.NOTIFICATION} resizeMode="contain" />
           <View style={styles.notificationDot} />
         </TouchableOpacity>
-        <TouchableOpacity style={[styles.iconBtn, styles.spaceLeft]}>
-          <Icon name="grid-outline" size={22} color={COLORS.ICON_BLACK} />
+        <TouchableOpacity style={styles.iconBtn}>
+          <Image source={app_icons.MENU} resizeMode="contain" />
         </TouchableOpacity>
         <TouchableOpacity style={styles.lngBtn} onPress={toggleLng}>
           <Icon
@@ -171,6 +165,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
+  logoImage: {
+    marginRight: METRICS.moderateScale(10),
+  },
   iconBtn: {
     width: METRICS.scale(40),
     height: METRICS.scale(40),
@@ -178,18 +175,6 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  notificationDot: {
-    position: 'absolute',
-    top: METRICS.verticalScale(10),
-    right: METRICS.scale(11),
-    width: METRICS.scale(7),
-    height: METRICS.scale(7),
-    borderRadius: METRICS.scale(3.5),
-    backgroundColor: COLORS.GOOGLE_ICON,
-  },
-  spaceLeft: {
-    marginLeft: METRICS.scale(20),
   },
   guestStyle: {
     flex: 1,

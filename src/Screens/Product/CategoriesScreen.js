@@ -28,6 +28,7 @@ const CategoriesScreen = ({ route }) => {
   const { t } = useTranslation();
   const { selectedCategory } = useSelector(state => state.product.form);
   const { lng } = useSelector(state => state.auth);
+  const isArabic = lng !== 'en';
   const fromScreen = route.params?.from;
   const multiSelect = fromScreen === 'Filter';
   //console.log('Screen calling Categories screen: ', fromScreen);
@@ -51,13 +52,6 @@ const CategoriesScreen = ({ route }) => {
       });
     } else {
       setSelectedCategoryId(id);
-    }
-  };
-  const setLng = () => {
-    if (lng === 'en') {
-      return false;
-    } else {
-      return true;
     }
   };
 
@@ -158,13 +152,13 @@ const CategoriesScreen = ({ route }) => {
               style={[styles.categoryLabel, isSelected && styles.labelSelected]}
               numberOfLines={2}
             >
-              {setLng ? item.name_ar : item.name}
+              {isArabic ? item.name_ar : item.name}
             </Text>
           </View>
         </TouchableOpacity>
       );
     },
-    [selectedCategoryId],
+    [selectedCategoryId, isArabic, multiSelect, handleSelectedCategory],
   );
 
   return (

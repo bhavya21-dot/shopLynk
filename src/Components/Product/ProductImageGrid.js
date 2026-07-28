@@ -2,9 +2,9 @@ import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import React from 'react';
 import { METRICS, COLORS } from '../../Config/AppStyling';
 import Icon from 'react-native-vector-icons/Ionicons';
-import { CONSTANTS } from '../../Config/Constants';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
+import { app_icons } from '../../Config/Icons';
 
 const ProductImageGrid = ({
   cover,
@@ -31,11 +31,7 @@ const ProductImageGrid = ({
             style={styles.deleteIcon}
             onPress={onRemoveCover}
           >
-            <Icon
-              name="close-circle"
-              size={METRICS.moderateScale(24)}
-              color={COLORS.RED}
-            />
+            <Image source={app_icons.REMOVEIMAGE} resizeMode="contain" />
           </TouchableOpacity>
         </View>
       ) : (
@@ -67,11 +63,7 @@ const ProductImageGrid = ({
               activeOpacity={0.8}
               onPress={() => onRemovePhoto(index)}
             >
-              <Icon
-                name="close-circle"
-                size={METRICS.moderateScale(20)}
-                color={COLORS.RED}
-              />
+              <Image source={app_icons.REMOVEIMAGE} resizeMode="contain" />
             </TouchableOpacity>
           </View>
         ))}
@@ -82,11 +74,7 @@ const ProductImageGrid = ({
             onPress={onPickPhotos}
             activeOpacity={0.7}
           >
-            <Icon
-              name="images-outline"
-              size={METRICS.moderateScale(26)}
-              color={COLORS.TITLE}
-            />
+            <Image source={app_icons.ADDPRODUCTPHOTO} resizeMode="contain" />
             <Text style={styles.addText}>
               {t(i18nKey.FORMPLACEHOLDERS.ADDPHOTO)}
             </Text>

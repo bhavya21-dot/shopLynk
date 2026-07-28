@@ -5,21 +5,44 @@ import LinearGradient from 'react-native-linear-gradient';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { navigate } from '../../Helpers/Navigation';
+import { app_svgs } from '../../Config/Icons';
 
 const TABS = [
-  { name: CONSTANTS.DASHBOARD, icon: 'home' },
-  { name: CONSTANTS.NAV.CART, icon: 'compass-outline' },
-  { name: CONSTANTS.NAV.PRODUCTS, icon: 'cube-outline' },
-  { name: CONSTANTS.NAV.STORE, icon: 'bag-outline' },
-  { name: CONSTANTS.NAV.PROFILE, icon: 'person' },
+  {
+    name: CONSTANTS.DASHBOARD,
+    icon: app_svgs.HOMETABWHITE,
+    activeIcon: app_svgs.HOMETABFILLED,
+  },
+  {
+    name: CONSTANTS.NAV.CART,
+    icon: app_svgs.CARTTABWHITE,
+    activeIcon: app_svgs.CARTTABFILLED,
+  },
+  {
+    name: CONSTANTS.NAV.PRODUCTS,
+    icon: app_svgs.PRODUCTTABWHITE,
+    activeIcon: app_svgs.PRODUCTTABFILLED,
+  },
+  {
+    name: CONSTANTS.NAV.STORE,
+    icon: app_svgs.STORETABWHITE,
+    activeIcon: app_svgs.STORETABFILLED,
+  },
+  {
+    name: CONSTANTS.NAV.PROFILE,
+    icon: app_svgs.PROFILETABWHITE,
+    activeIcon: app_svgs.PROFILETABFILLED,
+  },
 ];
 const FloatingBottomNavBar = ({ state, navigation }) => {
+  const iconSize = METRICS.moderateScale(22);
   return (
     <View style={styles.wrapper}>
       <View style={styles.container}>
         {state.routes.map((route, index) => {
           const isSelected = state.index === index;
           const tabs = TABS[index];
+          const IconComponent = isSelected ? tabs?.activeIcon : tabs?.icon;
 
           const onPress = () => {
             const event = navigation.emit({
@@ -48,11 +71,14 @@ const FloatingBottomNavBar = ({ state, navigation }) => {
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 0 }}
                 >
-                  <Icon
-                    name={tabs.icon}
-                    size={METRICS.moderateScale(22)}
-                    color={COLORS.WHITE}
-                  ></Icon>
+                  {IconComponent && (
+                    <IconComponent
+                      width={iconSize}
+                      height={iconSize}
+                      //fill={COLORS.WHITE}
+                      color={COLORS.WHITE}
+                    />
+                  )}
                   <Text style={styles.activePillText}>{tabs.name}</Text>
                 </LinearGradient>
               </TouchableOpacity>
@@ -64,11 +90,14 @@ const FloatingBottomNavBar = ({ state, navigation }) => {
               onPress={onPress}
               style={styles.iconWrapper}
             >
-              <Icon
-                name={tabs.icon}
-                size={METRICS.moderateScale(22)}
-                color={COLORS.ICON_COLOR}
-              />
+              {IconComponent && (
+                <IconComponent
+                  width={iconSize}
+                  height={iconSize}
+                  //fill={COLORS.WHITE}
+                  color={COLORS.WHITE}
+                />
+              )}
             </TouchableOpacity>
           );
         })}

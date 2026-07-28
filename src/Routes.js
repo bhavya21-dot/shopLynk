@@ -10,6 +10,7 @@ import {
 } from './Screens/Authentication';
 import { HomeScreen, FilterSettings } from './Screens/Home';
 import { ProfileScreen, UpdateProfile } from './Screens/Profile';
+import Splash from './Screens/Splash';
 import {
   AddProduct,
   CategoriesScreen,
@@ -72,6 +73,8 @@ const Routes = () => {
   const { token } = useSelector(state => state.auth);
   const [isGuest, setIsGuest] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [showSplash, setShowSplash] = useState(true);
+  const [loaded, setLoaded] = useState(false);
   const [addressLoaded, setAddressLoaded] = useState(false);
   const access = !!token || isGuest;
 
@@ -137,11 +140,16 @@ const Routes = () => {
         }
       } catch (error) {
         console.error('Error verifying stored token: ', error);
+      } finally {
+        setLoaded(true);
       }
     };
     checkToken();
   }, [dispatch]);
 
+  // if (showSplash || !loaded) {
+  //   return <Splash onFinish={() => setShowSplash(false)} />;
+  // }
   return (
     <>
       <NavigationContainer ref={navigationRef}>

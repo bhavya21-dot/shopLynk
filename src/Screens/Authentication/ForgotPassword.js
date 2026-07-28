@@ -13,7 +13,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import Icon from 'react-native-vector-icons/Ionicons';
 import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
-import { Button } from '../../Components/Common';
+import { Button, FormInput } from '../../Components/Common';
 import { apiService } from '../../Helpers';
 import { formatTime } from '../../Helpers/DateTimeFormat';
 import { replace } from '../../Helpers/Navigation';
@@ -21,8 +21,11 @@ import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { LoaderModal } from '../../Components/Modals';
 import { i18nKey } from '../../i18n/locales/keys';
+import { app_icons } from '../../Config/Icons';
+import { useTranslation } from 'react-i18next';
 
 export const EmailStep = ({ email, setEmail, onNext, back }) => {
+  const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
   const handleSend = async () => {
     const formData = new FormData();
@@ -62,28 +65,19 @@ export const EmailStep = ({ email, setEmail, onNext, back }) => {
       </View>
       <Text style={styles.subtitle}>{CONSTANTS.SUBTITLES.MAIL_SUBTITLE}</Text>
       <View style={styles.inputContainer}>
-        <Text style={styles.inputLabel}>{CONSTANTS.EMAIL_ID}</Text>
-        <View style={styles.inputRow}>
-          <MCoIcon
-            name="email-outline"
-            size={METRICS.moderateScale(20)}
-            color={COLORS.PURPLE}
-            style={styles.icon}
-          />
-          <TextInput
-            style={styles.textInput}
-            placeholder="Enter your email"
-            placeholderTextColor={COLORS.PLACEHOLDER}
-            value={email}
-            onChangeText={setEmail}
-            autoCapitalize="none"
-            autoFocus
-          />
-          <LoaderModal
-            visible={visible}
-            message={CONSTANTS.LOADER_MESSAGES.EMAIL}
-          />
-        </View>
+        <FormInput
+          iconName={app_icons.EMAIL}
+          label={t(i18nKey.LABELS.EMAIL)}
+          placeholder={t(i18nKey.FORMPLACEHOLDERS.EMAIL)}
+          value={email}
+          onChangeText={setEmail}
+          autoCapitalize="none"
+          autoFocus={true}
+        />
+        <LoaderModal
+          visible={visible}
+          message={CONSTANTS.LOADER_MESSAGES.EMAIL}
+        />
       </View>
       <View style={styles.buttonContainer}>
         <Button text={CONSTANTS.SEND} onPress={handleSend} />
@@ -100,6 +94,7 @@ const PasswordStep = ({
   confirmPassword,
   setConfirmPassword,
 }) => {
+  const { t } = useTranslation();
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [confrimPasswordVisible, setConfirmPasswordVisible] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -139,64 +134,45 @@ const PasswordStep = ({
       </View>
       <Text style={styles.subtitle}>{CONSTANTS.SUBTITLES.PASS_SUBTITLE}</Text>
       <View style={styles.inputContainer}>
-        <Text style={styles.inputLabel}>{CONSTANTS.PASSWORD}</Text>
-        <View style={styles.inputRow}>
-          <MCoIcon
-            name="lock-outline"
-            size={METRICS.moderateScale(20)}
-            color={COLORS.PURPLE}
-            style={styles.icon}
-          />
-          <TextInput
+        {/* <TextInput
             style={styles.textInput}
             value={password}
             onChangeText={setPassword}
             secureTextEntry={!passwordVisible}
             autoFocus
             onSubmitEditing={() => passwordRef.current?.focus()}
-          />
-          <TouchableOpacity
-            onPress={() => setPasswordVisible(!passwordVisible)}
-          >
-            <Icon
-              name={passwordVisible ? 'eye-outline' : 'eye-off-outline'}
-              size={METRICS.moderateScale(20)}
-              color={COLORS.BLACK_LIGHT}
-            />
-          </TouchableOpacity>
-        </View>
+          /> */}
+        <FormInput
+          iconName={app_icons.PASSWORD}
+          label={t(i18nKey.LABELS.PASSWORD)}
+          placeholder={t(i18nKey.FORMPLACEHOLDERS.PASSWORD)}
+          value={password}
+          onChangeText={setPassword}
+          isPassword={true}
+          passwordVisible={passwordVisible}
+          setPasswordVisible={setPasswordVisible}
+          onSubmitEditing={() => passwordRef.current?.focus()}
+        />
+
         <LoaderModal
           visible={visible}
           message={CONSTANTS.LOADER_MESSAGES.PASSWORD}
         />
       </View>
       <View style={styles.inputContainer}>
-        <Text style={styles.inputLabel}>{CONSTANTS.CONFIRM_PASS}</Text>
-        <View style={styles.inputRow}>
-          <MCoIcon
-            name="lock-outline"
-            size={METRICS.moderateScale(20)}
-            color={COLORS.PURPLE}
-            style={styles.icon}
-          />
-          <TextInput
-            ref={passwordRef}
-            style={styles.textInput}
-            value={confirmPassword}
-            onChangeText={setConfirmPassword}
-            secureTextEntry={!confrimPasswordVisible}
-            returnKeyType="done"
-          />
-          <TouchableOpacity
-            onPress={() => setConfirmPasswordVisible(!confrimPasswordVisible)}
-          >
-            <Icon
-              name={confrimPasswordVisible ? 'eye-outline' : 'eye-off-outline'}
-              size={METRICS.moderateScale(20)}
-              color={COLORS.BLACK_LIGHT}
-            />
-          </TouchableOpacity>
-        </View>
+        <FormInput
+          iconName={app_icons.PASSWORD}
+          label={t(i18nKey.LABELS.CONFIRMPASSWORD)}
+          placeholder={t(i18nKey.FORMPLACEHOLDERS.CONFIRMPASS)}
+          ref={passwordRef}
+          value={confirmPassword}
+          onChangeText={setConfirmPassword}
+          isPassword={true}
+          secureTextEntry={!confrimPasswordVisible}
+          returnKeyType="done"
+          passwordVisible={confrimPasswordVisible}
+          setPasswordVisible={setConfirmPasswordVisible}
+        />
       </View>
       <View style={styles.buttonContainer}>
         <Button text={CONSTANTS.SEND} onPress={handleSubmit} />

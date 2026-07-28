@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   FlatList,
   Alert,
+  Image,
 } from 'react-native';
 import React, { useCallback, useEffect, useState } from 'react';
 import { apiService } from '../../Helpers';
@@ -19,6 +20,7 @@ import { CONSTANTS } from '../../Config/Constants';
 import { goBack, replace } from '../../Helpers/Navigation';
 import { i18nKey } from '../../i18n/locales/keys';
 import { useTranslation } from 'react-i18next';
+import { app_icons } from '../../Config/Icons';
 
 const SubCategory = ({ route }) => {
   const { t } = useTranslation();
@@ -124,20 +126,9 @@ const SubCategory = ({ route }) => {
             {setLng ? item.name_ar : item.name}
           </Text>
           {isSelected ? (
-            <LinearGradient
-              colors={[COLORS.GRADIENT_1, COLORS.GRADIENT_2, COLORS.GRADIENT_3]}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
-              style={styles.circleSelected}
-            >
-              <Icon
-                name="check"
-                size={METRICS.moderateScale(22)}
-                color={COLORS.WHITE}
-              />
-            </LinearGradient>
+            <Image source={app_icons.SELECTED} resizeMode="contain" />
           ) : (
-            <View style={styles.circle} />
+            <Image source={app_icons.RADIOFF} resizeMode="contain" />
           )}
         </TouchableOpacity>
       );

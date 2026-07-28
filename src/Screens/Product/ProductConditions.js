@@ -44,6 +44,7 @@ const ProductConditions = ({ navigation }) => {
         setConditions(allConditions);
         setLoading(false);
       } catch (error) {
+        setLoading(false);
         Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.CONDITIONERR));
         console.log('Error for conditions: ', error);
       }

@@ -8,6 +8,7 @@ import {
   Alert,
   PermissionsAndroid,
   Keyboard,
+  Image,
 } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
@@ -22,6 +23,7 @@ import { CONSTANTS } from '../../Config/Constants';
 import { goBack } from '../../Helpers/Navigation';
 import { i18nKey } from '../../i18n/locales/keys';
 import { useTranslation } from 'react-i18next';
+import { app_icons } from '../../Config/Icons';
 
 const AddAddressScreen = ({ route }) => {
   const { t } = useTranslation();
@@ -174,6 +176,7 @@ const AddAddressScreen = ({ route }) => {
         }
       }
     } catch (error) {
+      setVisible(false);
       setError(true);
       setMessage(error?.message);
       console.log('Address Save Error:', error);
@@ -208,7 +211,6 @@ const AddAddressScreen = ({ route }) => {
               provider={PROVIDER_DEFAULT}
               style={styles.map}
               initialRegion={region}
-              onRegionChangeComplete={handleRegionChange}
               onPress={event => {
                 const { latitude, longitude } = event.nativeEvent.coordinate;
                 handleRegionChange({ latitude, longitude });
@@ -221,7 +223,10 @@ const AddAddressScreen = ({ route }) => {
                 }}
                 title={t(i18nKey.HEADER.DELIVERYLOCATION)}
                 description={CONSTANTS.DELIVERY_DESCRIPTION}
-              />
+                image={app_icons.MAPPIN}
+              >
+                <Image source={app_icons.MAPPIN} resizeMode="contain" />
+              </Marker>
             </MapView>
 
             <View style={styles.coordinatesBar}>

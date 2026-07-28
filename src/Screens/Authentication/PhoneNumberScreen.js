@@ -54,6 +54,7 @@ const PhoneNumberScreen = ({ route }) => {
       setVisible(false);
       return response.data;
     } catch (error) {
+      setVisible(false);
       Alert.alert(
         t(i18nKey.ALERTS.ERROR) || error.message,
         t(i18nKey.ALERTS.FAILOTP),

@@ -152,7 +152,7 @@ const ManageAddressScreen = ({ navigation }) => {
       ) : isGuest ? (
         <View style={styles.body}>
           <Image
-            source={app_icons.emptyHome}
+            source={app_icons.EMPTYHOME}
             resizeMode="cover"
             style={styles.emptyImage}
           />

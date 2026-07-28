@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import React from 'react';
 import { METRICS, COLORS } from '../../Config/AppStyling';
-import { app_icons } from '../../Config/Icons';
+import { app_icons, app_images } from '../../Config/Icons';
 import { CONSTANTS } from '../../Config/Constants';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
@@ -26,7 +26,7 @@ const NoAddressModal = ({ visible, onClose, onManage }) => {
         <View style={styles.container}>
           <View style={styles.imageContainer}>
             <Image
-              source={app_icons.modal}
+              source={app_images.ADDRESSMODALPLACEHOLDER}
               style={styles.image}
               resizeMode="cover"
             />

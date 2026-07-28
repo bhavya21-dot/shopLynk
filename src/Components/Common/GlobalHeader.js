@@ -1,10 +1,11 @@
 import React, { memo } from 'react';
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import MDIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { useToggleLng } from '../Hooks/useToggleLng';
+import { app_icons } from '../../Config/Icons';
 
 const GlobalHeader = ({
   title,
@@ -32,21 +33,13 @@ const GlobalHeader = ({
       <View style={styles.actionsRow}>
         {isSearch && (
           <TouchableOpacity onPress={onSearchPress} style={styles.iconPadding}>
-            <Icon
-              name="search-outline"
-              size={METRICS.moderateScale(24)}
-              color={COLORS.ICON_BLACK}
-            />
+            <Image source={app_icons.SEARCH} resizeMode="contain" />
           </TouchableOpacity>
         )}
 
         {isFilter && (
           <TouchableOpacity onPress={onFilterPress} style={styles.iconPadding}>
-            <MDIcon
-              name="tune-variant"
-              size={METRICS.moderateScale(24)}
-              color={COLORS.ICON_BLACK}
-            />
+            <Image source={app_icons.FILTER} resizeMode="contain" />
           </TouchableOpacity>
         )}
 
@@ -65,11 +58,7 @@ const GlobalHeader = ({
             onPress={onNotificationPress}
             style={styles.iconPadding}
           >
-            <Icon
-              name="notifications-outline"
-              size={METRICS.moderateScale(18)}
-              color={COLORS.ICON_BLACK}
-            />
+            <Image source={app_icons.NOTIFICATION} resizeMode="contain" />
           </TouchableOpacity>
         )}
         {isLng && (

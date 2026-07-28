@@ -66,6 +66,7 @@ const OtpScreen = ({ route }) => {
           };
           sendGoogleReq();
         } catch (error) {
+          setVisible(false);
           Alert.alert(
             t(i18nKey.ALERTS.FAILED),
             'Unable to register user socially',
@@ -77,6 +78,7 @@ const OtpScreen = ({ route }) => {
         replace(CONSTANTS.NAV.MAIN);
       }
     } catch (error) {
+      setVisible(false);
       Alert.alert(
         t(i18nKey.ALERTS.ERROR) || error.message,
         'Invalid code entered',

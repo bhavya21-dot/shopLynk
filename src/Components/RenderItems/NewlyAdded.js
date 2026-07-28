@@ -4,6 +4,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import { METRICS, COLORS } from '../../Config/AppStyling';
 import { VARIABLES } from '../../Config/Variables';
 import { CONSTANTS } from '../../Config/Constants';
+import { app_icons } from '../../Config/Icons';
 
 export const NewlyAdded = memo(({ item, isOutOfStock = true }) => {
   const IMAGE_URI = `${VARIABLES.BASE_URL}upload/product_cover/`;
@@ -30,11 +31,7 @@ export const NewlyAdded = memo(({ item, isOutOfStock = true }) => {
 
       <View style={styles.buttons}>
         <TouchableOpacity activeOpacity={0.9} style={styles.heartIcon}>
-          <Icon
-            name="heart"
-            size={METRICS.moderateScale(16)}
-            color={COLORS.RED}
-          />
+          <Image source={app_icons.LIKEDLIST} resizeMode="contain" />
         </TouchableOpacity>
         {isOutOfStock && (
           <View style={styles.outOfStock}>

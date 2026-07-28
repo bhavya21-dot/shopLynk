@@ -1,20 +1,25 @@
-import { StyleSheet, View, TouchableOpacity, TextInput } from 'react-native';
+import {
+  StyleSheet,
+  View,
+  TouchableOpacity,
+  TextInput,
+  Image,
+} from 'react-native';
 import React from 'react';
 import Icon from 'react-native-vector-icons/Ionicons';
-import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
+import { app_icons } from '../../Config/Icons';
 
 const SearchBar = ({ search, setSearch, onFilter }) => {
   const { t } = useTranslation();
   return (
     <View style={styles.searchRow}>
       <View style={styles.searchBar}>
-        <Icon
-          name="search-outline"
-          size={METRICS.moderateScale(20)}
-          color={COLORS.GRAY_600}
+        <Image
+          source={app_icons.SEARCHBARICON}
+          resizeMode="contain"
           style={styles.icon}
         />
         <TextInput
@@ -27,11 +32,7 @@ const SearchBar = ({ search, setSearch, onFilter }) => {
 
         {search.length > 0 && (
           <TouchableOpacity onPress={() => setSearch('')}>
-            <Icon
-              name="close-outline"
-              size={METRICS.moderateScale(20)}
-              color={COLORS.ICON_BLACK}
-            />
+            <Image source={app_icons.SEARCHCANCEL} resizeMode="contain" />
           </TouchableOpacity>
         )}
       </View>
@@ -40,11 +41,7 @@ const SearchBar = ({ search, setSearch, onFilter }) => {
         activeOpacity={0.8}
         onPress={onFilter}
       >
-        <MCoIcon
-          name="tune-variant"
-          size={METRICS.moderateScale(22)}
-          color={COLORS.ICON_BLACK}
-        />
+        <Image source={app_icons.FILTER} resizeMode="contain" />
       </TouchableOpacity>
     </View>
   );
@@ -70,6 +67,8 @@ const styles = StyleSheet.create({
     opacity: 0.8,
   },
   icon: {
+    width: METRICS.moderateScale(21),
+    height: METRICS.moderateScale(21),
     marginRight: METRICS.scale(10),
   },
   searchInput: {
