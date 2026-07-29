@@ -2,7 +2,7 @@ import React, { memo } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import LinearGradient from 'react-native-linear-gradient';
-import { COLORS, METRICS } from '../../Config/AppStyling';
+import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 
 const SectionsTabs = ({
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignSelf: 'center',
     width: '90%',
-    height: METRICS.verticalScale(52),
+    height: METRICS.verticalScale(45),
     backgroundColor: COLORS.GRAY_300,
     borderRadius: METRICS.moderateScale(16),
     padding: METRICS.moderateScale(3),
@@ -157,15 +157,15 @@ const styles = StyleSheet.create({
     marginRight: METRICS.scale(6),
   },
   tabText: {
-    fontSize: METRICS.moderateScale(15),
-    fontWeight: '600',
+    fontSize: Typography.fontSizes.fs14,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
     letterSpacing: 0.3,
   },
   activeTabText: {
-    color: COLORS.ICON_BLACK,
+    color: COLORS.PURPLE,
   },
   inactiveTabText: {
-    color: COLORS.INACTIVE_ICON,
+    color: COLORS.BLACK_LIGHT,
   },
   badgeGradient: {
     width: METRICS.scale(18),

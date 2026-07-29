@@ -1,8 +1,6 @@
 import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import React from 'react';
-import Icon from 'react-native-vector-icons/Fontisto';
-import { GradientIcon } from '../Common';
-import { COLORS, METRICS } from '../../Config/AppStyling';
+import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { app_icons } from '../../Config/Icons';
 
 const RadioButton = ({
@@ -53,21 +51,22 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   optionText: {
-    fontSize: METRICS.moderateScale(14),
-    fontWeight: '500',
-    color: COLORS.GRAY_900,
+    fontSize: Typography.fontSizes.fs14,
+    fontFamily: Typography.fontFamily.Primary.Medium,
+    color: COLORS.BLACK_LIGHT,
     marginLeft: METRICS.scale(8),
   },
   label: {
-    fontSize: METRICS.moderateScale(12),
-    color: COLORS.GRAY_800,
+    fontSize: Typography.fontSizes.fs13,
+    fontFamily: Typography.fontFamily.Primary.Medium,
+    //color: COLORS.GRAY_800,
     marginBottom: METRICS.verticalScale(20),
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     flexShrink: 1,
-    marginBottom: METRICS.verticalScale(10),
+    marginBottom: METRICS.verticalScale(26),
     marginRight: METRICS.scale(60),
   },
 });

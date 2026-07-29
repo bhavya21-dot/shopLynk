@@ -28,7 +28,7 @@ import { SETTINGS_DUMMY_DATA } from '../../Data/AddProductSettingsData';
 import { useDispatch, useSelector } from 'react-redux';
 import { resetForm, updateForm } from '../../Redux/Slices/productSlice';
 import { apiService } from '../../Helpers';
-import { COLORS, METRICS } from '../../Config/AppStyling';
+import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { PickerModal, LoaderModal, StatusModal } from '../../Components/Modals';
 import { CONSTANTS } from '../../Config/Constants';
 import { goBack, popToTop, navigate } from '../../Helpers/Navigation';
@@ -78,6 +78,7 @@ const AddProduct = ({ route }) => {
   const productType = productForm.productType;
   const gender = productForm.gender;
   const [colors, setColors] = useState([]);
+  const [sizes, setSizes] = useState([]);
 
   // ---------- IDs to send to API ----------
   const sellMethodId = sellMethod === 'Buy Now' ? 0 : 1;
@@ -184,6 +185,22 @@ const AddProduct = ({ route }) => {
       } catch (error) {}
     };
     fetchColors();
+  }, []);
+
+  useEffect(() => {
+    const fetchSize = async () => {
+      try {
+        const response = await apiService.fetchMasterDetails();
+        //console.log('Colors from API: ', response.Master.product_size);
+        const receivedSizes = response.Master.product_size;
+        setSizes(receivedSizes);
+        return response?.Master.product_color;
+      } catch (error) {
+        Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.UNABLE_SIZE));
+        //console.log('Sizes Error: ', error);
+      }
+    };
+    fetchSize();
   }, []);
 
   const handleNav = () => {
@@ -639,14 +656,19 @@ const AddProduct = ({ route }) => {
               onSelect={handleGenderChange}
             />
 
-            <Text style={styles.label}>{t(i18nKey.LABELS.COLOR)}</Text>
+            <Text style={[styles.label, styles.colorLabel]}>
+              {t(i18nKey.LABELS.COLOR)}
+            </Text>
             <ColorGrid
               selectedColorId={productForm.color}
               onSelectColor={updateField('color')}
               colors={colors}
             />
-            <Text style={styles.label}>{t(i18nKey.LABELS.SIZE)}</Text>
+            <Text style={[styles.label, styles.sizeLabel]}>
+              {t(i18nKey.LABELS.SIZE)}
+            </Text>
             <SizeSelector
+              sizes={sizes}
               onSizeChange={size => dispatch(updateForm({ size: size }))}
               selectedSize={chosenSize}
             />
@@ -686,7 +708,6 @@ const AddProduct = ({ route }) => {
                         <Text style={styles.label}>{item.label}</Text>
                       </View>
                       <TouchableOpacity
-                        //style={styles.toggle}
                         activeOpacity={0.8}
                         onPress={() => handleToggleSwitch(item.id)}
                       >
@@ -812,9 +833,16 @@ const styles = StyleSheet.create({
     marginRight: METRICS.scale(12),
   },
   label: {
-    fontSize: METRICS.moderateScale(12),
-    color: COLORS.GRAY_800,
+    fontSize: Typography.fontSizes.fs13,
+    fontFamily: Typography.fontFamily.Primary.Medium,
+    color: COLORS.TITLE,
     marginBottom: METRICS.verticalScale(20),
+  },
+  colorLabel: {
+    marginBottom: METRICS.verticalScale(12),
+  },
+  sizeLabel: {
+    marginBottom: METRICS.verticalScale(1),
   },
   conditionalWrapper: {
     marginTop: METRICS.verticalScale(8),

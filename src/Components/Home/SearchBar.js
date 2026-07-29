@@ -7,7 +7,7 @@ import {
 } from 'react-native';
 import React from 'react';
 import Icon from 'react-native-vector-icons/Ionicons';
-import { COLORS, METRICS } from '../../Config/AppStyling';
+import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
 import { app_icons } from '../../Config/Icons';
@@ -73,8 +73,8 @@ const styles = StyleSheet.create({
   },
   searchInput: {
     flex: 1,
-    fontSize: METRICS.moderateScale(12),
-    color: COLORS.TITLE,
+    fontSize: Typography.fontSizes.fs12,
+    fontFamily: Typography.fontFamily.Primary.Medium,
   },
   filterBtn: {
     width: METRICS.scale(30),

@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import React, { memo } from 'react';
-import { COLORS, METRICS } from '../../Config/AppStyling';
+import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { VARIABLES } from '../../Config/Variables';
 import { app_icons } from '../../Config/Icons';
 
@@ -164,17 +164,17 @@ const styles = StyleSheet.create({
     width: '75%',
   },
   title: {
-    color: COLORS.TITLE,
-    fontSize: METRICS.moderateScale(14),
-    fontWeight: '700',
+    color: COLORS.WHITE,
+    fontSize: Typography.fontSizes.fs14,
+    fontFamily: Typography.fontFamily.Primary.Bold,
     textAlign: 'center',
     letterSpacing: 0.2,
     marginBottom: METRICS.verticalScale(2),
   },
   categoryText: {
-    color: COLORS.BLACK,
-    fontSize: METRICS.moderateScale(12),
-    fontWeight: '500',
+    color: COLORS.WHITE,
+    fontSize: Typography.fontSizes.fs12,
+    fontFamily: Typography.fontFamily.Primary.Medium,
     textAlign: 'center',
   },
   favouriteText: {

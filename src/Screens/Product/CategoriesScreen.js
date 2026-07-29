@@ -23,6 +23,7 @@ import { GradientIcon } from '../../Components/Common';
 import { LoaderModal } from '../../Components/Modals';
 import { i18nKey } from '../../i18n/locales/keys';
 import { useTranslation } from 'react-i18next';
+import { app_icons } from '../../Config/Icons';
 
 const CategoriesScreen = ({ route }) => {
   const { t } = useTranslation();
@@ -127,8 +128,8 @@ const CategoriesScreen = ({ route }) => {
         <TouchableOpacity
           style={[
             styles.cardContainer,
-            !isLastColumn && styles.rightDivider,
-            styles.bottomDivider,
+            // !isLastColumn && styles.rightDivider,
+            // styles.bottomDivider,
           ]}
           activeOpacity={0.8}
           onPress={() => handleSelectedCategory(item.id)}
@@ -169,6 +170,13 @@ const CategoriesScreen = ({ route }) => {
         keyExtractor={item => item.id}
         renderItem={renderItem}
         numColumns={METRICS.CATEGORY_COLUMN_COUNT}
+        ItemSeparatorComponent={() => (
+          <Image
+            source={app_icons.HORIZONTALSEPARATOR}
+            resizeMode="contain"
+            style={styles.separatorStyle}
+          />
+        )}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.listContent}
       />
@@ -300,5 +308,8 @@ const styles = StyleSheet.create({
   bottomDivider: {
     borderBottomWidth: 1,
     borderColor: COLORS.PURPLE_10,
+  },
+  separatorStyle: {
+    alignSelf: 'center',
   },
 });

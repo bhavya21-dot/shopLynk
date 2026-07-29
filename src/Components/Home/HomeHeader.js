@@ -5,7 +5,7 @@ import Icon from 'react-native-vector-icons/Ionicons';
 import { useNavigation } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 import { NoAddressModal } from '../Modals';
-import { METRICS, COLORS } from '../../Config/AppStyling';
+import { METRICS, COLORS, Typography } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { t } from 'i18next';
 import { i18nKey } from '../../i18n/locales/keys';
@@ -145,9 +145,8 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   deliverText: {
-    fontSize: METRICS.moderateScale(12),
-    color: COLORS.GRAY_600,
-    fontWeight: '500',
+    fontSize: Typography.fontSizes.fs12,
+    fontFamily: Typography.fontFamily.Primary.Medium,
   },
   addressArrow: {
     flexDirection: 'row',
@@ -155,8 +154,8 @@ const styles = StyleSheet.create({
     marginTop: METRICS.verticalScale(2),
   },
   addressText: {
-    fontSize: METRICS.moderateScale(14),
-    fontWeight: '700',
+    fontSize: Typography.fontSizes.fs14,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
     color: COLORS.TITLE,
     marginRight: METRICS.scale(4),
     maxWidth: '85%',

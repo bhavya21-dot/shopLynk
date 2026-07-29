@@ -1,10 +1,9 @@
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import React from 'react';
-import Icon from 'react-native-vector-icons/Ionicons';
-import { COLORS, METRICS } from '../../Config/AppStyling';
-import { CONSTANTS } from '../../Config/Constants';
+import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
+import { app_icons } from '../../Config/Icons';
 
 const FormSelector = ({
   label,
@@ -28,11 +27,7 @@ const FormSelector = ({
             {value ? value : placeholder}
           </Text>
 
-          <Icon
-            name="chevron-forward"
-            size={METRICS.moderateScale(18)}
-            color={COLORS.GRAY_800}
-          />
+          <Image source={app_icons.SELECTORARROW} resizeMode="contain" />
         </TouchableOpacity>
       </View>
       {showError && (
@@ -46,18 +41,17 @@ export default FormSelector;
 
 const styles = StyleSheet.create({
   container: {
-    marginVertical: METRICS.verticalScale(10),
     width: '100%',
   },
   label: {
-    fontSize: METRICS.moderateScale(12),
-    color: COLORS.TEXT_LIGHT,
-    marginBottom: METRICS.verticalScale(14),
+    fontSize: Typography.fontSizes.fs13,
+    color: COLORS.TITLE,
+    fontFamily: Typography.fontFamily.Primary.Medium,
+    marginBottom: METRICS.verticalScale(5),
   },
   selector: {
     width: '100%',
     height: METRICS.verticalScale(52),
-    backgroundColor: 'transparent',
     borderRadius: METRICS.moderateScale(12),
     borderBottomWidth: METRICS.scale(1),
     borderBottomColor: COLORS.GRAY_320,
@@ -67,9 +61,9 @@ const styles = StyleSheet.create({
     marginBottom: METRICS.verticalScale(20),
   },
   text: {
-    fontSize: METRICS.moderateScale(15),
+    fontSize: Typography.fontSizes.fs14,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
     color: COLORS.TITLE,
-    fontWeight: '500',
   },
   errorText: {
     color: COLORS.RED,

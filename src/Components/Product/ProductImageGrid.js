@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import React from 'react';
-import { METRICS, COLORS } from '../../Config/AppStyling';
+import { METRICS, COLORS, Typography } from '../../Config/AppStyling';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
@@ -50,9 +50,7 @@ const ProductImageGrid = ({
         </TouchableOpacity>
       )}
 
-      <Text style={[styles.sectionLabel, styles.spaceVertical]}>
-        {t(i18nKey.LABELS.PHOTO)}
-      </Text>
+      <Text style={styles.spaceVertical}>{t(i18nKey.LABELS.PHOTO)}</Text>
 
       <View style={styles.gridContainer}>
         {(photos || []).map((uri, index) => (
@@ -93,21 +91,22 @@ const styles = StyleSheet.create({
     width: '100%',
     marginTop: METRICS.verticalScale(15),
     marginBottom: METRICS.verticalScale(40),
+    overflow: 'hidden',
   },
   label: {
-    fontSize: METRICS.moderateScale(14),
-    fontWeight: '600',
+    fontSize: Typography.fontSizes.fs13,
+    fontFamily: Typography.fontFamily.Primary.Medium,
     color: COLORS.TITLE,
     marginBottom: METRICS.verticalScale(10),
   },
   coverContainer: {
     flex: 1,
     width: '100%',
-    height: METRICS.verticalScale(190),
-    borderRadius: METRICS.moderateScale(24),
+    height: METRICS.verticalScale(225),
+    borderRadius: METRICS.moderateScale(12),
     position: 'relative',
     backgroundColor: COLORS.WHITE,
-    overflow: 'visible',
+    overflow: 'hidden',
   },
   emptyBox: {
     flex: 1,
@@ -122,7 +121,6 @@ const styles = StyleSheet.create({
     flex: 1,
     width: '100%',
     height: '100%',
-    borderRadius: METRICS.moderateScale(24),
   },
   uploadText: {
     fontSize: METRICS.moderateScale(13),
@@ -146,7 +144,7 @@ const styles = StyleSheet.create({
   },
   gridWrapper: {
     width: METRICS.PRODUCT_IMAGE,
-    height: METRICS.PRODUCT_IMAGE,
+    height: METRICS.moderateScale(100),
     borderRadius: METRICS.moderateScale(18),
     position: 'relative',
   },
@@ -157,8 +155,8 @@ const styles = StyleSheet.create({
   },
   gridDeleteIcon: {
     position: 'absolute',
-    top: METRICS.verticalScale(-4),
-    right: METRICS.scale(-4),
+    top: METRICS.verticalScale(6),
+    right: METRICS.scale(8),
     backgroundColor: COLORS.WHITE,
     borderRadius: METRICS.moderateScale(10),
     zIndex: 3,
@@ -174,12 +172,13 @@ const styles = StyleSheet.create({
     borderColor: COLORS.RED_DARK_20,
   },
   addText: {
-    fontSize: METRICS.moderateScale(11),
-    fontWeight: '600',
-    color: COLORS.TITLE,
-    marginTop: METRICS.verticalScale(4),
+    fontSize: Typography.fontSizes.fs11,
+    fontFamily: Typography.fontFamily.Primary.Regular,
+    //color: COLORS.BLACK,
+    marginTop: METRICS.verticalScale(6),
   },
   spaceVertical: {
-    marginVertical: METRICS.verticalScale(16),
+    marginTop: METRICS.verticalScale(38),
+    marginBottom: METRICS.verticalScale(8),
   },
 });

@@ -22,7 +22,7 @@ import {
   LoadingIndicator,
   GlobalHeader,
 } from '../../Components/Common';
-import { COLORS, METRICS } from '../../Config/AppStyling';
+import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { VARIABLES } from '../../Config/Variables';
 import { logout } from '../../Redux/Slices/authSlice';
 import { app_icons, app_images } from '../../Config/Icons';
@@ -251,13 +251,13 @@ const ProfileScreen = () => {
                 </TouchableOpacity>
               ))}
             </View>
-            {user && (
+            {/* {user && (
               <Button text={t(i18nKey.BUTTONS.LOGOUT)} onPress={handleLogout} />
             )}
             <Button
               text={t(i18nKey.BUTTONS.DELETEACC)}
               onPress={handleDelete}
-            />
+            /> */}
           </View>
         </>
       );
@@ -297,20 +297,6 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     paddingBottom: METRICS.verticalScale(110),
   },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '100%',
-    height: METRICS.verticalScale(50),
-    marginBottom: METRICS.verticalScale(10),
-  },
-  title: {
-    fontSize: METRICS.moderateScale(18),
-    fontWeight: '700',
-    color: COLORS.TITLE,
-    textAlign: 'center',
-  },
   grid: {
     position: 'absolute',
     right: METRICS.moderateScale(8),
@@ -319,7 +305,7 @@ const styles = StyleSheet.create({
   },
   profileContainer: {
     alignItems: 'center',
-    marginBottom: METRICS.verticalScale(5),
+    marginVertical: METRICS.verticalScale(10),
   },
   profileCircle: {
     width: METRICS.moderateScale(120),
@@ -342,8 +328,8 @@ const styles = StyleSheet.create({
   },
   profileCamera: {
     position: 'absolute',
-    right: METRICS.scale(130),
-    bottom: METRICS.verticalScale(6),
+    right: METRICS.scale(132),
+    bottom: METRICS.verticalScale(1),
   },
   cameraGradient: {
     width: METRICS.moderateScale(40),
@@ -353,33 +339,32 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   username: {
-    fontSize: METRICS.moderateScale(20),
-    fontWeight: '700',
+    fontSize: Typography.fontSizes.fs18,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
     textAlign: 'center',
   },
   email: {
-    fontSize: METRICS.moderateScale(14),
+    fontSize: Typography.fontSizes.fs14,
+    fontFamily: Typography.fontFamily.Primary.Medium,
     color: COLORS.TITLE,
     textAlign: 'center',
-    fontWeight: '500',
-    marginTop: METRICS.verticalScale(8),
-    marginBottom: METRICS.verticalScale(20),
+    marginTop: METRICS.verticalScale(3),
+    marginBottom: METRICS.verticalScale(24),
   },
   balanceContainer: {
-    paddingHorizontal: METRICS.scale(20),
+    paddingHorizontal: METRICS.scale(16),
   },
   balanceCard: {
     width: '100%',
-    height: METRICS.verticalScale(70),
+    height: METRICS.verticalScale(72),
     backgroundColor: COLORS.PINK_5,
-    borderRadius: METRICS.moderateScale(24),
+    borderRadius: METRICS.moderateScale(18),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: METRICS.scale(20),
-    borderWidth: 1,
-    borderColor: COLORS.RED_DARK_20,
-    marginBottom: METRICS.verticalScale(20),
+    borderWidth: 0.2,
+    marginBottom: METRICS.verticalScale(16),
     shadowColor: COLORS.GRADIENT_2,
     shadowOpacity: 0.3,
     shadowOffset: { width: 0, height: 4 },
@@ -402,15 +387,15 @@ const styles = StyleSheet.create({
   },
   balanceText: {
     marginLeft: METRICS.scale(5),
-    fontSize: METRICS.moderateScale(18),
-    fontWeight: '800',
+    fontSize: Typography.fontSizes.fs16,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
     color: COLORS.PURPLE_TEXT,
   },
   balanceLabel: {
     fontSize: METRICS.moderateScale(11),
-    color: COLORS.GRAY_600,
-    fontWeight: '500',
-    marginTop: METRICS.verticalScale(2),
+    //color: COLORS.GRAY_600,
+    fontFamily: Typography.fontFamily.Primary.Medium,
+    marginTop: METRICS.verticalScale(8),
   },
   gridContainer: {
     flexDirection: 'row',
@@ -421,12 +406,11 @@ const styles = StyleSheet.create({
   },
   pill: {
     width: METRICS.PROFILE_PILL_WIDTH,
-    height: METRICS.verticalScale(78),
+    height: METRICS.verticalScale(70),
     backgroundColor: COLORS.PINK_5,
-    borderRadius: METRICS.moderateScale(24),
-    borderWidth: 1,
-    borderColor: COLORS.RED_DARK_20,
-    marginBottom: METRICS.verticalScale(16),
+    borderRadius: METRICS.moderateScale(18),
+    borderWidth: 0.2,
+    marginBottom: METRICS.verticalScale(4),
     shadowColor: COLORS.GRADIENT_2,
     shadowOpacity: 0.3,
     shadowOffset: { width: 0, height: 4 },
@@ -435,9 +419,9 @@ const styles = StyleSheet.create({
   },
   pillLabel: {
     flex: 1,
-    fontSize: METRICS.moderateScale(13),
+    fontSize: Typography.fontSizes.fs12,
+    fontFamily: Typography.fontFamily.Primary.Medium,
     marginLeft: METRICS.scale(12),
-    fontWeight: '600',
     color: COLORS.TITLE,
     lineHeight: METRICS.verticalScale(18),
     textAlign: 'right',
@@ -448,7 +432,7 @@ const styles = StyleSheet.create({
   },
   innerPill: {
     flex: 1,
-    marginTop: METRICS.verticalScale(15),
+    marginTop: METRICS.verticalScale(12),
     marginLeft: METRICS.scale(20),
     alignItems: 'flex-start',
   },

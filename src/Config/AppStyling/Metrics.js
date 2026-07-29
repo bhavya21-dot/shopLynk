@@ -30,7 +30,8 @@ const TARGET_CARD_HEIGHT =
   verticalScale(WIDTH - SCREEN_PADDING * 2 - COLUMN_GAP) / 2;
 const PRODUCT_CARD_WIDTH = WIDTH * 0.7;
 const PRODUCT_CARD_HEIGHT = WIDTH * 0.78;
-const PRODUCT_IMAGE = (WIDTH - GRID_PADDING * 2 - scale(32)) / 3;
+const PRODUCT_IMAGE = (WIDTH - GRID_PADDING * 3 - scale(32)) / 3;
+const PRODUCT_IMAGE_HEIGHT = (WIDTH - GRID_PADDING - scale(32)) / 3;
 const PROFILE_PILL_WIDTH = (WIDTH - scale(52)) / 2;
 const MAP_CONTAINER = verticalScale(HEIGHT * 0.35);
 // console.log('Scale: ', scale(14));
@@ -44,6 +45,7 @@ export const METRICS = {
   GRID_PADDING,
   BUTTON_WIDTH,
   PRODUCT_IMAGE,
+  PRODUCT_IMAGE_HEIGHT,
   PRODUCT_CARD_WIDTH,
   PRODUCT_CARD_HEIGHT,
   WIDTH,

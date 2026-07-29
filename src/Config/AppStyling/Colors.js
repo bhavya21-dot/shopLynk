@@ -7,6 +7,7 @@ export const COLORS = {
   OPAC_BLACK: '#42424221',
   ICON_BLACK: '#1a1d24',
   BLACK_LIGHT: '#212121',
+  BLACK_OPAC: '#00000050',
   GRAY_900: '#9e9e9e',
   GRAY_800: '#616161',
   TEXT_GRAY: '#424242',

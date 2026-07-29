@@ -4,36 +4,12 @@ import {
   View,
   TouchableOpacity,
   FlatList,
-  Alert,
 } from 'react-native';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback } from 'react';
 import LinearGradient from 'react-native-linear-gradient';
-import { apiService } from '../../Helpers';
-import { COLORS, METRICS } from '../../Config/AppStyling';
-import { useTranslation } from 'react-i18next';
-import { i18nKey } from '../../i18n/locales/keys';
+import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 
-const SizeSelector = ({ selectedSize, onSizeChange }) => {
-  const { t } = useTranslation();
-  const [sizes, setSizes] = useState([]);
-  //console.log('Sizes: ', sizes);
-
-  useEffect(() => {
-    const fetchSize = async () => {
-      try {
-        const response = await apiService.fetchMasterDetails();
-        //console.log('Colors from API: ', response.Master.product_size);
-        const receivedSizes = response.Master.product_size;
-        setSizes(receivedSizes);
-        return response?.Master.product_color;
-      } catch (error) {
-        Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.UNABLE_SIZE));
-        //console.log('Sizes Error: ', error);
-      }
-    };
-    fetchSize();
-  }, []);
-
+const SizeSelector = ({ sizes, selectedSize, onSizeChange }) => {
   const renderSizeItem = useCallback(
     ({ item }) => {
       const isSelected = item.id === selectedSize;
@@ -42,7 +18,7 @@ const SizeSelector = ({ selectedSize, onSizeChange }) => {
         <TouchableOpacity
           activeOpacity={0.8}
           onPress={() => onSizeChange(item.id)}
-          style={styles.cardTouch}
+          style={styles.cardTouchTarget}
         >
           {isSelected ? (
             <LinearGradient
@@ -88,26 +64,24 @@ const styles = StyleSheet.create({
     gap: METRICS.moderateScale(12),
   },
   cardTouchTarget: {
-    overflow: 'hidden',
     borderRadius: METRICS.moderateScale(14),
   },
   inactiveCard: {
-    width: METRICS.scale(65),
-    height: METRICS.verticalScale(45),
-    backgroundColor: COLORS.WHITE_OPACITY_99,
+    width: METRICS.scale(45),
+    height: METRICS.verticalScale(41),
     justifyContent: 'center',
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: COLORS.BLACK_14,
-    borderRadius: METRICS.moderateScale(8),
+    borderWidth: 0.2,
+    borderColor: COLORS.BLACK_OPAC,
+    borderRadius: METRICS.moderateScale(10),
   },
   activeCard: {
-    width: METRICS.scale(65),
-    height: METRICS.verticalScale(45),
-    borderRadius: METRICS.moderateScale(18),
+    width: METRICS.scale(45),
+    height: METRICS.verticalScale(41),
+    borderRadius: METRICS.moderateScale(6),
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: METRICS.moderateScale(8),
+    borderRadius: METRICS.moderateScale(10),
     shadowColor: COLORS.GRADIENT_2,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.25,
@@ -115,13 +89,13 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   inactiveText: {
-    fontSize: METRICS.moderateScale(15),
-    fontWeight: '600',
+    fontSize: Typography.fontSizes.fs16,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
     color: COLORS.DARK_BLUE,
   },
   activeText: {
-    fontSize: METRICS.moderateScale(16),
-    fontWeight: '700',
+    fontSize: Typography.fontSizes.fs16,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
     color: COLORS.WHITE,
   },
 });

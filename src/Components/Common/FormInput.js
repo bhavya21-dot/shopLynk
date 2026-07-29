@@ -11,7 +11,7 @@ import React, { memo, useState } from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome6';
 import { Dropdown } from 'react-native-element-dropdown';
-import { COLORS, METRICS } from '../../Config/AppStyling';
+import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { GradientIcon } from '../Common';
 import { CONSTANTS } from '../../Config/Constants';
 import { CountryPicker } from 'react-native-country-codes-picker';
@@ -156,9 +156,11 @@ export const FormInput = memo(
 
 const styles = StyleSheet.create({
   inputLabel: {
-    fontSize: METRICS.moderateScale(12),
-    color: COLORS.GRAY_800,
+    fontSize: Typography.fontSizes.fs13,
+    fontFamily: Typography.fontFamily.Primary.Medium,
+    color: COLORS.TITLE,
     marginBottom: METRICS.verticalScale(20),
+    marginTop: METRICS.verticalScale(19),
   },
   inputRow: {
     flexDirection: 'row',
@@ -175,7 +177,8 @@ const styles = StyleSheet.create({
   },
   textInput: {
     flex: 1,
-    fontSize: METRICS.moderateScale(15),
+    fontSize: Typography.fontSizes.fs14,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
     color: COLORS.BLACK,
     paddingVertical: METRICS.verticalScale(4),
   },

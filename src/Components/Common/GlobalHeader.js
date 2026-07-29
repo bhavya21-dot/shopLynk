@@ -1,8 +1,7 @@
 import React, { memo } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
-import MDIcon from 'react-native-vector-icons/MaterialCommunityIcons';
-import { COLORS, METRICS } from '../../Config/AppStyling';
+import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { useToggleLng } from '../Hooks/useToggleLng';
 import { app_icons } from '../../Config/Icons';
@@ -84,7 +83,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     height: METRICS.verticalScale(60),
     paddingHorizontal: METRICS.scale(16),
-    backgroundColor: 'transparent',
   },
   leftRow: {
     position: 'absolute',
@@ -96,9 +94,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   titleText: {
-    fontSize: METRICS.moderateScale(20),
-    fontWeight: '700',
-    color: COLORS.TITLE,
+    fontSize: Typography.fontSizes.fs17,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
   },
   logoText: {
     fontSize: METRICS.moderateScale(22),

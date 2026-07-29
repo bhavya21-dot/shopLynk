@@ -45,7 +45,7 @@ export const ColorGrid = memo(({ selectedColorId, onSelectColor, colors }) => {
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    marginBottom: METRICS.verticalScale(20),
+    marginBottom: METRICS.verticalScale(22),
   },
   sectionTitle: {
     fontSize: METRICS.moderateScale(14),

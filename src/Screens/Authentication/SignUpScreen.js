@@ -257,10 +257,9 @@ const SignUpScreen = () => {
                   resizeMode="cover"
                 />
               ) : (
-                <MCoIcon
-                  name="account"
-                  size={METRICS.moderateScale(50)}
-                  color={COLORS.GRAY_800}
+                <Image
+                  source={app_icons.PROFILEPLACEHOLDER}
+                  resizeMode="cover"
                 />
               )}
             </View>

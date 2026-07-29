@@ -5,6 +5,7 @@ import {
   View,
   Modal,
   ScrollView,
+  Image,
 } from 'react-native';
 import React, { useCallback, useState } from 'react';
 import { Calendar } from 'react-native-calendars';
@@ -14,6 +15,7 @@ import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
+import { app_icons } from '../../Config/Icons';
 
 const currentYear = new Date().getFullYear();
 const years = Array.from({ length: 50 }, (_, i) => currentYear - i);
@@ -55,9 +57,13 @@ export const CalendarComp = ({ visible, onClose, onSelect }) => {
 
   const renderArrow = useCallback(
     direction => (
-      <Entypo
-        name={direction === 'left' ? 'chevron-thin-left' : 'chevron-thin-right'}
-        color={COLORS.BLACK}
+      <Image
+        source={
+          direction === 'left'
+            ? app_icons.CALENDARLEFTARROW
+            : app_icons.CALENDARRIGHTARROW
+        }
+        resizeMode="contain"
       />
     ),
     [],

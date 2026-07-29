@@ -49,6 +49,13 @@ export const app_icons = {
   LIKELIST: require('../Assets/Icons/likelist.png'),
   CALENDAR: require('../Assets/Icons/calendarearning.png'),
   NOTIFICATION: require('../Assets/Icons/notification.png'),
+  CALENDARLEFTARROW: require('../Assets/Icons/calendarleftarrow.png'),
+  CALENDARRIGHTARROW: require('../Assets/Icons/calendarrightarrow.png'),
+  VERTICALSEPARATOR: require('../Assets/Icons/categoriesverticalseprator.png'),
+  HORIZONTALSEPARATOR: require('../Assets/Icons/categorieshorizontalseprator.png'),
+  SELECTORARROW: require('../Assets/Icons/qnanextarrow.png'),
+  PROFILEPLACEHOLDER: require('../Assets/Icons/profileplaceholder.png'),
+  QUESTIONMARK: require('../Assets/Icons/questionmarklist.png'),
 };
 export const app_images = {
   GUESTPLACEHOLDER: require('../Assets/Images/homeplaceholder.png'),

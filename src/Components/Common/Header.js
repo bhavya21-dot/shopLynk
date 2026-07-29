@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import React, { memo } from 'react';
 import Icon from 'react-native-vector-icons/Ionicons';
-import { COLORS, METRICS } from '../../Config/AppStyling';
+import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { useToggleLng } from '../Hooks/useToggleLng';
 import { app_icons } from '../../Config/Icons';
 
@@ -57,9 +57,8 @@ const styles = StyleSheet.create({
     padding: METRICS.moderateScale(4),
   },
   title: {
-    fontSize: METRICS.moderateScale(18),
-    fontWeight: '700',
-    color: COLORS.TITLE,
+    fontSize: Typography.fontSizes.fs17,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
     textAlign: 'center',
   },
   subtitleContainer: {
