@@ -118,7 +118,6 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.GRAY_300,
     borderRadius: METRICS.moderateScale(16),
     padding: METRICS.moderateScale(3),
-    marginBottom: METRICS.verticalScale(5),
   },
   tabButton: {
     flex: 1,

@@ -24,7 +24,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginVertical: METRICS.verticalScale(15),
+    marginTop: METRICS.verticalScale(10),
+    marginBottom: METRICS.verticalScale(3),
   },
   title: {
     fontSize: Typography.fontSizes.fs15,

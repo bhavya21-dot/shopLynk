@@ -83,4 +83,6 @@ export const app_svgs = {
   STORETABBLACK: require('../Assets/SVGs/storetabblack.svg').default,
   STORETABFILLED: require('../Assets/SVGs/storetabfilledwhite.svg').default,
   STORETABWHITE: require('../Assets/SVGs/storetabwhite.svg').default,
+  PROFILEPLACEHOLDER: require('../Assets/SVGs/profileplaceholder.svg').default,
+  PLACEHOLDER: require('../Assets/SVGs/fullimgplaceholder.svg').default,
 };

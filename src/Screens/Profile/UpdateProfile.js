@@ -286,6 +286,7 @@ const UpdateProfile = ({ route }) => {
         <ScrollView
           contentContainerStyle={styles.scroll}
           showsVerticalScrollIndicator={false}
+          bounces={false}
         >
           <FormInput
             label={t(i18nKey.LABELS.NAME)}
@@ -321,8 +322,8 @@ const UpdateProfile = ({ route }) => {
             onCalendarPress={openCalendar}
             placeholder={t(i18nKey.FORMPLACEHOLDERS.DOB)}
           />
-          <Text style={styles.label}>{t(i18nKey.LABELS.GENDER)}</Text>
           <RadioButton
+            label={t(i18nKey.LABELS.GENDER)}
             option1={t(i18nKey.RADIOOPTIONS.MALE)}
             option2={t(i18nKey.RADIOOPTIONS.FEMALE)}
             selectedOption={selectedOption}
@@ -378,12 +379,12 @@ const styles = StyleSheet.create({
   },
   profileContainer: {
     alignItems: 'center',
-    marginBottom: METRICS.verticalScale(45),
+    marginBottom: METRICS.verticalScale(14),
   },
   profileCircle: {
-    width: METRICS.scale(120),
-    height: METRICS.scale(120),
-    borderRadius: METRICS.scale(60),
+    width: METRICS.scale(114),
+    height: METRICS.scale(114),
+    borderRadius: METRICS.scale(52),
     backgroundColor: COLORS.PINK_0,
     alignItems: 'center',
     justifyContent: 'center',
@@ -401,8 +402,8 @@ const styles = StyleSheet.create({
   },
   profileCamera: {
     position: 'absolute',
-    right: METRICS.scale(130),
-    bottom: METRICS.verticalScale(8),
+    right: METRICS.scale(132),
+    bottom: METRICS.verticalScale(1),
   },
   cameraGradient: {
     width: METRICS.scale(40),
@@ -410,10 +411,5 @@ const styles = StyleSheet.create({
     borderRadius: METRICS.scale(20),
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  label: {
-    fontSize: METRICS.moderateScale(12),
-    color: COLORS.GRAY_800,
-    marginBottom: METRICS.verticalScale(20),
   },
 });

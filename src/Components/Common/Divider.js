@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     alignSelf: 'center',
-    marginBottom: METRICS.verticalScale(32),
+    marginBottom: METRICS.verticalScale(20),
   },
   image: {
     width: '100%',

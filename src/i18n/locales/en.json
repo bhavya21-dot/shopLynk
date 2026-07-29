@@ -12,7 +12,7 @@
     "newPass": "New Password",
     "verifyCode": "Verification Code",
     "phoneNumber": "Phone Number",
-    "signUp": "Sign Up",
+    "signUp": "Signup",
     "trending": "What's Trending",
     "newlyAdded": "Newly Added",
     "userPost": "Post from Users",
@@ -224,7 +224,7 @@
 "buttons":
 {
   "login": "Login",
-  "signUp": "SignUp",
+  "signUp": "Sign up",
   "continue": "Continue",
   "remove": "Remove",
   "submit": "Submit",

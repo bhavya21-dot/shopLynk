@@ -11,17 +11,15 @@ import {
 } from 'react-native';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import withGradientBG from '../../Components/HOC/withGradientBG';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import LinearGradient from 'react-native-linear-gradient';
 import { Button, Footer, Divider, FormInput } from '../../Components/Common';
 import { LoaderModal } from '../../Components/Modals';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { VARIABLES } from '../../Config/Variables';
-import { app_icons } from '../../Config/Icons';
+import { app_icons, app_svgs } from '../../Config/Icons';
 import { googleAuth, apiService, StoreToken } from '../../Helpers';
 import { useDispatch, useSelector } from 'react-redux';
 import { setAuthData, setGuest } from '../../Redux/Slices/authSlice';
-import { COLORS, METRICS } from '../../Config/AppStyling';
+import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { navigate, replace } from '../../Helpers/Navigation';
 import { useTranslation } from 'react-i18next';
@@ -40,6 +38,8 @@ const LoginScreen = () => {
   const [showError, setShowError] = useState(false);
 
   const [visible, setVisible] = useState(false);
+
+  const Logo = app_svgs.PLACEHOLDER;
 
   useEffect(() => {
     GoogleSignin.configure({
@@ -132,7 +132,7 @@ const LoginScreen = () => {
         bounces={false}
       >
         <Image
-          source={app_icons.MAIN}
+          source={app_icons.BGLOGO}
           resizeMode="contain"
           style={styles.logo}
         />
@@ -152,7 +152,7 @@ const LoginScreen = () => {
             showError={showError && !email.trim()}
           />
         </View>
-        <View style={styles.inputContainer}>
+        <View style={styles.aboveBox}>
           <FormInput
             iconName={app_icons.PASSWORD}
             ref={passwordRef}
@@ -212,7 +212,7 @@ const LoginScreen = () => {
   );
 };
 
-export default withGradientBG(LoginScreen);
+export default withGradientBG(LoginScreen, true);
 
 const styles = StyleSheet.create({
   screenContainer: {
@@ -222,7 +222,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     paddingHorizontal: METRICS.scale(24),
     paddingTop: METRICS.verticalScale(50),
-    paddingBottom: METRICS.verticalScale(90),
+    paddingBottom: METRICS.verticalScale(100),
     justifyContent: 'center',
   },
   logo: {
@@ -232,19 +232,17 @@ const styles = StyleSheet.create({
     marginTop: METRICS.verticalScale(20),
   },
   subtitle: {
-    fontSize: METRICS.moderateScale(16),
-    fontWeight: '600',
+    fontSize: Typography.fontSizes.fs15,
+    fontFamily: Typography.fontFamily.Primary.Medium,
     color: COLORS.SUBTITLE,
     textAlign: 'center',
-    marginBottom: METRICS.verticalScale(40),
+    marginBottom: METRICS.verticalScale(60),
   },
   inputContainer: {
     marginBottom: METRICS.verticalScale(10),
   },
-  inputLabel: {
-    fontSize: METRICS.moderateScale(12),
-    color: COLORS.GRAY_800,
-    marginBottom: METRICS.verticalScale(20),
+  aboveBox: {
+    marginBottom: -12,
   },
   inputRow: {
     flexDirection: 'row',
@@ -258,13 +256,6 @@ const styles = StyleSheet.create({
   },
   icon: {
     marginRight: METRICS.scale(10),
-  },
-  checkIcon: {},
-  textInput: {
-    flex: 1,
-    fontSize: METRICS.moderateScale(15),
-    color: COLORS.BLACK,
-    paddingVertical: METRICS.verticalScale(4),
   },
   rowContainer: {
     flexDirection: 'row',
@@ -283,13 +274,15 @@ const styles = StyleSheet.create({
     marginRight: METRICS.scale(8),
   },
   checkboxLabel: {
-    fontSize: METRICS.moderateScale(14),
-    color: COLORS.TEXT_GRAY,
+    fontSize: Typography.fontSizes.fs14,
+    fontFamily: Typography.fontFamily.Primary.Medium,
+    color: COLORS.TITLE,
     marginLeft: METRICS.scale(5),
   },
   forgotText: {
-    fontSize: METRICS.moderateScale(14),
-    color: COLORS.TEXT_GRAY,
+    fontSize: Typography.fontSizes.fs14,
+    fontFamily: Typography.fontFamily.Primary.Medium,
+    color: COLORS.TITLE,
   },
   loginButton: {
     borderRadius: METRICS.moderateScale(12),
@@ -298,8 +291,8 @@ const styles = StyleSheet.create({
   },
   loginText: {
     color: COLORS.WHITE,
-    fontSize: METRICS.moderateScale(16),
-    fontWeight: '600',
+    fontSize: Typography.fontSizes.fs16,
+    fontFamily: Typography.fontFamily.Primary.Medium,
   },
   loginGradient: {
     height: METRICS.verticalScale(60),
@@ -307,27 +300,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  dividerContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: METRICS.verticalScale(32),
-  },
-  dividerLine: {
-    height: METRICS.verticalScale(1),
-    backgroundColor: COLORS.DIVIDER,
-  },
-  dividerText: {
-    marginHorizontal: METRICS.scale(12),
-    fontSize: METRICS.moderateScale(12),
-    fontWeight: '700',
-    color: COLORS.PURPLE_TEXT,
-  },
   socialContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
     gap: METRICS.moderateScale(20),
-    marginBottom: METRICS.verticalScale(30),
+    marginBottom: METRICS.verticalScale(20),
   },
   socialBtn: {
     width: METRICS.scale(54),

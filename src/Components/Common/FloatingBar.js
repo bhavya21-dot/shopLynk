@@ -10,27 +10,27 @@ import { app_svgs } from '../../Config/Icons';
 const TABS = [
   {
     name: CONSTANTS.DASHBOARD,
-    icon: app_svgs.HOMETABWHITE,
+    icon: app_svgs.HOMETABBLACK,
     activeIcon: app_svgs.HOMETABFILLED,
   },
   {
     name: CONSTANTS.NAV.CART,
-    icon: app_svgs.CARTTABWHITE,
+    icon: app_svgs.CARTTABBLACK,
     activeIcon: app_svgs.CARTTABFILLED,
   },
   {
     name: CONSTANTS.NAV.PRODUCTS,
-    icon: app_svgs.PRODUCTTABWHITE,
+    icon: app_svgs.PRODUCTBLACK,
     activeIcon: app_svgs.PRODUCTTABFILLED,
   },
   {
     name: CONSTANTS.NAV.STORE,
-    icon: app_svgs.STORETABWHITE,
+    icon: app_svgs.STORETABBLACK,
     activeIcon: app_svgs.STORETABFILLED,
   },
   {
     name: CONSTANTS.NAV.PROFILE,
-    icon: app_svgs.PROFILETABWHITE,
+    icon: app_svgs.PROFILETABBLACK,
     activeIcon: app_svgs.PROFILETABFILLED,
   },
 ];
@@ -112,9 +112,16 @@ const styles = StyleSheet.create({
   wrapper: {
     position: 'absolute',
     bottom: METRICS.verticalScale(30),
+    backgroundColor: COLORS.WHITE_OPACITY_10,
     left: METRICS.scale(16),
     right: METRICS.scale(16),
     alignItems: 'center',
+    shadowColor: COLORS.SHADOW,
+    shadowOpacity: 0.2,
+    shadowOffset: { width: 0, height: 0 },
+    borderColor: COLORS.BLACK_OPAC,
+    borderWidth: 1,
+    borderRadius: METRICS.moderateScale(32),
   },
   container: {
     flexDirection: 'row',
@@ -149,7 +156,6 @@ const styles = StyleSheet.create({
   iconWrapper: {
     padding: METRICS.moderateScale(10),
   },
-
   activeTab: {
     marginHorizontal: METRICS.scale(4),
   },

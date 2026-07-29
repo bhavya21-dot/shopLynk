@@ -251,13 +251,13 @@ const ProfileScreen = () => {
                 </TouchableOpacity>
               ))}
             </View>
-            {/* {user && (
+            {user && (
               <Button text={t(i18nKey.BUTTONS.LOGOUT)} onPress={handleLogout} />
             )}
             <Button
               text={t(i18nKey.BUTTONS.DELETEACC)}
               onPress={handleDelete}
-            /> */}
+            />
           </View>
         </>
       );
@@ -308,10 +308,9 @@ const styles = StyleSheet.create({
     marginVertical: METRICS.verticalScale(10),
   },
   profileCircle: {
-    width: METRICS.moderateScale(120),
-    height: METRICS.moderateScale(120),
-    borderRadius: METRICS.moderateScale(60),
-    backgroundColor: COLORS.PINK_0,
+    width: METRICS.moderateScale(114),
+    height: METRICS.moderateScale(114),
+    borderRadius: METRICS.moderateScale(52),
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: COLORS.BLACK,
@@ -365,10 +364,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: METRICS.scale(20),
     borderWidth: 0.2,
     marginBottom: METRICS.verticalScale(16),
-    shadowColor: COLORS.GRADIENT_2,
+    shadowColor: COLORS.BLACK_LIGHT,
     shadowOpacity: 0.3,
-    shadowOffset: { width: 0, height: 4 },
-    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 1 },
+    shadowRadius: 4,
     elevation: 2,
   },
   balanceRow: {
@@ -411,10 +410,10 @@ const styles = StyleSheet.create({
     borderRadius: METRICS.moderateScale(18),
     borderWidth: 0.2,
     marginBottom: METRICS.verticalScale(4),
-    shadowColor: COLORS.GRADIENT_2,
+    shadowColor: COLORS.BLACK_LIGHT,
     shadowOpacity: 0.3,
-    shadowOffset: { width: 0, height: 4 },
-    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 1 },
+    shadowRadius: 2,
     elevation: 1,
   },
   pillLabel: {

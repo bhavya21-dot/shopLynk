@@ -1,6 +1,5 @@
 import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native';
 import React, { memo } from 'react';
-import Icon from 'react-native-vector-icons/Ionicons';
 import { METRICS, COLORS } from '../../Config/AppStyling';
 import { VARIABLES } from '../../Config/Variables';
 import { CONSTANTS } from '../../Config/Constants';
@@ -46,9 +45,9 @@ export const NewlyAdded = memo(({ item, isOutOfStock = true }) => {
 const styles = StyleSheet.create({
   container: {
     width: METRICS.scale(METRICS.WIDTH - 40),
-    height: METRICS.verticalScale(94),
+    height: METRICS.verticalScale(75),
     backgroundColor: COLORS.WHITE,
-    borderRadius: METRICS.moderateScale(20),
+    borderRadius: METRICS.moderateScale(10),
     flexDirection: 'row',
     alignItems: 'center',
     padding: METRICS.moderateScale(12),
@@ -58,14 +57,14 @@ const styles = StyleSheet.create({
     borderColor: COLORS.RED_DARK_20,
     shadowColor: COLORS.SHADOW,
     shadowOpacity: 0.1,
-    shadowOffset: { width: 0, height: 4 },
+    shadowOffset: { width: 0, height: 1 },
     shadowRadius: 2,
     elevation: 2,
   },
   image: {
     width: METRICS.scale(70),
-    height: METRICS.verticalScale(70),
-    borderRadius: METRICS.moderateScale(14),
+    height: METRICS.verticalScale(60),
+    borderRadius: METRICS.moderateScale(10),
     backgroundColor: COLORS.GRAY_30,
   },
   details: {

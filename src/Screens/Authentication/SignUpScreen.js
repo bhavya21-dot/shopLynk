@@ -8,6 +8,7 @@ import {
   Alert,
   Image,
   Keyboard,
+  ImageBackground,
 } from 'react-native';
 import React, { useState, useRef, useMemo } from 'react';
 import { withGradientBG } from '../../Components/HOC';
@@ -25,7 +26,7 @@ import { googleAuth, apiService } from '../../Helpers';
 import { useDispatch, useSelector } from 'react-redux';
 import { setAuthData, setGuest } from '../../Redux/Slices/authSlice';
 import ImageCropPicker from 'react-native-image-crop-picker';
-import { COLORS, METRICS } from '../../Config/AppStyling';
+import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { LoaderModal, PickerModal, StatusModal } from '../../Components/Modals';
 import { navigate, replace } from '../../Helpers/Navigation';
@@ -257,9 +258,10 @@ const SignUpScreen = () => {
                   resizeMode="cover"
                 />
               ) : (
-                <Image
-                  source={app_icons.PROFILEPLACEHOLDER}
-                  resizeMode="cover"
+                <MCoIcon
+                  name="account"
+                  size={METRICS.moderateScale(50)}
+                  color={COLORS.GRAY_800}
                 />
               )}
             </View>
@@ -329,18 +331,9 @@ const SignUpScreen = () => {
               onPress={() => setAgreeTerms(!agreeTerms)}
             >
               {agreeTerms ? (
-                <LinearGradient
-                  colors={[
-                    COLORS.GRADIENT_1,
-                    COLORS.GRADIENT_2,
-                    COLORS.GRADIENT_3,
-                  ]}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 0 }}
-                  style={styles.checkboxGradient}
-                />
+                <Image source={app_icons.REMEMBERTICK} resizeMode="contain" />
               ) : (
-                <View style={styles.checkboxEmpty} />
+                <Image source={app_icons.REMEMBERUNTICK} resizeMode="contain" />
               )}
             </TouchableOpacity>
             <Text style={styles.checkboxLabel}>
@@ -359,24 +352,9 @@ const SignUpScreen = () => {
               onPress={() => setIsOver18(!isOver18)}
             >
               {isOver18 ? (
-                <LinearGradient
-                  colors={[
-                    COLORS.GRADIENT_1,
-                    COLORS.GRADIENT_2,
-                    COLORS.GRADIENT_3,
-                  ]}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 0 }}
-                  style={styles.checkboxGradient}
-                >
-                  <MCoIcon
-                    name="check"
-                    size={METRICS.moderateScale(14)}
-                    color={COLORS.WHITE}
-                  />
-                </LinearGradient>
+                <Image source={app_icons.REMEMBERTICK} resizeMode="contain" />
               ) : (
-                <View style={styles.checkboxEmpty} />
+                <Image source={app_icons.REMEMBERUNTICK} resizeMode="contain" />
               )}
             </TouchableOpacity>
             <Text style={styles.checkboxLabel}>{t(i18nKey.TEXTS.OVER18)}</Text>
@@ -432,7 +410,7 @@ const styles = StyleSheet.create({
     height: METRICS.verticalScale(74),
     borderRadius: METRICS.moderateScale(37),
     backgroundColor: COLORS.PINK_0,
-    borderWidth: 2,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: COLORS.WHITE,
     alignItems: 'center',
     justifyContent: 'center',
@@ -485,14 +463,15 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   checkboxLabel: {
-    fontSize: METRICS.moderateScale(13),
+    fontSize: Typography.fontSizes.fs13,
+    fontFamily: Typography.fontFamily.Primary.Medium,
     color: COLORS.SUBTITLE,
     lineHeight: METRICS.verticalScale(18),
     paddingLeft: METRICS.scale(1),
     paddingRight: METRICS.scale(16),
   },
   bold: {
-    fontWeight: '700',
+    fontFamily: Typography.fontFamily.Primary.Bold,
   },
   over18Container: {
     flexDirection: 'row',

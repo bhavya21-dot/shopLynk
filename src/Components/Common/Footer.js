@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import React, { memo } from 'react';
-import { COLORS, METRICS } from '../../Config/AppStyling';
+import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
 
@@ -32,21 +32,22 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   footerText: {
-    fontSize: METRICS.moderateScale(14),
+    fontSize: Typography.fontSizes.fs14,
+    fontFamily: Typography.fontFamily.Primary.Medium,
     color: COLORS.TEXT_GRAY,
     marginBottom: METRICS.verticalScale(16),
   },
   signUp: {
     alignItems: 'center',
-    fontWeight: '700',
+    fontFamily: Typography.fontFamily.Primary.Bold,
     color: COLORS.BLACK_LIGHT,
   },
   guestBtn: {
     paddingVertical: METRICS.verticalScale(4),
   },
   guestText: {
-    fontSize: METRICS.moderateScale(14),
-    fontWeight: '600',
+    fontSize: Typography.fontSizes.fs14,
+    fontFamily: Typography.fontFamily.Primary.Medium,
     color: COLORS.PURPLE,
   },
 });

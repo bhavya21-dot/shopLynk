@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-end',
     alignItems: 'center',
-    height: METRICS.verticalScale(60),
+    height: METRICS.verticalScale(50),
     paddingHorizontal: METRICS.scale(16),
   },
   leftRow: {

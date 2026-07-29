@@ -58,9 +58,9 @@ const styles = StyleSheet.create({
   searchBar: {
     flex: 1,
     flexDirection: 'row',
-    height: METRICS.verticalScale(48),
+    height: METRICS.verticalScale(44),
     backgroundColor: COLORS.OPAC_BLACK,
-    borderRadius: METRICS.moderateScale(14),
+    borderRadius: METRICS.moderateScale(12),
     alignItems: 'center',
     paddingHorizontal: METRICS.scale(16),
     marginRight: METRICS.scale(12),

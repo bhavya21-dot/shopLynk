@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
     fontFamily: Typography.fontFamily.Primary.Medium,
     color: COLORS.TITLE,
     marginBottom: METRICS.verticalScale(20),
-    marginTop: METRICS.verticalScale(19),
+    marginTop: METRICS.verticalScale(8),
   },
   inputRow: {
     flexDirection: 'row',
@@ -223,7 +223,8 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   phonText: {
-    fontSize: METRICS.moderateScale(15),
+    fontSize: Typography.fontSizes.fs15,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
     color: COLORS.BLACK,
     marginRight: METRICS.scale(4),
   },

@@ -895,6 +895,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   summaryText: {
+    fontFamily: Typography.fontFamily.Primary.Medium,
     marginVertical: METRICS.verticalScale(10),
     color: COLORS.SUBTITLE,
   },

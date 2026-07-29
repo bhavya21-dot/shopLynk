@@ -2,6 +2,7 @@ export const COLORS = {
   WHITE: '#ffffff',
   WHITE_OPACITY_99: '#ffffff99',
   WHITE_OPACITY_66: '#ffffff66',
+  WHITE_OPACITY_10: '#ffffff10',
   BLACK: '#000000',
   BLACK_14: '#00000014',
   OPAC_BLACK: '#42424221',

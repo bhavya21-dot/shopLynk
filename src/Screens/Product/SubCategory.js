@@ -12,9 +12,7 @@ import { apiService } from '../../Helpers';
 import { Header, Button, LoadingIndicator } from '../../Components/Common/';
 import { LoaderModal } from '../../Components/Modals';
 import { withGradientBG } from '../../Components/HOC';
-import LinearGradient from 'react-native-linear-gradient';
-import { COLORS, METRICS } from '../../Config/AppStyling';
-import Icon from 'react-native-vector-icons/MaterialIcons';
+import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { useSelector } from 'react-redux';
 import { CONSTANTS } from '../../Config/Constants';
 import { goBack, replace } from '../../Helpers/Navigation';
@@ -28,6 +26,7 @@ const SubCategory = ({ route }) => {
     state => state.product.form,
   );
   const { lng } = useSelector(state => state.auth);
+  const isArabic = lng !== 'en';
   //console.log('Sub Cat from Redux: ', selectedSubCategory);
   // console.log(
   //   'Selected category in Sub Category screen: ',
@@ -87,14 +86,6 @@ const SubCategory = ({ route }) => {
     setSelectedSubCatId(id);
   };
 
-  const setLng = () => {
-    if (lng === 'en') {
-      return false;
-    } else {
-      return true;
-    }
-  };
-
   const handleContinue = () => {
     if (!selectedSubCatId) {
       Alert.alert(t(i18nKey.ALERTS.MISSING), t(i18nKey.ALERTS.NOSUBCAT));
@@ -123,7 +114,7 @@ const SubCategory = ({ route }) => {
           onPress={() => handleSelect(item.id)}
         >
           <Text style={[styles.rowText, isSelected && styles.selectedRowText]}>
-            {setLng ? item.name_ar : item.name}
+            {isArabic ? item.name_ar : item.name}
           </Text>
           {isSelected ? (
             <Image source={app_icons.SELECTED} resizeMode="contain" />
@@ -194,13 +185,12 @@ const styles = StyleSheet.create({
     borderBottomColor: COLORS.GRAY_30,
   },
   rowText: {
-    fontSize: METRICS.moderateScale(15),
+    fontSize: Typography.fontSizes.fs15,
+    fontFamily: Typography.fontFamily.Primary.Medium,
     color: COLORS.ICON_BLACK,
-    fontWeight: '400',
   },
   selectedRowText: {
     color: COLORS.GRADIENT_2,
-    fontWeight: '600',
   },
   circle: {
     width: METRICS.scale(26),

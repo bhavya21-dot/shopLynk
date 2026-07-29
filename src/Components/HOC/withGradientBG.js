@@ -2,9 +2,8 @@ import { StyleSheet, ImageBackground, Image } from 'react-native';
 import React from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { app_icons, app_images } from '../../Config/Icons';
-import { METRICS } from '../../Config/AppStyling';
 
-const withGradientBG = WrappedComp => {
+const withGradientBG = (WrappedComp, isAuth = false) => {
   return function WofG(props) {
     return (
       <>
@@ -13,11 +12,13 @@ const withGradientBG = WrappedComp => {
           style={styles.container}
           resizeMode="cover"
         >
-          <Image
-            source={app_icons.BGLOGO}
-            style={styles.watermarkImage}
-            resizeMode="contain"
-          />
+          {!isAuth && (
+            <Image
+              source={app_icons.BGLOGO}
+              style={styles.watermarkImage}
+              resizeMode="contain"
+            />
+          )}
           <SafeAreaView style={styles.safe}>
             <WrappedComp {...props} />
           </SafeAreaView>
