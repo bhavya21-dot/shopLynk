@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
-import React, { memo } from 'react';
+import React from 'react';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { useToggleLng } from '../Hooks/useToggleLng';

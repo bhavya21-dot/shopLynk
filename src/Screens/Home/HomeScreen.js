@@ -34,7 +34,7 @@ const HomeScreen = () => {
   //console.log('isGuest on Home: ', isGuest);
   const dispatch = useDispatch();
   const { t } = useTranslation();
-  console.log('Value of t: ', t(i18nKey.HEADER.CATEGORIES));
+  //console.log('Value of t: ', t(i18nKey.HEADER.CATEGORIES));
   const { token } = useSelector(state => state.auth);
   console.log('Token in Home Screen: ', token);
   const [trendingProducts, setTrendingProducts] = useState([]);
@@ -61,7 +61,7 @@ const HomeScreen = () => {
           formData.append('category_ids', '0');
 
           const response = await apiService.fetchHomeProducts(formData, token);
-          console.log('Response for Home Products: ', response);
+          //console.log('Response for Home Products: ', response);
           const trending = response.home.trending_products;
           setTrendingProducts(trending);
 
@@ -98,7 +98,7 @@ const HomeScreen = () => {
         const formData = new FormData();
         formData.append('category_id', 0);
         const response = await apiService.fetchCategories(formData);
-        console.log('Response for master category: ', response?.Category);
+        //console.log('Response for master category: ', response?.Category);
         const categoryArray = response?.Category || [];
 
         const formattedCategories = categoryArray.map(item => ({

@@ -186,7 +186,7 @@ const UpdateProfile = ({ route }) => {
         if (isNewPhone === 1) {
           navigate(CONSTANTS.NAV.OTP, { userToken: token });
         } else {
-          console.log('Response for Edit Profile: ', response.user);
+          //console.log('Response for Edit Profile: ', response.user);
           dispatch(updateProfile(response.user));
           setLoaderVisible(false);
           goBack();

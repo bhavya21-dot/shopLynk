@@ -11,7 +11,7 @@ export const CategoryPills = memo(({ item, lng }) => {
         <GradientIcon name="category" size={25} Library={Icon} />
       </View>
       <Text style={styles.categoryText} numberOfLines={2}>
-        {lng == 'arabic' ? item.name_ar : item.name}
+        {lng == 'ar' ? item.name_ar : item.name}
       </Text>
     </TouchableOpacity>
   );

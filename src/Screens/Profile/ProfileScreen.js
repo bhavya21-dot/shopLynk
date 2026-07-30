@@ -246,7 +246,7 @@ const ProfileScreen = () => {
                 >
                   <View style={styles.innerPill}>{renderIcon(item)}</View>
                   <Text style={styles.pillLabel} numberOfLines={2}>
-                    {lng == 'arabic' ? item.label_ar : item.label}
+                    {lng == 'ar' ? item.label_ar : item.label}
                   </Text>
                 </TouchableOpacity>
               ))}

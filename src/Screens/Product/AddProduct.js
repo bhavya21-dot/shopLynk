@@ -528,7 +528,7 @@ const AddProduct = ({ route }) => {
               onPress={handleNav}
               value={
                 selectedCategory
-                  ? lng == 'arabic'
+                  ? lng == 'ar'
                     ? selectedCategory.name_ar
                     : selectedCategory.name
                   : null
@@ -541,7 +541,7 @@ const AddProduct = ({ route }) => {
               onPress={handleSubNav}
               value={
                 selectedSubCat
-                  ? lng == 'arabic'
+                  ? lng == 'ar'
                     ? selectedCategory.name_ar
                     : selectedSubCat.name
                   : null
@@ -610,7 +610,7 @@ const AddProduct = ({ route }) => {
               label={t(i18nKey.LABELS.CONDITION)}
               placeholder={t(i18nKey.FORMPLACEHOLDERS.CONDITION)}
               onPress={() => navigate(CONSTANTS.NAV.PRODUCT_CONDITION)}
-              value={lng == 'arabic' ? condition.label_ar : condition.label}
+              value={lng == 'ar' ? condition.label_ar : condition.label}
             />
 
             <ProductImageGrid

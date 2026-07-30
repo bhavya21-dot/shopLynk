@@ -8,12 +8,10 @@ import {
   Alert,
   Image,
   Keyboard,
-  ImageBackground,
 } from 'react-native';
 import React, { useState, useRef, useMemo } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
-import LinearGradient from 'react-native-linear-gradient';
 import {
   Header,
   FormInput,
@@ -22,7 +20,7 @@ import {
   Footer,
   Button,
 } from '../../Components/Common';
-import { googleAuth, apiService } from '../../Helpers';
+import { googleAuth, apiService, Global } from '../../Helpers';
 import { useDispatch, useSelector } from 'react-redux';
 import { setAuthData, setGuest } from '../../Redux/Slices/authSlice';
 import ImageCropPicker from 'react-native-image-crop-picker';
@@ -39,7 +37,7 @@ const SignUpScreen = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { user, isGuest } = useSelector(state => state.auth);
-  console.log('User Data in SignUp: ', user);
+  //console.log('User Data in SignUp: ', user);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const emailRef = useRef(null);

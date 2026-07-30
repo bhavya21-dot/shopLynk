@@ -7,7 +7,7 @@
 //   const currentLng = useSelector(state => state.auth.lng);
 //   console.log('Current language: ', currentLng);
 
-//   const nextLng = currentLng === 'en' ? 'arabic' : 'en';
+//   const nextLng = currentLng === 'en' ? 'ar' : 'en';
 //   dispatch(setLng(nextLng));
 //   console.log('Language after pressing: ', nextLng);
 

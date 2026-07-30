@@ -1,5 +1,6 @@
 import { VARIABLES } from '../../Config/Variables';
 import axios from 'axios';
+import { global } from '../../Helpers/Global';
 
 const BASE_URL_DEV = VARIABLES.BASE_URL;
 const ACCESS_KEY = VARIABLES.ACCESS_KEY;
@@ -11,15 +12,16 @@ const apiClient = axios.create({
   headers: {
     'User-Agent': 'iOS',
     devicetype: '1',
-    devicetoken: '12345',
-    istestdata: '1',
-    language: 'en',
     accesskey: ACCESS_KEY,
     secretkey: SECRET_KEY,
   },
 });
 
 apiClient.interceptors.request.use(config => {
+  config.headers.devicetoken = global.deviceToken || '12345';
+  config.headers.language = global.language || 'en';
+  config.headers.istestdata = global.istestdata || '1';
+
   if (config.data instanceof FormData) {
     console.log('Form Data is being sent');
 

@@ -1,7 +1,7 @@
 import en from './locales/en.json';
-import arabic from './locales/arabic.json';
+import ar from './locales/ar.json';
 import kurdish from './locales/kurdish.json';
 
 export const defaultLang = 'en';
 
-export const languageResources = { en, arabic, kurdish };
+export const languageResources = { en, ar, kurdish };

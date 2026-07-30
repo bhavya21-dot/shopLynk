@@ -83,7 +83,7 @@ const Routes = () => {
       try {
         const savedToken = await StoreToken.getToken();
         if (!savedToken) {
-          setIsGuest(false);
+          setIsGuest(true);
           setLoading(false);
         }
         const savedLng = await AsyncStorage.getItem('user-language');
@@ -92,7 +92,6 @@ const Routes = () => {
           dispatch(setLng(savedLng));
         }
         if (savedToken) {
-          console.log('Token restored from storage', savedToken);
           dispatch(
             setAuthData({
               token: savedToken,
@@ -107,45 +106,55 @@ const Routes = () => {
               },
             }),
           );
-
-          try {
-            const response = await apiService.getUserAddress(savedToken);
-            console.log('');
-            const addressData = response?.user_address || response || [];
-            console.log('Address Data: ', addressData);
-
-            const formattedAddress = addressData.map(addr => ({
-              id: addr.id,
-              full_name: addr.full_name || '',
-              house_number: addr.house_number || '',
-              address: addr.address || '',
-              landmark: addr.landmark || '',
-              city: addr.city || '',
-              state: addr.state || '',
-              country: addr.country || '',
-              zipCode: addr.zipcode || '',
-              latitude: Number(addr.latitude) || 0,
-              longitude: Number(addr.longitude) || 0,
-            }));
-            console.log('Formatted Address: ', formattedAddress);
-            dispatch(setAddresses(formattedAddress));
-            setAddressLoaded(true);
-            setLoading(false);
-          } catch (error) {
-            console.log('Error fetching addresses:', error);
-            console.log('Error message:', error?.message);
-            setAddressLoaded(true);
-            setLoading(false);
-          }
         }
       } catch (error) {
-        console.error('Error verifying stored token: ', error);
+        console.log('Error verifying token: ', error);
       } finally {
         setLoaded(true);
+        setLoading(false);
       }
     };
     checkToken();
   }, [dispatch]);
+
+  useEffect(() => {
+    const fetchAddress = async () => {
+      if (!token) {
+        setAddressLoaded(true);
+        return;
+      }
+      try {
+        const response = await apiService.getUserAddress(token);
+        console.log('');
+        const addressData = response?.user_address || response || [];
+        console.log('Address Data: ', addressData);
+
+        const formattedAddress = addressData.map(addr => ({
+          id: addr.id,
+          full_name: addr.full_name || '',
+          house_number: addr.house_number || '',
+          address: addr.address || '',
+          landmark: addr.landmark || '',
+          city: addr.city || '',
+          state: addr.state || '',
+          country: addr.country || '',
+          zipCode: addr.zipcode || '',
+          latitude: Number(addr.latitude) || 0,
+          longitude: Number(addr.longitude) || 0,
+        }));
+        console.log('Formatted Address: ', formattedAddress);
+        dispatch(setAddresses(formattedAddress));
+        setAddressLoaded(true);
+        setLoading(false);
+      } catch (error) {
+        console.log('Error fetching addresses:', error);
+        console.log('Error message:', error?.message);
+        setAddressLoaded(true);
+        setLoading(false);
+      }
+    };
+    fetchAddress();
+  }, [dispatch, token]);
 
   // if (showSplash || !loaded) {
   //   return <Splash onFinish={() => setShowSplash(false)} />;
