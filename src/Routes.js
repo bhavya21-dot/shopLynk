@@ -76,7 +76,7 @@ const Routes = () => {
   const [showSplash, setShowSplash] = useState(true);
   const [loaded, setLoaded] = useState(false);
   const [addressLoaded, setAddressLoaded] = useState(false);
-  const access = !!token || isGuest;
+  const access = token || isGuest;
 
   useEffect(() => {
     const checkToken = async () => {

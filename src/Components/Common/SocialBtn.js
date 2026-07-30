@@ -1,17 +1,14 @@
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import React from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { COLORS, METRICS } from '../../Config/AppStyling';
+import { app_icons } from '../../Config/Icons';
 
 const SocialBtn = ({ onPress }) => {
   return (
     <View style={styles.socialContainer}>
       <TouchableOpacity style={styles.socialBtn} onPress={onPress}>
-        <Icon
-          name="google"
-          size={METRICS.moderateScale(24)}
-          color={COLORS.GOOGLE_ICON}
-        />
+        <Image source={app_icons.GOOGLEICON} resizeMode="contain" />
       </TouchableOpacity>
     </View>
   );

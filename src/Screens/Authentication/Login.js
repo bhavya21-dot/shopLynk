@@ -11,7 +11,13 @@ import {
 } from 'react-native';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import withGradientBG from '../../Components/HOC/withGradientBG';
-import { Button, Footer, Divider, FormInput } from '../../Components/Common';
+import {
+  Button,
+  Footer,
+  Divider,
+  FormInput,
+  SocialBtn,
+} from '../../Components/Common';
 import { LoaderModal } from '../../Components/Modals';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { VARIABLES } from '../../Config/Variables';
@@ -150,6 +156,7 @@ const LoginScreen = () => {
             onSubmitEditing={() => passwordRef.current?.focus()}
             returnKeyType="next"
             showError={showError && !email.trim()}
+            inputStyle={styles.input}
           />
         </View>
         <View style={styles.aboveBox}>
@@ -165,6 +172,7 @@ const LoginScreen = () => {
             placeholder={t(i18nKey.FORMPLACEHOLDERS.PASSWORD)}
             onSubmitEditing={() => Keyboard.dismiss()}
             showError={showError && !isFormValid()}
+            inputStyle={styles.input}
           />
         </View>
         <View style={styles.rowContainer}>
@@ -196,9 +204,7 @@ const LoginScreen = () => {
         <Button text={t(i18nKey.BUTTONS.LOGIN)} onPress={handleLogin} />
         <Divider />
         <View style={styles.socialContainer}>
-          <TouchableOpacity style={styles.socialBtn} onPress={handleGoogle}>
-            <Image source={app_icons.GOOGLEICON} resizeMode="contain" />
-          </TouchableOpacity>
+          <SocialBtn onPress={handleGoogle} />
         </View>
         <LoaderModal visible={visible} message={t(i18nKey.LOADERMSG.LOGIN)} />
         <Footer
@@ -240,6 +246,9 @@ const styles = StyleSheet.create({
   },
   inputContainer: {
     marginBottom: METRICS.verticalScale(10),
+  },
+  input: {
+    fontFamily: Typography.fontFamily.Primary.Medium,
   },
   aboveBox: {
     marginBottom: -12,

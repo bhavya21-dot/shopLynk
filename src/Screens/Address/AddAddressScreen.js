@@ -15,7 +15,7 @@ import { withGradientBG } from '../../Components/HOC';
 import { Header, FormInput, Button } from '../../Components/Common';
 import { LoaderModal, StatusModal } from '../../Components/Modals';
 import MapView, { Marker, PROVIDER_DEFAULT } from 'react-native-maps';
-import { METRICS, COLORS } from '../../Config/AppStyling';
+import { METRICS, COLORS, Typography } from '../../Config/AppStyling';
 import { addAddress, updateAddress } from '../../Redux/Slices/addressSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { apiService } from '../../Helpers';
@@ -205,7 +205,10 @@ const AddAddressScreen = ({ route }) => {
             : CONSTANTS.HEIGHT
         }
       >
-        <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false}>
+        <ScrollView
+          contentContainerStyle={styles.scroll}
+          showsVerticalScrollIndicator={false}
+        >
           <View style={styles.mapContainer}>
             <MapView
               provider={PROVIDER_DEFAULT}
@@ -359,13 +362,18 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scroll: {
-    marginTop: METRICS.verticalScale(10),
+    paddingTop: METRICS.verticalScale(10),
   },
   mapContainer: {
     height: METRICS.MAP_CONTAINER,
     width: '100%',
-    position: 'relative',
-    overflow: 'hidden',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: COLORS.RED_DARK_20,
+    shadowColor: COLORS.SHADOW,
+    shadowOpacity: 0.5,
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: 5,
+    elevation: 2,
   },
   map: {
     flex: 1,
@@ -389,13 +397,12 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   coordinateText: {
-    fontSize: METRICS.moderateScale(16),
-    fontWeight: '500',
-    color: '#6e7683',
+    fontSize: Typography.fontSizes.fs15,
+    fontFamily: Typography.fontFamily.Primary.Regular,
   },
   coordinateValue: {
-    color: COLORS.ICON_BLACK,
-    fontWeight: '700',
+    fontSize: Typography.fontSizes.fs15,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
   },
   formContainer: {
     paddingVertical: METRICS.verticalScale(30),
@@ -407,6 +414,6 @@ const styles = StyleSheet.create({
     marginHorizontal: 0,
   },
   height: {
-    height: METRICS.verticalScale(80),
+    height: METRICS.verticalScale(70),
   },
 });

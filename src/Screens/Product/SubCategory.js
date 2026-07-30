@@ -47,6 +47,7 @@ const SubCategory = ({ route }) => {
     const fetchSubCAt = async () => {
       if (!categoryId) {
         Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.SUBCATERR));
+        goBack();
         console.log('Category ID: ', categoryId);
         return;
       }
@@ -76,6 +77,7 @@ const SubCategory = ({ route }) => {
           t(i18nKey.ALERTS.ERROR),
           t(i18nKey.ALERTS.SUBCATNETWORKERR),
         );
+        goBack();
       }
     };
     fetchSubCAt();

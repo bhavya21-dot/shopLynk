@@ -82,6 +82,7 @@ const CategoriesScreen = ({ route }) => {
           t(i18nKey.ALERTS.ERROR),
           'Error getting categories from master API',
         );
+        goBack();
         console.log('Error for master API: ', error.message);
       }
     };

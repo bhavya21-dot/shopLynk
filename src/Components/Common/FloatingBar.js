@@ -2,7 +2,7 @@ import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import React, { memo } from 'react';
 import Icon from 'react-native-vector-icons/Ionicons';
 import LinearGradient from 'react-native-linear-gradient';
-import { COLORS, METRICS } from '../../Config/AppStyling';
+import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { navigate } from '../../Helpers/Navigation';
 import { app_svgs } from '../../Config/Icons';
@@ -149,7 +149,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   activePillText: {
-    fontWeight: '600',
+    fontSize: Typography.fontSizes.fs11,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
     color: COLORS.WHITE,
     marginLeft: METRICS.scale(8),
   },

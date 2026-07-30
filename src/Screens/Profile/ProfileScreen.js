@@ -440,7 +440,8 @@ const styles = StyleSheet.create({
     height: METRICS.verticalScale(300),
   },
   placeholderText: {
-    fontSize: METRICS.moderateScale(13),
+    fontSize: Typography.fontSizes.fs13,
+    fontFamily: Typography.fontFamily.Primary.Medium,
     color: COLORS.PLACEHOLDER,
     textAlign: 'center',
     lineHeight: METRICS.verticalScale(18),

@@ -11,7 +11,7 @@ import React, { useCallback, useState } from 'react';
 import { Calendar } from 'react-native-calendars';
 import Entypo from 'react-native-vector-icons/Entypo';
 import { todayDate } from '../../Helpers/DateTimeFormat';
-import { COLORS, METRICS } from '../../Config/AppStyling';
+import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
@@ -215,8 +215,8 @@ const styles = StyleSheet.create({
     padding: METRICS.moderateScale(10),
   },
   yearPickerTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
+    fontSize: Typography.fontSizes.fs18,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
     marginBottom: METRICS.verticalScale(15),
     color: COLORS.BLACK,
   },
@@ -228,8 +228,8 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   yearText: {
-    fontSize: 14,
-    fontWeight: '500',
+    fontSize: Typography.fontSizes.fs14,
+    fontFamily: Typography.fontFamily.Primary.Medium,
     color: COLORS.BLACK,
   },
   yearGrid: {
@@ -249,8 +249,8 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
   },
   headerText: {
-    fontSize: 16,
-    fontWeight: '600',
+    fontSize: Typography.fontSizes.fs16,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
     color: COLORS.BLACK,
   },
 });

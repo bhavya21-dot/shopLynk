@@ -85,4 +85,6 @@ export const app_svgs = {
   STORETABWHITE: require('../Assets/SVGs/storetabwhite.svg').default,
   PROFILEPLACEHOLDER: require('../Assets/SVGs/profileplaceholder.svg').default,
   PLACEHOLDER: require('../Assets/SVGs/fullimgplaceholder.svg').default,
+  EDITADDRESS: require('../Assets/SVGs/addressedit.svg').default,
+  NAVIGATEADDRESS: require('../Assets/SVGs/addressnavigate.svg').default,
 };

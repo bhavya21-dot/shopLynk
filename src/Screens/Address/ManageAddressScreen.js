@@ -177,6 +177,7 @@ const ManageAddressScreen = ({ navigation }) => {
             keyExtractor={item => item.id}
             renderItem={renderItem}
             contentContainerStyle={styles.list}
+            ItemSeparatorComponent={() => <View style={styles.divider} />}
             ListEmptyComponent={
               <View style={styles.emptyContainer}>
                 <Text style={styles.emptyText}>
@@ -233,5 +234,9 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: METRICS.verticalScale(18),
     marginTop: METRICS.verticalScale(14),
+  },
+  divider: {
+    borderBottomWidth: 3,
+    borderBottomColor: COLORS.BLUE_OPAC,
   },
 });

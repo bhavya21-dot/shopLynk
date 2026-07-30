@@ -14,7 +14,7 @@ import {
 } from '../../Components/Common';
 import { withGradientBG } from '../../Components/HOC';
 import { ProductCard } from '../../Components/RenderItems';
-import { METRICS, COLORS } from '../../Config/AppStyling';
+import { METRICS, COLORS, Typography } from '../../Config/AppStyling';
 import { apiService } from '../../Helpers';
 import { useSelector, useDispatch } from 'react-redux';
 import { app_icons, app_images } from '../../Config/Icons';
@@ -199,7 +199,8 @@ const styles = StyleSheet.create({
     height: METRICS.verticalScale(300),
   },
   placeholderText: {
-    fontSize: METRICS.moderateScale(13),
+    fontSize: Typography.fontSizes.fs13,
+    fontFamily: Typography.fontFamily.Primary.Medium,
     color: COLORS.PLACEHOLDER,
     textAlign: 'center',
     lineHeight: METRICS.verticalScale(18),
@@ -218,8 +219,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   emptyText: {
-    fontSize: 16,
-    fontWeight: '500',
+    fontSize: Typography.fontSizes.fs16,
+    fontFamily: Typography.fontFamily.Primary.Medium,
     textAlign: 'center',
   },
   link: {

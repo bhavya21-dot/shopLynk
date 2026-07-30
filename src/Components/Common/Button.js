@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import React, { memo } from 'react';
 import LinearGradient from 'react-native-linear-gradient';
-import { COLORS, METRICS } from '../../Config/AppStyling';
+import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 
 const Button = ({ text, onPress, style, btnHeight, disabled }) => {
   return (
@@ -39,8 +39,8 @@ const styles = StyleSheet.create({
   },
   loginText: {
     color: COLORS.WHITE,
-    fontSize: METRICS.moderateScale(16),
-    fontWeight: '600',
+    fontSize: Typography.fontSizes.fs16,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
     alignSelf: 'center',
   },
   loginGradient: {
@@ -59,8 +59,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   disabledText: {
-    fontWeight: '600',
-    fontSize: METRICS.moderateScale(16),
+    color: COLORS.WHITE,
+    fontSize: Typography.fontSizes.fs16,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
     color: COLORS.WHITE,
     alignSelf: 'center',
   },

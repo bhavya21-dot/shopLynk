@@ -7,10 +7,9 @@ import {
   Image,
 } from 'react-native';
 import React, { memo, useRef } from 'react';
-import { COLORS, METRICS } from '../../Config/AppStyling';
-import LinearGradient from 'react-native-linear-gradient';
+import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import { app_icons } from '../../Config/Icons';
+import { app_icons, app_svgs } from '../../Config/Icons';
 
 export const AddressPills = memo(
   ({
@@ -22,6 +21,8 @@ export const AddressPills = memo(
     opneMaps,
   }) => {
     const isSelected = item.id === selectedAddressId;
+    const EditIcon = app_svgs.EDITADDRESS;
+    const NavigateIcon = app_svgs.NAVIGATEADDRESS;
 
     const scrollRef = useRef(null);
     return (
@@ -35,9 +36,7 @@ export const AddressPills = memo(
             width: METRICS.WIDTH + METRICS.BUTTON_WIDTH,
           }}
         >
-          <View
-            style={[styles.cardContainer, isSelected && styles.selectedBorder]}
-          >
+          <View style={styles.cardContainer}>
             <TouchableOpacity
               style={styles.radioClickZone}
               onPress={() => handleSelectedAddress(item.id)}
@@ -56,11 +55,12 @@ export const AddressPills = memo(
               <Text style={styles.nameText} numberOfLines={1}>
                 {item.full_name}
               </Text>
-              <Text style={styles.subText} numberOfLines={1}>
-                {item.house_number}, {item.address}, {item.landmark}
+              <Text style={styles.subText}>
+                {item.house_number}, {item.address}
               </Text>
-              <Text style={styles.subText} numberOfLines={2}>
-                {item.city}, {item.state}, {item.zipCode}, {item.country}
+              <Text style={styles.subText}>
+                {item.landmark}, {item.city}, {item.state}, {item.zipCode},{' '}
+                {item.country}
               </Text>
             </View>
             <View style={styles.actionButtonsColumn}>
@@ -68,19 +68,29 @@ export const AddressPills = memo(
                 style={styles.circleButton}
                 onPress={() => handleEditAddress(item)}
                 activeOpacity={0.7}
+                hitSlop={styles.hitslop}
               >
-                <Image source={app_icons.ADDRESSEDIT} resizeMode="contain" />
+                <EditIcon
+                  width={METRICS.scale(30)}
+                  height={METRICS.verticalScale(30)}
+                />
+                {/* <Image source={app_icons.ADDRESSEDIT} resizeMode="contain" /> */}
               </TouchableOpacity>
 
               <TouchableOpacity
                 style={styles.circleButton}
                 onPress={opneMaps}
                 activeOpacity={0.7}
+                hitslop={styles.hitslop}
               >
-                <Image
+                <NavigateIcon
+                  width={METRICS.scale(28)}
+                  height={METRICS.verticalScale(28)}
+                />
+                {/* <Image
                   source={app_icons.ADDRESSNAVIGATE}
                   resizeMode="contain"
-                />
+                /> */}
               </TouchableOpacity>
             </View>
           </View>
@@ -119,13 +129,12 @@ const styles = StyleSheet.create({
   cardContainer: {
     flexDirection: 'row',
     borderRadius: METRICS.moderateScale(20),
-    paddingVertical: METRICS.verticalScale(16),
+    paddingTop: METRICS.moderateScale(15),
+    paddingBottom: METRICS.verticalScale(1),
     paddingHorizontal: METRICS.scale(8),
     width: METRICS.scale(METRICS.WIDTH - 24),
     marginBottom: METRICS.verticalScale(14),
     alignItems: 'center',
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.BLUE_50,
     shadowColor: COLORS.BLUE_50,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.2,
@@ -146,20 +155,24 @@ const styles = StyleSheet.create({
     paddingRight: METRICS.scale(8),
   },
   nameText: {
-    fontSize: METRICS.moderateScale(16),
-    fontWeight: '600',
+    fontSize: Typography.fontSizes.fs15,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
     color: COLORS.ICON_BLACK,
     marginBottom: METRICS.verticalScale(4),
   },
   subText: {
-    fontSize: METRICS.moderateScale(13),
-    color: COLORS.BLUE_100,
+    fontSize: Typography.fontSizes.fs13,
+    fontFamily: Typography.fontFamily.Primary.Medium,
+    color: COLORS.TITLE,
     lineHeight: METRICS.verticalScale(18),
   },
   actionButtonsColumn: {
+    position: 'absolute',
+    right: 0,
+    top: 10,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: METRICS.moderateScale(4),
+    gap: METRICS.moderateScale(6),
   },
   circleButton: {
     width: METRICS.scale(32),
@@ -206,5 +219,11 @@ const styles = StyleSheet.create({
   deleteSubLabel: {
     fontWeight: '500',
     color: COLORS.TITLE,
+  },
+  hitslop: {
+    right: 10,
+    left: 10,
+    top: 10,
+    bottom: 10,
   },
 });

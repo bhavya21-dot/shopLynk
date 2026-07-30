@@ -27,7 +27,7 @@ import ImageCropPicker from 'react-native-image-crop-picker';
 import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { LoaderModal, PickerModal, StatusModal } from '../../Components/Modals';
-import { navigate, replace } from '../../Helpers/Navigation';
+import { goBack, navigate, replace } from '../../Helpers/Navigation';
 import { validateEmail } from '../../Helpers/Validator';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
@@ -59,7 +59,6 @@ const SignUpScreen = () => {
   const genderOptions = [
     { label: 'Male', value: 'Male' },
     { label: 'Female', value: 'Female' },
-    { label: 'Prefer Not To Say', value: 'Prefer Not To Say' },
   ];
 
   const handleGuest = () => {
@@ -240,7 +239,8 @@ const SignUpScreen = () => {
         <Header
           title={t(i18nKey.HEADER.SIGNUP)}
           subtitle={t(i18nKey.SUBTITLES.SIGNUPSUBTITLE)}
-          backBtn={false}
+          backBtn={true}
+          back={goBack}
           isLng={true}
         />
         <View style={styles.mainContainer}>
@@ -286,6 +286,7 @@ const SignUpScreen = () => {
             returnKeyType="next"
             showError={showError && !name}
             errorStyle={styles.errorBottom}
+            inputStyle={styles.input}
           />
           <FormInput
             ref={emailRef}
@@ -297,6 +298,7 @@ const SignUpScreen = () => {
             showError={showError && !validateEmail(email.trim())}
             errorStyle={styles.errorBottom}
             emailValid={validateEmail(email.trim())}
+            inputStyle={styles.input}
           />
           <FormInput
             label={t(i18nKey.LABELS.GENDER)}
@@ -307,6 +309,7 @@ const SignUpScreen = () => {
             dropdownData={genderOptions}
             showError={showError && !gender}
             errorStyle={styles.errorBottom}
+            inputStyle={styles.input}
           />
           <FormInput
             ref={passwordRef}
@@ -320,6 +323,7 @@ const SignUpScreen = () => {
             onSubmitEditing={() => Keyboard.dismiss()}
             showError={showError && !password}
             errorStyle={styles.errorBottom}
+            inputStyle={styles.input}
           />
           {/* Checkbox */}
           <View style={styles.checkboxContainer}>
@@ -418,6 +422,9 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 2,
     overflow: 'hidden',
+  },
+  input: {
+    fontFamily: Typography.fontFamily.Primary.Medium,
   },
   image: {
     flex: 1,

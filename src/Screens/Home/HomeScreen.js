@@ -17,7 +17,7 @@ import {
   CategoryPills,
 } from '../../Components/RenderItems';
 import { app_icons, app_images } from '../../Config/Icons';
-import { COLORS, METRICS } from '../../Config/AppStyling';
+import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { apiService } from '../../Helpers';
 import { useSelector, useDispatch } from 'react-redux';
 import { logout, setGuest } from '../../Redux/Slices/authSlice';
@@ -83,6 +83,7 @@ const HomeScreen = () => {
           } else {
             setVisible(false);
             Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.UNABLEHOME));
+            //setLoading(false);
             console.log('Error on Home screen: ', error.message);
           }
           return;
@@ -93,30 +94,32 @@ const HomeScreen = () => {
   }, [token]);
 
   useEffect(() => {
-    const fetchCategories = async () => {
-      try {
-        const formData = new FormData();
-        formData.append('category_id', 0);
-        const response = await apiService.fetchCategories(formData);
-        //console.log('Response for master category: ', response?.Category);
-        const categoryArray = response?.Category || [];
+    if (!isGuest) {
+      const fetchCategories = async () => {
+        try {
+          const formData = new FormData();
+          formData.append('category_id', 0);
+          const response = await apiService.fetchCategories(formData);
+          //console.log('Response for master category: ', response?.Category);
+          const categoryArray = response?.Category || [];
 
-        const formattedCategories = categoryArray.map(item => ({
-          id: item.id,
-          name: item.title_en,
-          name_ar: item.title_ar,
-          image: `${VARIABLES.BASE_URL}${item.image}`,
-        }));
-        setCategories(formattedCategories);
-      } catch (error) {
-        Alert.alert(
-          t(i18nKey.ALERTS.ERROR),
-          'Error getting categories from master API',
-        );
-        console.log('Error for master API: ', error.message);
-      }
-    };
-    fetchCategories();
+          const formattedCategories = categoryArray.map(item => ({
+            id: item.id,
+            name: item.title_en,
+            name_ar: item.title_ar,
+            image: `${VARIABLES.BASE_URL}${item.image}`,
+          }));
+          setCategories(formattedCategories);
+        } catch (error) {
+          Alert.alert(
+            t(i18nKey.ALERTS.ERROR),
+            'Error getting categories from master API',
+          );
+          console.log('Error for master API: ', error.message);
+        }
+      };
+      fetchCategories();
+    }
   }, []);
 
   const handleFilter = () => {
@@ -288,7 +291,8 @@ const styles = StyleSheet.create({
     height: METRICS.verticalScale(300),
   },
   placeholderText: {
-    fontSize: METRICS.moderateScale(13),
+    fontSize: Typography.fontSizes.fs13,
+    fontFamily: Typography.fontFamily.Primary.Medium,
     color: COLORS.PLACEHOLDER,
     textAlign: 'center',
     lineHeight: METRICS.verticalScale(18),

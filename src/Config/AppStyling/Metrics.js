@@ -33,7 +33,7 @@ const PRODUCT_CARD_HEIGHT = WIDTH * 0.78;
 const PRODUCT_IMAGE = (WIDTH - GRID_PADDING * 3 - scale(32)) / 3;
 const PRODUCT_IMAGE_HEIGHT = (WIDTH - GRID_PADDING - scale(32)) / 3;
 const PROFILE_PILL_WIDTH = (WIDTH - scale(52)) / 2;
-const MAP_CONTAINER = verticalScale(HEIGHT * 0.35);
+const MAP_CONTAINER = verticalScale(HEIGHT * 0.32);
 // console.log('Scale: ', scale(14));
 // console.log('Vertical Scale: ', verticalScale(12));
 // console.log('Moderate Scale: ', moderateScale(30));

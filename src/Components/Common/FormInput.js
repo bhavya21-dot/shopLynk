@@ -45,6 +45,7 @@ export const FormInput = memo(
     showError = false,
     errorStyle,
     emailValid,
+    inputStyle,
     ...props
   }) => {
     const { t } = useTranslation();
@@ -86,7 +87,7 @@ export const FormInput = memo(
           ) : (
             <>
               <TextInput
-                style={styles.textInput}
+                style={[styles.textInput, inputStyle]}
                 placeholder={placeholder}
                 placeholderTextColor={COLORS.PLACEHOLDER}
                 value={value}
@@ -195,6 +196,7 @@ const styles = StyleSheet.create({
     color: COLORS.BLACK,
   },
   dropdownContainer: {
+    backgroundColor: COLORS.BG_GRADIENT_2,
     borderRadius: 8,
     marginTop: METRICS.verticalScale(2),
     elevation: 3,

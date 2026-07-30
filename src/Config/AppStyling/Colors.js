@@ -71,6 +71,7 @@ export const COLORS = {
   BLUE_10: '#b4b9c5',
   BLUE_50: '#a3b1c6',
   BLUE_100: '#5c6370',
+  BLUE_OPAC: '#b4b9c599',
 
   // FLOATING BAR
   ICON_COLOR: '#999',
