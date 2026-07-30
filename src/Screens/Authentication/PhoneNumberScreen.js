@@ -1,9 +1,15 @@
-import { Alert, Keyboard, StyleSheet, View } from 'react-native';
+import {
+  Alert,
+  Keyboard,
+  StyleSheet,
+  View,
+  TouchableWithoutFeedback,
+} from 'react-native';
 import React, { useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import { Header, FormInput, Button } from '../../Components/Common';
 import { apiService } from '../../Helpers';
-import { METRICS } from '../../Config/AppStyling';
+import { METRICS, Typography } from '../../Config/AppStyling';
 import { goBack, navigate } from '../../Helpers/Navigation';
 import { CONSTANTS } from '../../Config/Constants';
 import { LoaderModal } from '../../Components/Modals';
@@ -12,6 +18,7 @@ import { setAuthData } from '../../Redux/Slices/authSlice';
 import { validatePhone } from '../../Helpers/Validator';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
+import { app_icons } from '../../Config/Icons';
 
 const PhoneNumberScreen = ({ route }) => {
   const dispatch = useDispatch();
@@ -70,31 +77,33 @@ const PhoneNumberScreen = ({ route }) => {
         styleForBottom={styles.bottom}
         back={goBack}
       />
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+        <View style={styles.padding}>
+          <FormInput
+            value={contactNumber}
+            onChangeText={setContactNumber}
+            label={CONSTANTS.LABELS.PHONE}
+            placeholder={CONSTANTS.FORM_PLACEHOLDERS.PHONE}
+            iconName={app_icons.PHONE}
+            keyboardType={CONSTANTS.KEYBOARD.PHONE}
+            autoFocus={true}
+            onSubmitEditing={() => Keyboard.dismiss()}
+            showError={showError && !contactNumber}
+            isPhone={true}
+            countryCode={countryCode}
+            onCountryChange={code => setCountryCode(code)}
+            inputStyle={styles.input}
+          />
 
-      <View style={styles.padding}>
-        <FormInput
-          value={contactNumber}
-          onChangeText={setContactNumber}
-          label={CONSTANTS.LABELS.PHONE}
-          placeholder={CONSTANTS.FORM_PLACEHOLDERS.PHONE}
-          iconName="phone"
-          keyboardType={CONSTANTS.KEYBOARD.PHONE}
-          autoFocus={true}
-          onSubmitEditing={() => Keyboard.dismiss()}
-          showError={showError && !contactNumber}
-          isPhone={true}
-          countryCode={countryCode}
-          onCountryChange={code => setCountryCode(code)}
-        />
-
-        <View style={styles.top}>
-          <Button text={CONSTANTS.SEND} onPress={handlePress} />
+          <View style={styles.top}>
+            <Button text={CONSTANTS.SEND} onPress={handlePress} />
+          </View>
+          <LoaderModal
+            visible={visible}
+            message={CONSTANTS.LOADER_MESSAGES.SEND_OTP}
+          />
         </View>
-        <LoaderModal
-          visible={visible}
-          message={CONSTANTS.LOADER_MESSAGES.SEND_OTP}
-        />
-      </View>
+      </TouchableWithoutFeedback>
     </>
   );
 };
@@ -103,12 +112,16 @@ export default withGradientBG(PhoneNumberScreen);
 
 const styles = StyleSheet.create({
   bottom: {
-    marginBottom: METRICS.verticalScale(20),
+    marginBottom: METRICS.verticalScale(100),
   },
   padding: {
+    flex: 1,
     paddingHorizontal: METRICS.scale(20),
   },
   top: {
     marginTop: METRICS.verticalScale(100),
+  },
+  input: {
+    fontFamily: Typography.fontFamily.Primary.Medium,
   },
 });

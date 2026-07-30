@@ -134,53 +134,54 @@ const SignUpScreen = () => {
   };
 
   const handleRegister = async () => {
-    if (!isFormValid) {
-      setShowError(true);
-      return;
-    }
-    if (!agreeTerms) {
-      Alert.alert(t(i18nKey.ALERTS.AGREEMENT), t(i18nKey.ALERTS.AGREEMENT_REQ));
-      return;
-    }
-    if (!isOver18) {
-      Alert.alert(t(i18nKey.ALERTS.UNDERAGE), t(i18nKey.ALERTS.UNDERAGEWAR));
-      return;
-    }
+    // if (!isFormValid) {
+    //   setShowError(true);
+    //   return;
+    // }
+    // if (!agreeTerms) {
+    //   Alert.alert(t(i18nKey.ALERTS.AGREEMENT), t(i18nKey.ALERTS.AGREEMENT_REQ));
+    //   return;
+    // }
+    // if (!isOver18) {
+    //   Alert.alert(t(i18nKey.ALERTS.UNDERAGE), t(i18nKey.ALERTS.UNDERAGEWAR));
+    //   return;
+    // }
+    navigate(CONSTANTS.NAV.PHONE, { userToke: 'noToken' });
 
-    const signupFormdata = new FormData();
-    signupFormdata.append('email', email.trim());
-    signupFormdata.append('password', password);
-    signupFormdata.append('name', name);
-    signupFormdata.append('profile_picture', selectedImage);
+    // const signupFormdata = new FormData();
+    // signupFormdata.append('email', email.trim());
+    // signupFormdata.append('password', password);
+    // signupFormdata.append('name', name);
+    // signupFormdata.append('profile_picture', selectedImage);
 
-    signupFormdata.append('is_above_specified_age', isOver18 ? 1 : 0);
-    signupFormdata.append('login_type', 0);
-    const genderId = gender === 'Male' ? 1 : gender === 'Female' ? 2 : 3;
-    signupFormdata.append('gender', genderId);
+    // signupFormdata.append('is_above_specified_age', isOver18 ? 1 : 0);
+    // signupFormdata.append('login_type', 0);
+    // const genderId = gender === 'Male' ? 1 : gender === 'Female' ? 2 : 3;
+    // signupFormdata.append('gender', genderId);
 
-    try {
-      setVisible(true);
-      const response = await apiService.register(signupFormdata);
+    // try {
+    //   setVisible(true);
+    //   const response = await apiService.register(signupFormdata);
 
-      if (response && response.token) {
-        console.log('Sign Up screen response: ', response);
-        dispatch(setAuthData({ user: user, token: response.token }));
-        setVisible(false);
-        navigate(CONSTANTS.NAV.PHONE, {
-          userToken: response.token,
-          userData: user,
-        });
-      }
-    } catch (error) {
-      setVisible(false);
-      Alert.alert(
-        'Registration Failed',
-        error.message || 'Something went wrong',
-      );
-      console.log(JSON.stringify(error, null, 2)),
-        console.log('Error Message: ', error.message),
-        console.log('Code: ', error.code);
-    }
+    //   if (response && response.token) {
+    //     console.log('Sign Up screen response: ', response);
+    //     dispatch(setAuthData({ user: user, token: response.token }));
+    //     setVisible(false);
+    //     navigate(CONSTANTS.NAV.PHONE, {
+    //       userToken: response.token,
+    //       userData: user,
+    //     });
+    //   }
+    // } catch (error) {
+    //   setVisible(false);
+    //   Alert.alert(
+    //     'Registration Failed',
+    //     error.message || 'Something went wrong',
+    //   );
+    //   console.log(JSON.stringify(error, null, 2)),
+    //     console.log('Error Message: ', error.message),
+    //     console.log('Code: ', error.code);
+    // }
   };
 
   const handleGoogleSignUp = async () => {
@@ -299,6 +300,7 @@ const SignUpScreen = () => {
             errorStyle={styles.errorBottom}
             emailValid={validateEmail(email.trim())}
             inputStyle={styles.input}
+            returnKeyType="next"
           />
           <FormInput
             label={t(i18nKey.LABELS.GENDER)}

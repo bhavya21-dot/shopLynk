@@ -6,13 +6,12 @@ import {
   TouchableOpacity,
   KeyboardAvoidingView,
   Image,
+  ImageBackground,
 } from 'react-native';
 import React, { memo, useState } from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import FontAwesome from 'react-native-vector-icons/FontAwesome6';
 import { Dropdown } from 'react-native-element-dropdown';
 import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
-import { GradientIcon } from '../Common';
 import { CONSTANTS } from '../../Config/Constants';
 import { CountryPicker } from 'react-native-country-codes-picker';
 import { i18nKey } from '../../i18n/locales/keys';
@@ -146,7 +145,15 @@ export const FormInput = memo(
                 }
                 setShowPicker(false);
               }}
-              style={{ modal: { height: METRICS.verticalScale(600) } }}
+              style={{
+                modal: styles.modal,
+                backdrop: styles.backdrop,
+                countryButtonStyles: styles.btnStyles,
+                countryName: styles.countryName,
+                dialCode: styles.code,
+                textInput: styles.textInput,
+                flag: styles.flag,
+              }}
             />
           </KeyboardAvoidingView>
         )}
@@ -211,7 +218,7 @@ const styles = StyleSheet.create({
   },
   errorText: {
     color: COLORS.RED,
-    fontSize: 12,
+    fontSize: Typography.fontSizes.fs12,
     marginTop: METRICS.verticalScale(-18),
     marginBottom: METRICS.verticalScale(15),
   },
@@ -229,5 +236,35 @@ const styles = StyleSheet.create({
     fontFamily: Typography.fontFamily.Primary.SemiBold,
     color: COLORS.BLACK,
     marginRight: METRICS.scale(4),
+  },
+  modal: {
+    height: METRICS.verticalScale(600),
+    backgroundColor: 'transparent',
+  },
+  backdrop: {
+    backgroundColor: COLORS.OVERLAY,
+  },
+  btnStyles: {
+    backgroundColor: COLORS.BG_GRADIENT_2,
+    borderRadius: 10,
+    marginVertical: 4,
+    paddingHorizontal: 12,
+  },
+  countryName: {
+    fontSize: Typography.fontSizes.fs16,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
+  },
+  code: {
+    fontSize: Typography.fontSizes.fs14,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
+  },
+  textInput: {
+    backgroundColor: COLORS.BG_GRADIENT_2,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    fontFamily: Typography.fontFamily.Primary.Medium,
+  },
+  flag: {
+    fontSize: Typography.fontSizes.fs20,
   },
 });
