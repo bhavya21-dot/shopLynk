@@ -32,7 +32,7 @@ import { goBack, navigate, replace } from '../../Helpers/Navigation';
 import { validateEmail } from '../../Helpers/Validator';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
-import { app_icons } from '../../Config/Icons';
+import { app_icons, app_svgs } from '../../Config/Icons';
 
 const SignUpScreen = () => {
   const { t } = useTranslation();
@@ -68,6 +68,8 @@ const SignUpScreen = () => {
       replace(CONSTANTS.NAV.MAIN);
     }
   };
+
+  const Placeholder = app_svgs.PROFILEPLACEHOLDER;
 
   const isFormValid = useMemo(() => {
     return (
@@ -133,7 +135,55 @@ const SignUpScreen = () => {
   };
 
   const handleRegister = async () => {
+    if (!isFormValid) {
+      setShowError(true);
+      return;
+    }
+    if (!agreeTerms) {
+      Alert.alert(t(i18nKey.ALERTS.AGREEMENT), t(i18nKey.ALERTS.AGREEMENT_REQ));
+      return;
+    }
+    if (!isOver18) {
+      Alert.alert(t(i18nKey.ALERTS.UNDERAGE), t(i18nKey.ALERTS.UNDERAGEWAR));
+      return;
+    }
     navigate(CONSTANTS.NAV.PHONE, { userToke: 'noToken' });
+
+    const signupFormdata = new FormData();
+    signupFormdata.append('email', email.trim());
+    signupFormdata.append('password', password);
+    signupFormdata.append('name', name);
+    signupFormdata.append('profile_picture', selectedImage);
+
+    signupFormdata.append('is_above_specified_age', isOver18 ? 1 : 0);
+    signupFormdata.append('login_type', 0);
+    const genderId = gender === 'Male' ? 1 : gender === 'Female' ? 2 : 3;
+    signupFormdata.append('gender', genderId);
+
+    try {
+      setVisible(true);
+      const response = await apiService.register(signupFormdata);
+
+      if (response && response.token) {
+        console.log('Sign Up screen response: ', response);
+        dispatch(setAuthData({ user: user, token: response.token }));
+        setVisible(false);
+        navigate(CONSTANTS.NAV.PHONE, {
+          userToken: response.token,
+          userData: user,
+        });
+      }
+    } catch (error) {
+      setVisible(false);
+      Alert.alert(
+        'Registration Failed',
+        error.message || 'Something went wrong',
+      );
+      console.log(JSON.stringify(error, null, 2)),
+        console.log('Error Message: ', error.message),
+        console.log('Code: ', error.code);
+      return;
+    }
   };
 
   const handleGoogleSignUp = async () => {
@@ -199,15 +249,20 @@ const SignUpScreen = () => {
               >
                 {selectedImage ? (
                   <Image
-                    source={{ uri: selectedImage?.uri }}
+                    source={
+                      selectedImage
+                        ? { uri: selectedImage?.uri }
+                        : app_icons.PROFILEPLACEHOLDER
+                    }
                     style={styles.image}
                     resizeMode="cover"
                   />
                 ) : (
-                  <Image
-                    source={app_icons.PROFILEPLACEHOLDER}
-                    style={styles.placeholderImg}
-                    resizeMode="cover"
+                  <Placeholder
+                    height={160}
+                    width={160}
+                    preserveAspectRatio="xMidYMid meet"
+                    viewBox="-20 -18 163 163"
                   />
                 )}
               </TouchableOpacity>
@@ -363,13 +418,15 @@ const styles = StyleSheet.create({
   },
   avatarWrapper: {
     position: 'relative',
-    width: METRICS.moderateScale(80),
-    height: METRICS.moderateScale(80),
+    width: METRICS.moderateScale(60),
+    height: METRICS.moderateScale(60),
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   profileCircle: {
     width: '100%',
     height: '100%',
-    borderRadius: METRICS.moderateScale(40),
+    borderRadius: METRICS.moderateScale(30),
     backgroundColor: COLORS.PINK_0,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: COLORS.WHITE,
@@ -380,7 +437,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     shadowRadius: 4,
     elevation: 2,
-    overflow: 'hidden',
+    //overflow: 'hidden',
   },
   input: {
     fontFamily: Typography.fontFamily.Primary.Medium,
@@ -395,15 +452,15 @@ const styles = StyleSheet.create({
   },
   profileCamera: {
     position: 'absolute',
-    right: 0,
-    bottom: 0,
+    right: -6,
+    bottom: -2,
     elevation: 3,
     zIndex: 2,
   },
   cameraGradient: {
-    width: METRICS.moderateScale(28),
-    height: METRICS.moderateScale(28),
-    borderRadius: METRICS.moderateScale(14),
+    width: METRICS.moderateScale(24),
+    height: METRICS.moderateScale(24),
+    borderRadius: METRICS.moderateScale(12),
   },
   checkboxContainer: {
     flexDirection: 'row',

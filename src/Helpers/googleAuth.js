@@ -5,6 +5,13 @@ import {
   isSuccessResponse,
   isErrorWithCode,
 } from '@react-native-google-signin/google-signin';
+import { VARIABLES } from '../Config/Variables';
+
+GoogleSignin.configure({
+  webClientId: VARIABLES.WEB_CLIENT_ID,
+  iosClientId: VARIABLES.iOS_CLIENT_ID,
+  offlineAccess: false,
+});
 
 export const googleAuth = async () => {
   try {

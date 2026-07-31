@@ -21,6 +21,7 @@ import { i18nKey } from '../../i18n/locales/keys';
 import { app_icons } from '../../Config/Icons';
 
 const PhoneNumberScreen = ({ route }) => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userToken } = route.params;
   const { user } = useSelector(state => state.auth);

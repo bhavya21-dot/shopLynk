@@ -384,7 +384,7 @@ const styles = StyleSheet.create({
   profileCircle: {
     width: METRICS.scale(114),
     height: METRICS.scale(114),
-    borderRadius: METRICS.scale(52),
+    borderRadius: METRICS.scale(57),
     backgroundColor: COLORS.PINK_0,
     alignItems: 'center',
     justifyContent: 'center',

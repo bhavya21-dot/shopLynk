@@ -32,6 +32,7 @@ import { LoadingIndicator } from './Components/Common';
 import { CONSTANTS } from './Config/Constants';
 import { navigationRef } from './Helpers/Navigation';
 import i18next from 'i18next';
+import Splash from './Screens/Splash';
 
 const Stack = createNativeStackNavigator();
 const Root = createNativeStackNavigator();
@@ -111,6 +112,7 @@ const Routes = () => {
       } finally {
         setLoaded(true);
         setLoading(false);
+        setShowSplash(false);
       }
     };
     checkToken();
@@ -145,19 +147,21 @@ const Routes = () => {
         dispatch(setAddresses(formattedAddress));
         setAddressLoaded(true);
         setLoading(false);
+        setShowSplash(false);
       } catch (error) {
         console.log('Error fetching addresses:', error);
         console.log('Error message:', error?.message);
         setAddressLoaded(true);
         setLoading(false);
+        setShowSplash(false);
       }
     };
     fetchAddress();
   }, [dispatch, token]);
 
-  // if (showSplash || !loaded) {
-  //   return <Splash onFinish={() => setShowSplash(false)} />;
-  // }
+  if (showSplash || !loaded) {
+    return <Splash onFinish={() => setShowSplash(false)} />;
+  }
   return (
     <>
       <NavigationContainer ref={navigationRef}>

@@ -150,7 +150,14 @@ export const FormInput = memo(
                 }
                 setShowPicker(false);
               }}
-              style={{ modal: { height: METRICS.verticalScale(600) } }}
+              style={{
+                modal: styles.modal,
+                backdrop: styles.backdrop,
+                countryButtonStyles: styles.btnStyles,
+                countryName: styles.countryName,
+                dialCode: styles.code,
+                flag: styles.flag,
+              }}
             />
           </KeyboardAvoidingView>
         )}
@@ -233,5 +240,29 @@ const styles = StyleSheet.create({
     fontFamily: Typography.fontFamily.Primary.SemiBold,
     color: COLORS.BLACK,
     marginRight: METRICS.scale(4),
+  },
+  modal: {
+    height: METRICS.verticalScale(600),
+    backgroundColor: 'transparent',
+  },
+  backdrop: {
+    backgroundColor: COLORS.OVERLAY,
+  },
+  btnStyles: {
+    backgroundColor: COLORS.BG_GRADIENT_2,
+    borderRadius: 10,
+    marginVertical: 4,
+    paddingHorizontal: 12,
+  },
+  countryName: {
+    fontSize: Typography.fontSizes.fs16,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
+  },
+  code: {
+    fontSize: Typography.fontSizes.fs14,
+    fontFamily: Typography.fontFamily.Primary.SemiBold,
+  },
+  flag: {
+    fontSize: Typography.fontSizes.fs20,
   },
 });

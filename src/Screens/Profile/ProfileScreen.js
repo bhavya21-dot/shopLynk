@@ -190,9 +190,11 @@ const ProfileScreen = () => {
           <View style={styles.profileContainer}>
             <View style={styles.profileCircle}>
               <Image
-                source={{
-                  uri: `${IMAGE_URI}${user?.profile_picture}`,
-                }}
+                source={
+                  user?.profile_picture
+                    ? { uri: `${IMAGE_URI}${user?.profile_picture}` }
+                    : app_icons.PROFILEPLACEHOLDER
+                }
                 style={styles.image}
                 resizeMode="cover"
               />
@@ -300,7 +302,7 @@ const styles = StyleSheet.create({
   profileCircle: {
     width: METRICS.moderateScale(114),
     height: METRICS.moderateScale(114),
-    borderRadius: METRICS.moderateScale(52),
+    borderRadius: METRICS.moderateScale(57),
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: COLORS.BLACK,
