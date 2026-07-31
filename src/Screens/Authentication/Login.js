@@ -138,7 +138,7 @@ const LoginScreen = () => {
         bounces={false}
       >
         <Image
-          source={app_icons.BGLOGO}
+          source={app_icons.MAIN}
           resizeMode="contain"
           style={styles.logo}
         />
@@ -201,7 +201,13 @@ const LoginScreen = () => {
             <Text style={styles.forgotText}>{t(i18nKey.TEXTS.FORGOTPASS)}</Text>
           </TouchableOpacity>
         </View>
-        <Button text={t(i18nKey.BUTTONS.LOGIN)} onPress={handleLogin} />
+        <View style={styles.padding}>
+          <Button
+            text={t(i18nKey.BUTTONS.LOGIN)}
+            onPress={handleLogin}
+            btnHeight={styles.height}
+          />
+        </View>
         <Divider />
         <View style={styles.socialContainer}>
           <SocialBtn onPress={handleGoogle} />
@@ -227,13 +233,13 @@ const styles = StyleSheet.create({
   scroll: {
     flexGrow: 1,
     paddingHorizontal: METRICS.scale(24),
-    paddingTop: METRICS.verticalScale(50),
+    paddingTop: METRICS.verticalScale(75),
     paddingBottom: METRICS.verticalScale(100),
     justifyContent: 'center',
   },
   logo: {
     height: '30%',
-    width: '100%',
+    width: '80%',
     alignSelf: 'center',
     marginTop: METRICS.verticalScale(20),
   },
@@ -358,5 +364,11 @@ const styles = StyleSheet.create({
     fontSize: 12,
     marginBottom: 10,
     marginTop: 10,
+  },
+  height: {
+    height: METRICS.verticalScale(51),
+  },
+  padding: {
+    paddingHorizontal: METRICS.scale(20),
   },
 });

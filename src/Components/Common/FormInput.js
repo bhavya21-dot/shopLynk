@@ -6,7 +6,6 @@ import {
   TouchableOpacity,
   KeyboardAvoidingView,
   Image,
-  ImageBackground,
 } from 'react-native';
 import React, { memo, useState } from 'react';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -34,6 +33,7 @@ export const FormInput = memo(
     onCalendarPress,
     isDropdown = false,
     isPhone = false,
+    isContact = false,
     countryCode = '+91',
     onCountryChange,
     dropdownData = [],
@@ -115,6 +115,11 @@ export const FormInput = memo(
               />
             </TouchableOpacity>
           )}
+          {isContact && (
+            <TouchableOpacity>
+              <Image source={app_icons.USER} resizeMode="contain" />
+            </TouchableOpacity>
+          )}
           {isCalendar && (
             <TouchableOpacity onPress={onCalendarPress}>
               <Image source={app_icons.CALENDAR} resizeMode="contain" />
@@ -145,15 +150,7 @@ export const FormInput = memo(
                 }
                 setShowPicker(false);
               }}
-              style={{
-                modal: styles.modal,
-                backdrop: styles.backdrop,
-                countryButtonStyles: styles.btnStyles,
-                countryName: styles.countryName,
-                dialCode: styles.code,
-                textInput: styles.textInput,
-                flag: styles.flag,
-              }}
+              style={{ modal: { height: METRICS.verticalScale(600) } }}
             />
           </KeyboardAvoidingView>
         )}
@@ -218,7 +215,7 @@ const styles = StyleSheet.create({
   },
   errorText: {
     color: COLORS.RED,
-    fontSize: Typography.fontSizes.fs12,
+    fontSize: 12,
     marginTop: METRICS.verticalScale(-18),
     marginBottom: METRICS.verticalScale(15),
   },
@@ -236,35 +233,5 @@ const styles = StyleSheet.create({
     fontFamily: Typography.fontFamily.Primary.SemiBold,
     color: COLORS.BLACK,
     marginRight: METRICS.scale(4),
-  },
-  modal: {
-    height: METRICS.verticalScale(600),
-    backgroundColor: 'transparent',
-  },
-  backdrop: {
-    backgroundColor: COLORS.OVERLAY,
-  },
-  btnStyles: {
-    backgroundColor: COLORS.BG_GRADIENT_2,
-    borderRadius: 10,
-    marginVertical: 4,
-    paddingHorizontal: 12,
-  },
-  countryName: {
-    fontSize: Typography.fontSizes.fs16,
-    fontFamily: Typography.fontFamily.Primary.SemiBold,
-  },
-  code: {
-    fontSize: Typography.fontSizes.fs14,
-    fontFamily: Typography.fontFamily.Primary.SemiBold,
-  },
-  textInput: {
-    backgroundColor: COLORS.BG_GRADIENT_2,
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    fontFamily: Typography.fontFamily.Primary.Medium,
-  },
-  flag: {
-    fontSize: Typography.fontSizes.fs20,
   },
 });

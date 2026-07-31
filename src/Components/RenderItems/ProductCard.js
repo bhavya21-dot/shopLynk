@@ -65,9 +65,7 @@ export const ProductCard = memo(
         <View style={styles.bottom}>
           <View style={styles.timerContainer}>
             <View style={styles.timerPill}>
-              <Text style={styles.timerText}>
-                {item.countdown} || '2d: 20h: 54m'
-              </Text>
+              <Text style={styles.timerText}>2d: 20h: 54m</Text>
             </View>
             <View style={styles.progressLine} />
           </View>

@@ -1,5 +1,5 @@
 export const app_icons = {
-  MAIN: require('../Assets/Icons/Logo.png'),
+  MAIN: require('../Assets/Icons/Shoplynk.png'),
   BGLOGO: require('../Assets/Icons/headerlightlogo.png'),
   MODAL: require('../Assets/Icons/Modal.png'),
   PROFILECAMERA: require('../Assets/Icons/profilecamera.png'),
@@ -56,6 +56,7 @@ export const app_icons = {
   SELECTORARROW: require('../Assets/Icons/qnanextarrow.png'),
   PROFILEPLACEHOLDER: require('../Assets/Icons/profileplaceholder.png'),
   QUESTIONMARK: require('../Assets/Icons/questionmarklist.png'),
+  USER: require('../Assets/Icons/user.png'),
 };
 export const app_images = {
   GUESTPLACEHOLDER: require('../Assets/Images/homeplaceholder.png'),

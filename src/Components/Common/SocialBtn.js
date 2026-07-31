@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     gap: METRICS.moderateScale(20),
-    marginBottom: METRICS.verticalScale(30),
+    marginBottom: METRICS.verticalScale(4),
   },
   socialBtn: {
     width: METRICS.scale(54),

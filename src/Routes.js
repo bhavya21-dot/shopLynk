@@ -10,7 +10,6 @@ import {
 } from './Screens/Authentication';
 import { HomeScreen, FilterSettings } from './Screens/Home';
 import { ProfileScreen, UpdateProfile } from './Screens/Profile';
-import Splash from './Screens/Splash';
 import {
   AddProduct,
   CategoriesScreen,
@@ -76,14 +75,14 @@ const Routes = () => {
   const [showSplash, setShowSplash] = useState(true);
   const [loaded, setLoaded] = useState(false);
   const [addressLoaded, setAddressLoaded] = useState(false);
-  const access = token || isGuest;
+  const access = !!token || isGuest;
 
   useEffect(() => {
     const checkToken = async () => {
       try {
         const savedToken = await StoreToken.getToken();
         if (!savedToken) {
-          setIsGuest(true);
+          setIsGuest(false);
           setLoading(false);
         }
         const savedLng = await AsyncStorage.getItem('user-language');

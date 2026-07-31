@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
   loginButton: {
     borderRadius: METRICS.moderateScale(12),
     overflow: 'hidden',
-    marginBottom: METRICS.verticalScale(32),
+    marginBottom: METRICS.verticalScale(18),
   },
   loginText: {
     color: COLORS.WHITE,

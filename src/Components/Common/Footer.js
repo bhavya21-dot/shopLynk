@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
     color: COLORS.BLACK_LIGHT,
   },
   guestBtn: {
-    paddingVertical: METRICS.verticalScale(4),
+    paddingVertical: METRICS.verticalScale(2),
   },
   guestText: {
     fontSize: Typography.fontSizes.fs14,

@@ -5,20 +5,14 @@ import {
   Image,
   TouchableOpacity,
   Alert,
-  ScrollView,
 } from 'react-native';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
-import Icon from 'react-native-vector-icons/Feather';
-import IonIcon from 'react-native-vector-icons/Ionicons';
-import Entypo from 'react-native-vector-icons/Entypo';
-import LinearGradient from 'react-native-linear-gradient';
 import { useSelector, useDispatch } from 'react-redux';
 import { updateProfile, setGuest } from '../../Redux/Slices/authSlice';
 import { apiService, StoreToken } from '../../Helpers';
 import {
   Button,
-  GradientIcon,
   LoadingIndicator,
   GlobalHeader,
 } from '../../Components/Common';
@@ -272,11 +266,7 @@ const ProfileScreen = () => {
       {loading ? (
         <LoadingIndicator />
       ) : (
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={styles.container}
-          bounces={!isGuest}
-        >
+        <>
           <GlobalHeader
             title={t(i18nKey.HEADER.PROFILE)}
             isGrid={true}
@@ -284,7 +274,7 @@ const ProfileScreen = () => {
           />
           <LoaderModal visible={loaderVisible} message={message} />
           {renderContent()}
-        </ScrollView>
+        </>
       )}
     </>
   );
