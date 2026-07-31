@@ -204,6 +204,7 @@ const UpdateProfile = ({ route }) => {
       }
 
       setErrorStatus(true);
+      setLoaderVisible(false);
       setErrorMsg(error?.message);
       setTimeout(() => {
         setStatusModal(true);

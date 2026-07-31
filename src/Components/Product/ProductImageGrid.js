@@ -17,7 +17,9 @@ const ProductImageGrid = ({
   const { t } = useTranslation();
   return (
     <View style={styles.container}>
-      <Text style={styles.label}>{t(i18nKey.LABELS.COVER)}</Text>
+      <Text style={styles.label}>
+        {t(i18nKey.LABELS.COVER)} {<Text style={styles.mandate}> *</Text>}
+      </Text>
 
       {cover ? (
         <View style={styles.coverContainer}>
@@ -50,7 +52,9 @@ const ProductImageGrid = ({
         </TouchableOpacity>
       )}
 
-      <Text style={styles.spaceVertical}>{t(i18nKey.LABELS.PHOTO)}</Text>
+      <Text style={styles.spaceVertical}>
+        {t(i18nKey.LABELS.PHOTO)} {<Text style={styles.mandate}> *</Text>}
+      </Text>
 
       <View style={styles.gridContainer}>
         {(photos || []).map((uri, index) => (
@@ -180,5 +184,10 @@ const styles = StyleSheet.create({
   spaceVertical: {
     marginTop: METRICS.verticalScale(38),
     marginBottom: METRICS.verticalScale(8),
+  },
+  mandate: {
+    fontSize: Typography.fontSizes.fs13,
+    fontFamily: Typography.fontFamily.Primary.Medium,
+    color: COLORS.RED,
   },
 });

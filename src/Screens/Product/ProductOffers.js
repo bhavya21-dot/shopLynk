@@ -18,7 +18,7 @@ import { LoaderModal } from '../../Components/Modals';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
 
-const ProductOffers = ({ navigation }) => {
+const ProductOffers = () => {
   const { t } = useTranslation();
   const { offer } = useSelector(state => state.product.form);
   //console.log('Offer: ', offer);

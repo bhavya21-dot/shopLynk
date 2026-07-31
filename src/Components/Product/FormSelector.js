@@ -11,12 +11,17 @@ const FormSelector = ({
   placeholder,
   onPress,
   showError = false,
+  isMandatory = true,
 }) => {
   const { t } = useTranslation();
   return (
     <>
       <View style={styles.container}>
-        {label && <Text style={styles.label}>{label}</Text>}
+        {label && (
+          <Text style={styles.label}>
+            {label} {isMandatory && <Text style={styles.mandate}> *</Text>}
+          </Text>
+        )}
 
         <TouchableOpacity
           activeOpacity={0.7}
@@ -73,5 +78,10 @@ const styles = StyleSheet.create({
   },
   placeholder: {
     color: COLORS.PLACEHOLDER,
+  },
+  mandate: {
+    fontSize: Typography.fontSizes.fs13,
+    fontFamily: Typography.fontFamily.Primary.Medium,
+    color: COLORS.RED,
   },
 });

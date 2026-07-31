@@ -165,11 +165,11 @@ const styles = StyleSheet.create({
   rowWrapper: {
     justifyContent: 'space-between',
     marginBottom: METRICS.verticalScale(16),
-    gap: 20,
+    gap: METRICS.scale(20),
   },
   floatingBtn: {
     position: 'absolute',
-    bottom: METRICS.verticalScale(80),
+    bottom: METRICS.verticalScale(100),
     right: METRICS.scale(30),
     height: METRICS.scale(50),
     width: METRICS.scale(50),

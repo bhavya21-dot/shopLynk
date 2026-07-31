@@ -74,6 +74,9 @@ const LoginScreen = () => {
       formData.append('login_type', '3');
 
       const response = await apiService.socialLogin(formData);
+      if (rememberMe === true) {
+        await StoreToken.saveToken(response.token);
+      }
       dispatch(setAuthData({ token: response.token }));
       replace(CONSTANTS.NAV.MAIN);
       setVisible(false);

@@ -31,7 +31,7 @@ import { apiService } from '../../Helpers';
 import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { PickerModal, LoaderModal, StatusModal } from '../../Components/Modals';
 import { CONSTANTS } from '../../Config/Constants';
-import { goBack, popToTop, navigate } from '../../Helpers/Navigation';
+import { goBack, popToTop, navigate, replace } from '../../Helpers/Navigation';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
 import { app_icons } from '../../Config/Icons';
@@ -487,7 +487,7 @@ const AddProduct = ({ route }) => {
         setStatusVisible(true);
         setTimeout(() => {
           setStatusVisible(false);
-          goBack();
+          replace(CONSTANTS.NAV.PRODUCTS);
         }, 3000);
       }
     } catch (error) {
@@ -771,6 +771,12 @@ const AddProduct = ({ route }) => {
               </View>
             </View>
           </ScrollView>
+          <Button
+            text={t(i18nKey.BUTTONS.SUBMIT)}
+            style={styles.submitBtn}
+            onPress={handleSubmit}
+            btnHeight={{ height: 70 }}
+          />
           <PickerModal
             visible={visible}
             onClose={() => setVisible(false)}
@@ -786,11 +792,6 @@ const AddProduct = ({ route }) => {
             message={message}
             isError={error}
           />
-          <Button
-            text={t(i18nKey.BUTTONS.SUBMIT)}
-            style={styles.submitBtn}
-            onPress={handleSubmit}
-          />
         </KeyboardAvoidingView>
       </>
     </>
@@ -802,7 +803,7 @@ export default withGradientBG(AddProduct);
 const styles = StyleSheet.create({
   scroll: {
     paddingHorizontal: METRICS.scale(20),
-    paddingBottom: METRICS.verticalScale(50),
+    paddingBottom: METRICS.verticalScale(100),
   },
   pillContainer: {
     borderWidth: StyleSheet.hairlineWidth,
@@ -880,9 +881,11 @@ const styles = StyleSheet.create({
     elevation: 0,
   },
   submitBtn: {
+    position: 'absolute',
+    width: '100%',
+    bottom: 0,
     borderRadius: 0,
-    marginBottom: METRICS.verticalScale(-40),
-    marginHorizontal: METRICS.scale(0),
+    marginBottom: METRICS.verticalScale(-35),
   },
   top: {
     marginTop: METRICS.verticalScale(8),

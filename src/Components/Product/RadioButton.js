@@ -10,10 +10,15 @@ const RadioButton = ({
   option3,
   selectedOption,
   onSelect,
+  isMandate = true,
 }) => {
   return (
     <>
-      {label ? <Text style={styles.label}>{label}</Text> : null}
+      {label ? (
+        <Text style={styles.label}>
+          {label} {isMandate && <Text style={styles.mandate}> *</Text>}
+        </Text>
+      ) : null}
       <View style={styles.radioList}>
         {[option1, option2, option3].map(
           option =>
@@ -68,5 +73,10 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     marginBottom: METRICS.verticalScale(26),
     marginRight: METRICS.scale(60),
+  },
+  mandate: {
+    fontSize: Typography.fontSizes.fs13,
+    fontFamily: Typography.fontFamily.Primary.Medium,
+    color: COLORS.RED,
   },
 });

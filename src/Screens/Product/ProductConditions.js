@@ -22,6 +22,7 @@ const ProductConditions = ({ navigation }) => {
   const { t } = useTranslation();
   const { condition } = useSelector(state => state.product.form);
   const { lng } = useSelector(state => state.auth);
+  const isArabic = lng !== 'en';
   //console.log('Condition: ', condition);
   const [conditions, setConditions] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
@@ -71,14 +72,6 @@ const ProductConditions = ({ navigation }) => {
     }
   };
 
-  const setLng = () => {
-    if (lng === 'en') {
-      return false;
-    } else {
-      return true;
-    }
-  };
-
   const renderConditionItem = useCallback(
     ({ item }) => {
       const isSelected = item.id === selectedId;
@@ -91,10 +84,10 @@ const ProductConditions = ({ navigation }) => {
         >
           <View style={styles.textContainer}>
             <Text style={styles.itemTitle}>
-              {setLng ? item.title_ar : item.title_en}
+              {isArabic ? item.title_ar : item.title_en}
             </Text>
             <Text style={styles.itemDescription}>
-              {setLng ? item.description_ar : item.description_en}
+              {isArabic ? item.description_ar : item.description_en}
             </Text>
           </View>
 
@@ -111,7 +104,7 @@ const ProductConditions = ({ navigation }) => {
         </TouchableOpacity>
       );
     },
-    [selectedId],
+    [selectedId, isArabic],
   );
   return loading ? (
     <LoadingIndicator />

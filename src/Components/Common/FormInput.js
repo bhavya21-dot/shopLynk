@@ -45,13 +45,16 @@ export const FormInput = memo(
     errorStyle,
     emailValid,
     inputStyle,
+    isMandatory = true,
     ...props
   }) => {
     const { t } = useTranslation();
     const [showPicker, setShowPicker] = useState(false);
     return (
       <View style={styles.inputContainer}>
-        <Text style={styles.inputLabel}>{label}</Text>
+        <Text style={styles.inputLabel}>
+          {label} {isMandatory && <Text style={styles.mandate}> *</Text>}
+        </Text>
         <View style={styles.inputRow}>
           {iconName && (
             <Image source={iconName} resizeMode="contain" style={styles.icon} />
@@ -264,5 +267,10 @@ const styles = StyleSheet.create({
   },
   flag: {
     fontSize: Typography.fontSizes.fs20,
+  },
+  mandate: {
+    fontSize: Typography.fontSizes.fs13,
+    fontFamily: Typography.fontFamily.Primary.Medium,
+    color: COLORS.RED,
   },
 });

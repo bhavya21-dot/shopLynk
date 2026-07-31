@@ -76,7 +76,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 10,
     elevation: 10,
-    marginBottom: METRICS.verticalScale(30),
   },
   title: {
     fontWeight: '600',

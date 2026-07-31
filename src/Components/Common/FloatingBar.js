@@ -1,6 +1,5 @@
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import React, { memo } from 'react';
-import Icon from 'react-native-vector-icons/Ionicons';
 import LinearGradient from 'react-native-linear-gradient';
 import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
@@ -111,29 +110,31 @@ export default FloatingBottomNavBar;
 const styles = StyleSheet.create({
   wrapper: {
     position: 'absolute',
-    bottom: METRICS.verticalScale(30),
+    bottom: METRICS.verticalScale(40),
     backgroundColor: COLORS.WHITE_OPACITY_10,
     left: METRICS.scale(16),
     right: METRICS.scale(16),
     alignItems: 'center',
     shadowColor: COLORS.SHADOW,
-    shadowOpacity: 0.2,
-    shadowOffset: { width: 0, height: 0 },
-    borderColor: COLORS.BLACK_OPAC,
+    shadowOpacity: 0.15,
+    shadowRadius: 20,
+    shadowOffset: { width: 2, height: 4 },
+    borderColor: COLORS.WHITE_OPACITY_10,
     borderWidth: 1,
     borderRadius: METRICS.moderateScale(32),
   },
   container: {
     flexDirection: 'row',
-    backgroundColor: 'transparent',
+    backgroundColor: COLORS.WHITE_OPACITY_10,
     borderRadius: METRICS.moderateScale(32),
     borderWidth: 1,
-    borderColor: COLORS.FLOATING_CONTAINER_BORDER,
+    borderColor: COLORS.WHITE,
     paddingVertical: METRICS.verticalScale(8),
     paddingHorizontal: METRICS.scale(12),
     justifyContent: 'space-between',
     alignItems: 'center',
     width: '100%',
+    height: METRICS.verticalScale(55),
     elevation: 0,
     shadowColor: COLORS.SHADOW,
     shadowOpacity: 0.15,

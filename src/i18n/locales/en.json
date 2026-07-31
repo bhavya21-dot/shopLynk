@@ -217,8 +217,8 @@
   "manageNoAddress": "No registered delivery addresses found!",
   "availableBalance": "Available balance",
   "fetching": "Fetching...",
-  "selectItem": "* Please select an item",
-  "fieldReq": "* This field is required"
+  "selectItem": "Please select an item",
+  "fieldReq": "Required field"
 },
 
 "buttons":
