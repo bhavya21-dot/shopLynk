@@ -31,7 +31,7 @@ import { apiService } from '../../Helpers';
 import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { PickerModal, LoaderModal, StatusModal } from '../../Components/Modals';
 import { CONSTANTS } from '../../Config/Constants';
-import { goBack, popToTop, navigate, replace } from '../../Helpers/Navigation';
+import { popToTop, navigate, replace } from '../../Helpers/Navigation';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
 import { app_icons } from '../../Config/Icons';
@@ -61,6 +61,7 @@ const AddProduct = ({ route }) => {
   const scrollRef = useRef(null);
   const scrollY = useRef(0);
   const isFocused = useRef(false);
+  const isNavigatingBack = useRef(false);
 
   // ---------- Form States ---------
   const selectedCategory = productForm.selectedCategory;
@@ -76,13 +77,14 @@ const AddProduct = ({ route }) => {
   const photos = productForm.photos;
   const sellMethod = productForm.sellMethod;
   const productType = productForm.productType;
-  const gender = productForm.gender;
+  const gender = productForm.for;
   const [colors, setColors] = useState([]);
   const [sizes, setSizes] = useState([]);
 
   // ---------- IDs to send to API ----------
   const sellMethodId = sellMethod === 'Buy Now' ? 0 : 1;
   const genderId = gender === 'Men' ? 0 : gender === 'Women' ? 1 : 2;
+  console.log('Gender Id: ', genderId);
   const productTypeId = productType === 'Genuine' ? 1 : 0;
 
   // ---------- Settings State ----------
@@ -115,7 +117,7 @@ const AddProduct = ({ route }) => {
         label_ar: route.params?.label_ar,
       };
       updates.condition = conditionObj;
-      console.log('Condition Onj: ', conditionObj);
+      //console.log('Condition Onj: ', conditionObj);
     }
     if (route.params?.prodId && route.params?.prodLabel) {
       const offerObj = {
@@ -135,6 +137,7 @@ const AddProduct = ({ route }) => {
     route.params?.chosenSubCat,
     route.params?.id,
     chosenSize,
+    lng,
   ]);
 
   const handleScroll = event => {
@@ -147,6 +150,7 @@ const AddProduct = ({ route }) => {
   useFocusEffect(
     React.useCallback(() => {
       isFocused.current = false;
+      isNavigatingBack.current = false;
 
       const timer = setTimeout(() => {
         // console.log('isFocused:', isFocused.current);
@@ -167,7 +171,12 @@ const AddProduct = ({ route }) => {
         //   'useFocusEffect cleanup — setting isFocused false, scrollY was:',
         //   scrollY.current,
         // );
-        persistedScroll = scrollY.current;
+        if (!isNavigatingBack.current) {
+          persistedScroll = scrollY.current;
+        } else {
+          persistedScroll = 0;
+        }
+
         isFocused.current = false;
         clearTimeout(timer);
       };
@@ -196,7 +205,8 @@ const AddProduct = ({ route }) => {
         setSizes(receivedSizes);
         return response?.Master.product_color;
       } catch (error) {
-        Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.UNABLE_SIZE));
+        Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.UNABLESIZE));
+        return;
         //console.log('Sizes Error: ', error);
       }
     };
@@ -204,14 +214,16 @@ const AddProduct = ({ route }) => {
   }, []);
 
   const handleNav = () => {
-    navigate(CONSTANTS.NAV.CATEGORIES, { from: 'Add' });
+    replace(CONSTANTS.NAV.CATEGORIES, { from: 'Add' });
   };
   const handleSubNav = () => {
-    navigate(CONSTANTS.NAV.SUB_CATEGORY, {
+    replace(CONSTANTS.NAV.SUB_CATEGORY, {
       categoryId: selectedCategoryId,
     });
   };
   const handleBack = () => {
+    isNavigatingBack.current = true;
+    persistedScroll = 0;
     if (
       productForm.selectedCategory ||
       productForm.selectedSubCategory ||
@@ -225,12 +237,17 @@ const AddProduct = ({ route }) => {
           style: 'destructive',
           onPress: () => {
             popToTop();
+            persistedScroll = 0;
+            console.log('Persisted scroll when pressed Yes: ', persistedScroll);
             dispatch(resetForm());
           },
         },
       ]);
     } else {
       popToTop();
+      dispatch(resetForm());
+      persistedScroll = 0;
+      console.log('Persisted scroll upon pressing back: ', persistedScroll);
     }
   };
 
@@ -263,6 +280,7 @@ const AddProduct = ({ route }) => {
         setPicker('cover');
       })
       .catch(error => {
+        setVisible(false);
         console.log('Error opening camera for cover: ', error);
       });
   };
@@ -282,6 +300,7 @@ const AddProduct = ({ route }) => {
         setPicker('cover');
       })
       .catch(error => {
+        setVisible(false);
         if (error.message !== 'User cancelled image selection') {
           console.log('Cover Pick Error: ', error.message);
         }
@@ -309,6 +328,7 @@ const AddProduct = ({ route }) => {
         setPicker('photos');
       })
       .catch(error => {
+        setVisible(false);
         console.log('Error opening camera for photos: ', error);
       });
   };
@@ -330,6 +350,7 @@ const AddProduct = ({ route }) => {
         setPicker('photos');
       })
       .catch(error => {
+        setVisible(false);
         if (error.message !== 'User cancelled image selection') {
           console.log('Error while picking product photos: ', error.message);
         }
@@ -357,7 +378,7 @@ const AddProduct = ({ route }) => {
     dispatch(updateForm({ photos: next }));
   };
 
-  const handleGenderChange = value => dispatch(updateForm({ gender: value }));
+  const handleGenderChange = value => dispatch(updateForm({ for: value }));
 
   const handleProductType = value =>
     dispatch(updateForm({ productType: value }));
@@ -366,23 +387,36 @@ const AddProduct = ({ route }) => {
     dispatch(updateForm({ sellMethod: value }));
 
   const handleSubmit = async () => {
-    if (
-      !productForm.selectedCategory ||
-      !productForm.selectedSubCategory ||
-      !productForm.condition ||
-      !productForm.offer ||
-      !productForm.title ||
-      !productForm.description ||
-      !productForm.price ||
-      !productForm.quantity ||
-      !productForm.size ||
-      !productForm.color ||
-      !productForm.brand ||
-      !productForm.style ||
-      !productForm.occasion
-    ) {
+    const requiredFieldsMap = {
+      selectedCategory: t(i18nKey.LABELS.CATEGORY),
+      selectedSubCategory: t(i18nKey.LABELS.SUB_CAT),
+      condition: t(i18nKey.LABELS.CONDITION),
+      offer: t(i18nKey.LABELS.OFFER),
+      title: t(i18nKey.LABELS.TITLE),
+      description: t(i18nKey.LABELS.DESCRIPTION),
+      price: t(i18nKey.LABELS.PRICE),
+      quantity: t(i18nKey.LABELS.QUANTITY),
+      size: t(i18nKey.LABELS.SIZE),
+      color: t(i18nKey.LABELS.COLOR),
+      brand: t(i18nKey.LABELS.BRAND),
+      style: t(i18nKey.LABELS.STYLE),
+      occasion: t(i18nKey.LABELS.OCCASSION),
+      for: t(i18nKey.LABELS.FOR),
+    };
+
+    const missingFields = Object.keys(requiredFieldsMap).filter(
+      key => !productForm[key],
+    );
+    if (missingFields.length > 0) {
       setShowError(true);
-      Alert.alert(t(i18nKey.ALERTS.FIELDEMPTY), t(i18nKey.ALERTS.EMPTYFILED));
+
+      const missingFiledLabels = missingFields
+        .map(key => requiredFieldsMap[key])
+        .join(', ');
+      Alert.alert(
+        t(i18nKey.ALERTS.FIELDEMPTY),
+        t(i18nKey.ALERTS.MISSINGFILED, { fields: missingFiledLabels }),
+      );
       return;
     } else if (!productForm.coverPhoto) {
       Alert.alert(t(i18nKey.ALERTS.COVERREQ), t(i18nKey.ALERTS.COVERADD));
@@ -596,6 +630,7 @@ const AddProduct = ({ route }) => {
               onChangeText={updateField('occasion')}
               onSubmitEditing={() => instructionRef.current?.focus()}
               showError={showError && !productForm.occassion}
+              returnKeyType="next"
             />
             <FormInput
               ref={instructionRef}
@@ -605,12 +640,15 @@ const AddProduct = ({ route }) => {
               onChangeText={updateField('careInstructions')}
               multiline={true}
               onSubmitEditing={() => Keyboard.dismiss()}
+              returnKeyType="next"
+              showError={showError && !productForm.description}
             />
             <FormSelector
               label={t(i18nKey.LABELS.CONDITION)}
               placeholder={t(i18nKey.FORMPLACEHOLDERS.CONDITION)}
-              onPress={() => navigate(CONSTANTS.NAV.PRODUCT_CONDITION)}
+              onPress={() => replace(CONSTANTS.NAV.PRODUCT_CONDITION)}
               value={lng == 'ar' ? condition.label_ar : condition.label}
+              showError={showError && !productForm.condition}
             />
 
             <ProductImageGrid
@@ -637,6 +675,7 @@ const AddProduct = ({ route }) => {
               onChangeText={updateField('price')}
               keyboardType={CONSTANTS.KEYBOARD.NUMBER}
               showError={showError && !productForm.price}
+              returnKeyType="next"
             />
 
             <RadioButton
@@ -685,7 +724,7 @@ const AddProduct = ({ route }) => {
               label={t(i18nKey.LABELS.OFFER)}
               placeholder={t(i18nKey.FORMPLACEHOLDERS.OFFER)}
               value={offer.label || null}
-              onPress={() => navigate(CONSTANTS.NAV.PRODUCT_OFFERS)}
+              onPress={() => replace(CONSTANTS.NAV.PRODUCT_OFFERS)}
             />
             {settings.map(item => {
               const showSubSelector = item.hasConditionalField && item.value;

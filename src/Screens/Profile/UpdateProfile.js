@@ -5,11 +5,10 @@ import {
   Image,
   Alert,
   KeyboardAvoidingView,
-  Text,
   Platform,
   ScrollView,
 } from 'react-native';
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import { Header, FormInput, Button } from '../../Components/Common';
 import {
@@ -36,11 +35,11 @@ import { i18nKey } from '../../i18n/locales/keys';
 const UpdateProfile = ({ route }) => {
   const { t } = useTranslation();
   const { isEditing } = route.params;
-  console.log('Is Editing? ', isEditing);
+  //console.log('Is Editing? ', isEditing);
   const IMAGE_URI = `${VARIABLES.BASE_URL}upload/users/`;
   const dispatch = useDispatch();
   const { user, token } = useSelector(state => state.auth);
-  console.log('User for update screen: ', user);
+  //console.log('User for update screen: ', user);
   const [selectedOption, setSelectedOption] = useState(
     t(i18nKey.RADIOOPTIONS.MALE),
   );
@@ -149,7 +148,7 @@ const UpdateProfile = ({ route }) => {
         user?.email !== email.trim() ||
         user?.contact_number !== phone ||
         user?.profile_picture !== profilePhoto ||
-        user?.gender !== gender
+        user?.gender != gender
       );
     }
   }, [birthdate, name, email, phone, profilePhoto, gender]);
@@ -295,6 +294,7 @@ const UpdateProfile = ({ route }) => {
             onChangeText={setName}
             placeholder={t(i18nKey.FORMPLACEHOLDERS.NAME)}
             showError={showError && !name}
+            returnKeyType="next"
           />
           <FormInput
             label={t(i18nKey.LABELS.EMAIL)}
@@ -303,6 +303,11 @@ const UpdateProfile = ({ route }) => {
             placeholder={i18nKey.FORMPLACEHOLDERS.EMAIL}
             showError={showError && !email.trim()}
             emailValid={validateEmail(email.trim())}
+            returnKeyType="next"
+            isMandatory={false}
+            accessible={false}
+            isEditable={false}
+            hintText={t(i18nKey.HINTS.EMAILLOCKED)}
           />
           <FormInput
             label={t(i18nKey.LABELS.PHONE)}
@@ -375,7 +380,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scroll: {
-    flex: 1,
+    flexGrow: 1,
     paddingHorizontal: METRICS.scale(20),
   },
   profileContainer: {

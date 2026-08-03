@@ -98,6 +98,7 @@ const ManageAddressScreen = ({ navigation }) => {
                   'Delete Failed',
                   error?.message || 'Unable to remove this address.',
                 );
+                setLoading(false);
               }
             },
           },

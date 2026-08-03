@@ -29,17 +29,7 @@ const authReducer = {
     state.user = { ...state.user, ...action.payload };
   },
   logout: state => {
-    state.user = {
-      id: '',
-      name: '',
-      email: '',
-      phone: '',
-      gender: '',
-      balance: '',
-      dob: '',
-      profile_picture: null,
-    };
-    (state.token = null), (state.error = null), (state.isGuest = false);
+    state.user = state.initialState;
   },
   setGuest: state => {
     (state.isGuest = !state.isGuest),

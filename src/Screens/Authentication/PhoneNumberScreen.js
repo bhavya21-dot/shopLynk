@@ -94,6 +94,7 @@ const PhoneNumberScreen = ({ route }) => {
             countryCode={countryCode}
             onCountryChange={code => setCountryCode(code)}
             inputStyle={styles.input}
+            returnKeyType="done"
           />
 
           <View style={styles.top}>

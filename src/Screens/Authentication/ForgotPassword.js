@@ -73,6 +73,7 @@ export const EmailStep = ({ email, setEmail, onNext, back }) => {
           onChangeText={setEmail}
           autoCapitalize="none"
           autoFocus={true}
+          returnKeyType="done"
         />
         <LoaderModal
           visible={visible}
@@ -152,6 +153,7 @@ const PasswordStep = ({
           passwordVisible={passwordVisible}
           setPasswordVisible={setPasswordVisible}
           onSubmitEditing={() => passwordRef.current?.focus()}
+          returnKeyType="done"
         />
 
         <LoaderModal

@@ -14,7 +14,7 @@ const initialState = {
     sellMethod: 'Buy Now',
     price: '',
     productType: 'Genuine',
-    for: 'Men',
+    for: 'Unisex',
     size: '9',
     quantity: '',
     color: '',
@@ -30,8 +30,8 @@ const productReducer = {
   updateForm: (state, action) => {
     state.form = { ...state.form, ...action.payload };
   },
-  resetForm: state => {
-    state.form = initialState.form;
+  resetForm: () => {
+    return initialState;
   },
 };
 

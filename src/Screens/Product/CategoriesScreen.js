@@ -29,32 +29,33 @@ const CategoriesScreen = ({ route }) => {
   const { t } = useTranslation();
   const { selectedCategory } = useSelector(state => state.product.form);
   const { lng } = useSelector(state => state.auth);
-  const isArabic = lng !== 'en';
+  const isArabic = lng === 'ar';
   const fromScreen = route.params?.from;
   const multiSelect = fromScreen === 'Filter';
-  //console.log('Screen calling Categories screen: ', fromScreen);
+
   const [selectedCategoryId, setSelectedCategoryId] = useState(
     multiSelect ? [] : null,
   );
-  //console.log('Selected Category ID: ', selectedCategoryId);
   const [categories, setCategories] = useState([]);
-
   const [loading, setLoading] = useState(false);
   const [visible, setVisible] = useState(false);
 
-  const handleSelectedCategory = id => {
-    if (multiSelect) {
-      setSelectedCategoryId(prev => {
-        if (prev.includes(id)) {
-          return prev.filter(item => item !== id);
-        } else {
-          return [...prev, id];
-        }
-      });
-    } else {
-      setSelectedCategoryId(id);
-    }
-  };
+  const handleSelectedCategory = useCallback(
+    id => {
+      if (multiSelect) {
+        setSelectedCategoryId(prev => {
+          if (prev.includes(id)) {
+            return prev.filter(item => item !== id);
+          } else {
+            return [...prev, id];
+          }
+        });
+      } else {
+        setSelectedCategoryId(id);
+      }
+    },
+    [multiSelect],
+  );
 
   useEffect(() => {
     setLoading(true);
@@ -66,7 +67,6 @@ const CategoriesScreen = ({ route }) => {
         const formData = new FormData();
         formData.append('category_id', 0);
         const response = await apiService.fetchCategories(formData);
-        //console.log('Response for master category: ', response?.Category);
         const categoryArray = response?.Category || [];
 
         const formattedCategories = categoryArray.map(item => ({
@@ -87,7 +87,7 @@ const CategoriesScreen = ({ route }) => {
       }
     };
     fetchCategories();
-  }, []);
+  }, [isArabic]);
 
   const handleContinue = () => {
     setVisible(true);
@@ -107,57 +107,71 @@ const CategoriesScreen = ({ route }) => {
       );
     } else {
       setVisible(true);
-      const selectedCategory = categories.find(
+      const selectedCategoryObj = categories.find(
         category => category.id === selectedCategoryId,
       );
       replace(CONSTANTS.NAV.ADD_PRODUCT, {
-        chosenCategory: selectedCategory,
+        chosenCategory: selectedCategoryObj,
         chosenCategoryId: selectedCategoryId,
         from: 'AddProduct',
       });
       setVisible(false);
     }
   };
+
   const renderItem = useCallback(
     ({ item, index }) => {
       const isSelected = multiSelect
         ? selectedCategoryId.includes(item.id)
         : item.id === selectedCategoryId;
-      const isLastColumn = (index + 1) % 3 === 0;
+
+      const columnCount = METRICS.CATEGORY_COLUMN_COUNT || 3;
+      const isLastColumn = (index + 1) % columnCount === 0;
 
       return (
-        <TouchableOpacity
-          style={[
-            styles.cardContainer,
-            // !isLastColumn && styles.rightDivider,
-            // styles.bottomDivider,
-          ]}
-          activeOpacity={0.8}
-          onPress={() => handleSelectedCategory(item.id)}
-        >
-          <View style={styles.card}>
-            <View style={[styles.icon, isSelected && styles.selectedIcon]}>
-              <GradientIcon name="category" size={40} Library={Icon} />
-              {/* <Image
-                source={{ uri: item.image }}
-                style={styles.categoryImage}
-                resizeMode="cover"
-              /> */}
+        <View style={styles.cellWrapper}>
+          <TouchableOpacity
+            style={styles.cardContainer}
+            activeOpacity={0.8}
+            onPress={() => handleSelectedCategory(item.id)}
+          >
+            <View style={styles.card}>
+              <View style={[styles.icon, isSelected && styles.selectedIcon]}>
+                <GradientIcon name="category" size={40} Library={Icon} />
 
-              {isSelected && (
-                <View style={styles.checkmarkBadge}>
-                  <Text style={styles.checkmarkText}>✓</Text>
-                </View>
-              )}
+                {isSelected && (
+                  <View style={styles.checkmarkBadge}>
+                    <Text style={styles.checkmarkText}>✓</Text>
+                  </View>
+                )}
+              </View>
+              <Text
+                style={[
+                  styles.categoryLabel,
+                  isSelected && styles.labelSelected,
+                ]}
+                numberOfLines={2}
+              >
+                {isArabic ? item.name_ar : item.name}
+              </Text>
             </View>
-            <Text
-              style={[styles.categoryLabel, isSelected && styles.labelSelected]}
-              numberOfLines={2}
-            >
-              {isArabic ? item.name_ar : item.name}
-            </Text>
-          </View>
-        </TouchableOpacity>
+
+            {/* Vertical Divider Image */}
+            {!isLastColumn && (
+              <Image
+                source={app_icons.VERTICALSEPARATOR}
+                resizeMode="stretch"
+                style={styles.verticalSeparator}
+              />
+            )}
+          </TouchableOpacity>
+
+          <Image
+            source={app_icons.HORIZONTALSEPARATOR}
+            resizeMode="stretch"
+            style={styles.cellHorizontalSeparator}
+          />
+        </View>
       );
     },
     [selectedCategoryId, isArabic, multiSelect, handleSelectedCategory],
@@ -166,21 +180,27 @@ const CategoriesScreen = ({ route }) => {
   return (
     <>
       <Header title={CONSTANTS.TITLES.CATEGORIES} back={goBack} />
-      <FlatList
-        data={categories}
-        keyExtractor={item => item.id}
-        renderItem={renderItem}
-        numColumns={METRICS.CATEGORY_COLUMN_COUNT}
-        ItemSeparatorComponent={() => (
-          <Image
-            source={app_icons.HORIZONTALSEPARATOR}
-            resizeMode="contain"
-            style={styles.separatorStyle}
-          />
-        )}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.listContent}
-      />
+      {loading ? (
+        <LoadingIndicator />
+      ) : (
+        <FlatList
+          data={categories}
+          keyExtractor={item => item.id.toString()}
+          renderItem={renderItem}
+          numColumns={METRICS.CATEGORY_COLUMN_COUNT}
+          // ItemSeparatorComponent={() => (
+          //   <View style={styles.separator}>
+          //     <Image
+          //       source={app_icons.HORIZONTALSEPARATOR}
+          //       resizeMode="contain"
+          //       style={styles.separatorStyle}
+          //     />
+          //   </View>
+          // )}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.listContent}
+        />
+      )}
       <View style={styles.footerContainer}>
         <TouchableOpacity
           style={styles.continueBtn}
@@ -201,15 +221,16 @@ const CategoriesScreen = ({ route }) => {
 export default withGradientBG(CategoriesScreen);
 
 const styles = StyleSheet.create({
-  cardContainer: {
-    width: METRICS.CATEGORY_ITEM_WIDTH,
-    height: METRICS.CATEGORY_ITEM_WIDTH,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: METRICS.verticalScale(24),
-    paddingHorizontal: METRICS.scale(4),
+  cellWrapper: {
+    flex: 1,
   },
-  cardInner: {
+  cardContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: METRICS.verticalScale(16),
+    position: 'relative',
+  },
+  card: {
     alignItems: 'center',
     justifyContent: 'center',
     width: '100%',
@@ -222,21 +243,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: METRICS.verticalScale(8),
-    borderWidth: 1,
-    borderColor: 'transparent',
     alignSelf: 'center',
   },
   selectedIcon: {
-    backgroundColor: 'transparent',
     shadowColor: COLORS.GRADIENT_2,
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.15,
     shadowRadius: 8,
     elevation: 0,
-  },
-  emojiIcon: {
-    fontSize: METRICS.moderateScale(28),
-    opacity: 0.6,
   },
   checkmarkBadge: {
     position: 'absolute',
@@ -256,24 +270,37 @@ const styles = StyleSheet.create({
     fontSize: METRICS.moderateScale(11),
     fontWeight: '900',
   },
-  categoryImage: {
-    width: METRICS.scale(44),
-    height: METRICS.verticalScale(44),
-    borderRadius: METRICS.moderateScale(8),
-    marginRight: METRICS.scale(14),
-  },
   categoryLabel: {
     fontSize: METRICS.moderateScale(12),
     fontWeight: '500',
     color: '#8e96a3',
     textAlign: 'center',
     lineHeight: METRICS.verticalScale(15),
-    paddingHorizontal: METRICS.scale(2),
-    marginBottom: METRICS.verticalScale(20),
+    paddingHorizontal: METRICS.scale(4),
   },
   labelSelected: {
     color: COLORS.ICON_BLACK,
     fontWeight: '700',
+  },
+  verticalSeparator: {
+    position: 'absolute',
+    right: 0,
+    top: '10%',
+    height: '80%',
+    width: 2,
+  },
+  separator: {
+    width: '130%',
+    alignItems: 'flex-start',
+    marginVertical: METRICS.verticalScale(4),
+  },
+  separatorStyle: {
+    width: '100%',
+    height: 1,
+  },
+  listContent: {
+    paddingVertical: METRICS.verticalScale(10),
+    paddingBottom: METRICS.verticalScale(90), // Spacing to avoid bottom fixed button overlap
   },
   footerContainer: {
     position: 'absolute',
@@ -302,15 +329,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     letterSpacing: 0.5,
   },
-  rightDivider: {
-    borderRightWidth: 1,
-    borderColor: COLORS.PURPLE_10,
-  },
-  bottomDivider: {
-    borderBottomWidth: 1,
-    borderColor: COLORS.PURPLE_10,
-  },
-  separatorStyle: {
-    alignSelf: 'center',
+  cellHorizontalSeparator: {
+    width: '100%',
+    height: 2,
   },
 });

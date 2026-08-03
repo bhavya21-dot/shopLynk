@@ -26,7 +26,7 @@ const SubCategory = ({ route }) => {
     state => state.product.form,
   );
   const { lng } = useSelector(state => state.auth);
-  const isArabic = lng !== 'en';
+  const isArabic = lng == 'ar';
   //console.log('Sub Cat from Redux: ', selectedSubCategory);
   // console.log(
   //   'Selected category in Sub Category screen: ',
@@ -77,6 +77,7 @@ const SubCategory = ({ route }) => {
           t(i18nKey.ALERTS.ERROR),
           t(i18nKey.ALERTS.SUBCATNETWORKERR),
         );
+        setLoading(false);
         goBack();
       }
     };

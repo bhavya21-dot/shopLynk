@@ -77,6 +77,7 @@ const Routes = () => {
   const [loaded, setLoaded] = useState(false);
   const [addressLoaded, setAddressLoaded] = useState(false);
   const access = !!token || isGuest;
+  console.log('Is access granted: ', access);
 
   useEffect(() => {
     const checkToken = async () => {
@@ -92,6 +93,7 @@ const Routes = () => {
           dispatch(setLng(savedLng));
         }
         if (savedToken) {
+          setIsGuest(false);
           dispatch(
             setAuthData({
               token: savedToken,
@@ -122,6 +124,7 @@ const Routes = () => {
     const fetchAddress = async () => {
       if (!token) {
         setAddressLoaded(true);
+        setIsGuest(false);
         return;
       }
       try {
@@ -192,6 +195,7 @@ const Routes = () => {
             <Root.Screen
               name={CONSTANTS.NAV.CATEGORIES}
               component={CategoriesScreen}
+              options={{ gestureEnabled: false, headerLeft: null }}
             />
             <Root.Screen
               name={CONSTANTS.NAV.ADD_PRODUCT}
@@ -200,10 +204,12 @@ const Routes = () => {
             <Root.Screen
               name={CONSTANTS.NAV.PRODUCT_CONDITION}
               component={ProductConditions}
+              options={{ gestureEnabled: false, headerLeft: null }}
             />
             <Root.Screen
               name={CONSTANTS.NAV.PRODUCT_OFFERS}
               component={ProductOffers}
+              options={{ gestureEnabled: false, headerLeft: null }}
             />
             <Root.Screen
               name={CONSTANTS.NAV.FILTER}
@@ -212,6 +218,7 @@ const Routes = () => {
             <Root.Screen
               name={CONSTANTS.NAV.SUB_CATEGORY}
               component={SubCategory}
+              options={{ gestureEnabled: false, headerLeft: null }}
             />
             <Root.Screen name={CONSTANTS.NAV.AUTH} component={AuthStack} />
           </Root.Navigator>

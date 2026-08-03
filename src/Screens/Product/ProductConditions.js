@@ -22,7 +22,7 @@ const ProductConditions = ({ navigation }) => {
   const { t } = useTranslation();
   const { condition } = useSelector(state => state.product.form);
   const { lng } = useSelector(state => state.auth);
-  const isArabic = lng !== 'en';
+  const isArabic = lng == 'ar';
   //console.log('Condition: ', condition);
   const [conditions, setConditions] = useState([]);
   const [selectedId, setSelectedId] = useState(null);

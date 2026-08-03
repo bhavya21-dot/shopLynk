@@ -176,6 +176,7 @@ const LoginScreen = () => {
             onSubmitEditing={() => Keyboard.dismiss()}
             showError={showError && !isFormValid()}
             inputStyle={styles.input}
+            returnKeyType="done"
           />
         </View>
         <View style={styles.rowContainer}>

@@ -46,16 +46,41 @@ export const FormInput = memo(
     emailValid,
     inputStyle,
     isMandatory = true,
+    accessible = true,
+    hintText,
     ...props
   }) => {
     const { t } = useTranslation();
     const [showPicker, setShowPicker] = useState(false);
+    const [showHint, setShowHint] = useState(false);
     return (
       <View style={styles.inputContainer}>
-        <Text style={styles.inputLabel}>
-          {label} {isMandatory && <Text style={styles.mandate}> *</Text>}
-        </Text>
-        <View style={styles.inputRow}>
+        <View style={styles.labelRow}>
+          <Text style={styles.inputLabel}>
+            {label} {isMandatory && <Text style={styles.mandate}> *</Text>}{' '}
+            {!accessible && (
+              <TouchableOpacity
+                onPress={() => setShowHint(prev => !prev)}
+                style={styles.hintBtn}
+              >
+                <Image
+                  source={app_icons.QUESTIONMARK}
+                  resizeMode="cover"
+                  style={{ height: 14, width: 14, borderRadius: 7 }}
+                />
+              </TouchableOpacity>
+            )}
+          </Text>
+          {showHint && !accessible && (
+            <TouchableOpacity
+              style={styles.hintBox}
+              onPress={() => setShowHint(false)}
+            >
+              <Text style={styles.hintText}>{hintText}</Text>
+            </TouchableOpacity>
+          )}
+        </View>
+        <View style={[styles.inputRow, showError && styles.errorInput]}>
           {iconName && (
             <Image source={iconName} resizeMode="contain" style={styles.icon} />
           )}
@@ -103,6 +128,7 @@ export const FormInput = memo(
                 onSubmitEditing={onSubmitEditing}
                 autoFocus={autoFocus}
                 returnKeyType={returnKeyType}
+                editable={accessible}
                 {...props}
               />
             </>
@@ -133,7 +159,7 @@ export const FormInput = memo(
           <Text style={[styles.errorText, errorStyle]}>
             {emailValid === false
               ? CONSTANTS.INVALID_EMAIL
-              : t(i18nKey.TEXTS.FIELDREQ)}
+              : t(i18nKey.TEXTS.FIELDREQ, { label: label || 'This' })}
           </Text>
         )}
         {isPhone && (
@@ -184,6 +210,9 @@ const styles = StyleSheet.create({
     borderBottomColor: COLORS.GRAY_350,
     paddingBottom: METRICS.verticalScale(6),
     marginBottom: METRICS.verticalScale(24),
+  },
+  errorInput: {
+    borderBottomColor: COLORS.RED,
   },
   icon: {
     height: METRICS.moderateScale(25),
@@ -272,5 +301,38 @@ const styles = StyleSheet.create({
     fontSize: Typography.fontSizes.fs13,
     fontFamily: Typography.fontFamily.Primary.Medium,
     color: COLORS.RED,
+  },
+  editable: {
+    fontSize: Typography.fontSizes.fs12,
+  },
+  labelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  hintBtn: {
+    marginLeft: METRICS.scale(6),
+    justifyContent: 'center',
+    alignSelf: 'center',
+  },
+  hintBox: {
+    position: 'absolute',
+    left: METRICS.scale(0),
+    top: METRICS.verticalScale(-40),
+    width: '80%',
+    backgroundColor: COLORS.BLACK,
+    paddingHorizontal: METRICS.scale(10),
+    paddingVertical: METRICS.verticalScale(6),
+    borderRadius: 6,
+    shadowColor: COLORS.BLACK,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
+    zIndex: 999,
+  },
+  hintText: {
+    color: COLORS.WHITE,
+    fontSize: Typography.fontSizes.fs11,
+    fontFamily: Typography.fontFamily.Primary.Medium,
   },
 });

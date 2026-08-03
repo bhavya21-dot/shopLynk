@@ -317,6 +317,7 @@ const SignUpScreen = () => {
             showError={showError && !gender}
             errorStyle={styles.errorBottom}
             inputStyle={styles.input}
+            returnKeyType="next"
           />
           <FormInput
             ref={passwordRef}
@@ -331,6 +332,7 @@ const SignUpScreen = () => {
             showError={showError && !password}
             errorStyle={styles.errorBottom}
             inputStyle={styles.input}
+            returnKeyType="done"
           />
 
           {/* Checkbox */}

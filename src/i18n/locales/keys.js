@@ -238,5 +238,9 @@ export const i18nKey = {
     NOSUBCAT: 'alerts:noSubCat',
     SYNCERR: 'alerts:syncErr',
     PROFILE_ERR: 'alerts:profileErr',
+    MISSINGFILED: 'alerts:missingFields',
+  },
+  HINTS: {
+    EMAILLOCKED: 'hints:emailLocked',
   },
 };

@@ -25,7 +25,7 @@ const FormSelector = ({
 
         <TouchableOpacity
           activeOpacity={0.7}
-          style={styles.selector}
+          style={[styles.selector, showError && styles.errorLine]}
           onPress={onPress}
         >
           <Text style={[styles.text, !value && styles.placeholder]}>
@@ -36,7 +36,9 @@ const FormSelector = ({
         </TouchableOpacity>
       </View>
       {showError && (
-        <Text style={styles.errorText}>{t(i18nKey.TEXTS.SELECTITEM)}</Text>
+        <Text style={styles.errorText}>
+          {t(i18nKey.TEXTS.SELECTITEM, { item: label || 'option' })}
+        </Text>
       )}
     </>
   );
@@ -57,13 +59,15 @@ const styles = StyleSheet.create({
   selector: {
     width: '100%',
     height: METRICS.verticalScale(52),
-    borderRadius: METRICS.moderateScale(12),
     borderBottomWidth: METRICS.scale(1),
     borderBottomColor: COLORS.GRAY_320,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: METRICS.verticalScale(20),
+  },
+  errorLine: {
+    borderBottomColor: COLORS.RED,
   },
   text: {
     fontSize: Typography.fontSizes.fs14,
@@ -73,7 +77,7 @@ const styles = StyleSheet.create({
   errorText: {
     color: COLORS.RED,
     fontSize: 12,
-    marginTop: METRICS.verticalScale(-18),
+    marginTop: METRICS.verticalScale(-15),
     marginBottom: METRICS.verticalScale(15),
   },
   placeholder: {
