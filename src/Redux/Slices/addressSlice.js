@@ -33,6 +33,7 @@ export const {
   updateAddress,
   addAddress,
   setAddresses,
+  resetAddress,
 } = addressSlice.actions;
 const addressReducer = addressSlice.reducer;
 export default addressReducer;

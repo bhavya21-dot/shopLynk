@@ -64,7 +64,7 @@ const UpdateProfile = ({ route }) => {
   const [showError, setShowError] = useState(false);
 
   const checkPhoneChange = useMemo(() => {
-    return phone.trim() != (user?.contact_number).trim();
+    return phone.trim() != user?.contact_number;
   }, [phone, user?.contact_number]);
 
   const isNewPhone = useMemo(() => {
@@ -166,17 +166,19 @@ const UpdateProfile = ({ route }) => {
     formData.append('birthdate', birthdate);
     formData.append('gender', gender);
     formData.append('is_new_phone', isNewPhone);
-    formData.append('country_code', +91);
+    formData.append('country_code', '+91');
 
     if (profilePhoto) {
-      setProfilePhoto({
-        uri: `${IMAGE_URI}${profilePhoto}`,
-        name: `${profilePhoto}`,
-        type: 'image/jpeg',
-      });
+      if (typeof profilePhoto === 'object' && profilePhoto.uri) {
+        formData.append('profile_picture', {
+          uri: profilePhoto.uri,
+          name: profilePhoto.name || 'profile.jpg',
+          type: profilePhoto.type || 'image/jpeg',
+        });
+      } else if (typeof profilePhoto === 'string') {
+        formData.append('profile_picture', profilePhoto);
+      }
     }
-    formData.append('profile_picture', profilePhoto);
-    console.log('Form Data: ', formData);
 
     try {
       setLoaderVisible(true);
@@ -185,7 +187,6 @@ const UpdateProfile = ({ route }) => {
         if (isNewPhone === 1) {
           navigate(CONSTANTS.NAV.OTP, { userToken: token });
         } else {
-          //console.log('Response for Edit Profile: ', response.user);
           dispatch(updateProfile(response.user));
           setLoaderVisible(false);
           goBack();

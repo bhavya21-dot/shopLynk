@@ -77,7 +77,7 @@ const Routes = () => {
   const [loaded, setLoaded] = useState(false);
   const [addressLoaded, setAddressLoaded] = useState(false);
   const access = !!token || isGuest;
-  console.log('Is access granted: ', access);
+  //console.log('Is access granted: ', access);
 
   useEffect(() => {
     const checkToken = async () => {
@@ -129,9 +129,8 @@ const Routes = () => {
       }
       try {
         const response = await apiService.getUserAddress(token);
-        console.log('');
         const addressData = response?.user_address || response || [];
-        console.log('Address Data: ', addressData);
+        //console.log('Address Data: ', addressData);
 
         const formattedAddress = addressData.map(addr => ({
           id: addr.id,
@@ -146,7 +145,7 @@ const Routes = () => {
           latitude: Number(addr.latitude) || 0,
           longitude: Number(addr.longitude) || 0,
         }));
-        console.log('Formatted Address: ', formattedAddress);
+        //console.log('Formatted Address: ', formattedAddress);
         dispatch(setAddresses(formattedAddress));
         setAddressLoaded(true);
         setLoading(false);

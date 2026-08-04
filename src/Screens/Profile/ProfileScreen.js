@@ -25,6 +25,7 @@ import { navigate, replace } from '../../Helpers/Navigation';
 import { LoaderModal } from '../../Components/Modals';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
+import { resetAddress } from '../../Redux/Slices/addressSlice';
 
 const PROFILE_ACTIONS = [
   {
@@ -86,7 +87,7 @@ const ProfileScreen = () => {
           const response = await apiService.getProfileDetails(token);
           if (response && response.user && isMounted) {
             dispatch(updateProfile(response.user));
-            console.log('User in Redux: ', user);
+            //console.log('User in Redux: ', user);
             setLoading(false);
           }
         } catch (error) {
@@ -117,6 +118,7 @@ const ProfileScreen = () => {
           setLoaderVisible(true);
           await StoreToken.removeToken(token);
           dispatch(logout());
+          dispatch(resetAddress());
           replace(CONSTANTS.NAV.AUTH);
           setLoaderVisible(false);
         },
@@ -204,11 +206,7 @@ const ProfileScreen = () => {
               activeOpacity={0.8}
               onPress={handleUpdateProfile}
             >
-              <Image
-                source={app_icons.EDITPROFIE}
-                resizeMode="contain"
-                //style={styles.cameraGradient}
-              />
+              <Image source={app_icons.EDITPROFIE} resizeMode="contain" />
             </TouchableOpacity>
           </View>
           <Text style={styles.username}>
@@ -218,7 +216,9 @@ const ProfileScreen = () => {
           <View style={styles.balanceContainer}>
             <TouchableOpacity activeOpacity={0.9} style={styles.balanceCard}>
               <View style={styles.balanceRow}>
-                <Image source={app_icons.HOMEPROFILE} resizeMode="contain" />
+                <View style={styles.homeIcon}>
+                  <Image source={app_icons.HOMEPROFILE} resizeMode="contain" />
+                </View>
               </View>
               <View style={styles.balanceColumn}>
                 <View style={styles.innerBalanceRow}>
@@ -445,5 +445,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: METRICS.scale(40),
     marginTop: METRICS.verticalScale(60),
+  },
+  homeIcon: {
+    marginBottom: METRICS.verticalScale(20),
+    marginRight: METRICS.scale(20),
   },
 });

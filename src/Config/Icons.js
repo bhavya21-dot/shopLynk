@@ -95,4 +95,5 @@ export const app_svgs = {
     require('../Assets/SVGs/categorieshorizontalseprator.svg').default,
   VERTICALSEPARATOR: require('../Assets/SVGs/categoriesverticalseprator.svg')
     .default,
+  QUESTIONMARK: require('../Assets/SVGs/questionmarklist.svg').default,
 };

@@ -110,7 +110,7 @@ export default FloatingBottomNavBar;
 const styles = StyleSheet.create({
   wrapper: {
     position: 'absolute',
-    bottom: METRICS.verticalScale(40),
+    bottom: METRICS.verticalScale(26),
     backgroundColor: COLORS.WHITE_OPACITY_10,
     left: METRICS.scale(16),
     right: METRICS.scale(16),

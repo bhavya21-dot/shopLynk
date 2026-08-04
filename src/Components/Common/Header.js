@@ -65,7 +65,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: METRICS.scale(28),
   },
   subtitle: {
-    fontSize: METRICS.moderateScale(14),
+    fontSize: Typography.fontSizes.fs14,
+    fontFamily: Typography.fontFamily.Primary.Medium,
     color: COLORS.SUBTITLE_LIGHT,
     textAlign: 'center',
     lineHeight: METRICS.verticalScale(20),

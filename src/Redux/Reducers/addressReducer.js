@@ -1,3 +1,20 @@
+const initialState = {
+  addresses: [
+    // id: '1',
+    // name: 'Peter Holland',
+    // houseNo: '200',
+    // street: 'Newbridge Court',
+    // landmark: 'San Andreas',
+    // city: 'San Francisco',
+    // state: 'North California',
+    // country: 'United States Of America',
+    // zipCode: '94108',
+    // latitude: 21.20105,
+    // longitude: 72.776,
+  ],
+  selectedAddressId: null,
+};
+
 const addressReducer = {
   addAddress: (state, action) => {
     state.addresses.push(action.payload);
@@ -31,6 +48,10 @@ const addressReducer = {
     if (!state.selectedAddressId && state.addresses.length > 0) {
       state.selectedAddressId = state.addresses[0].id;
     }
+  },
+  resetAddress: state => {
+    state.addresses = initialState.addresses;
+    state.selectedAddressId = initialState.selectedAddressId;
   },
 };
 

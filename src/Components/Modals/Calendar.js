@@ -6,6 +6,7 @@ import {
   Modal,
   ScrollView,
   Image,
+  TouchableWithoutFeedback,
 } from 'react-native';
 import React, { useCallback, useState } from 'react';
 import { Calendar } from 'react-native-calendars';
@@ -23,7 +24,7 @@ const years = Array.from({ length: 50 }, (_, i) => currentYear - i);
 export const CalendarComp = ({ visible, onClose, onSelect }) => {
   const { t } = useTranslation();
   const today = todayDate();
-  console.log('Today Date: ', today);
+  //console.log('Today Date: ', today);
   const [selectedDate, setSelectedDate] = useState(today);
   const [currentMonth, setCurrentMonth] = useState(today.substring(0, 7));
   const [showYearPicker, setShowYearPicker] = useState(false);
@@ -78,7 +79,7 @@ export const CalendarComp = ({ visible, onClose, onSelect }) => {
   return (
     <Modal
       visible={visible}
-      onRequestClose={onClose}
+      //onRequestClose={onClose}
       transparent
       animationType="slide"
     >
@@ -87,82 +88,86 @@ export const CalendarComp = ({ visible, onClose, onSelect }) => {
         onPress={onClose}
         activeOpacity={1}
       >
-        <View style={styles.container}>
-          {showYearPicker ? (
-            <View style={styles.yearPickerContainer}>
-              <Text style={styles.yearPickerTitle}>
-                {CONSTANTS.SELECT_YEAR}
-              </Text>
-              <ScrollView
-                contentContainerStyle={styles.yearGrid}
-                showsVerticalScrollIndicator={false}
-              >
-                {years.map(year => (
-                  <TouchableOpacity
-                    key={year}
-                    style={styles.yearButton}
-                    onPress={() => handleYearSelect(year)}
-                  >
-                    <Text style={styles.yearText}>{year}</Text>
-                  </TouchableOpacity>
-                ))}
-              </ScrollView>
-              <TouchableOpacity
-                style={styles.closeYearBtn}
-                onPress={() => setShowYearPicker(false)}
-              >
-                <Text style={styles.cancelText}>{t(i18nKey.BUTTONS.BACK)}</Text>
-              </TouchableOpacity>
-            </View>
-          ) : (
-            <>
-              <Calendar
-                maxDate={today}
-                current={currentMonth}
-                onDayPress={day => setSelectedDate(day.dateString)}
-                hideExtraDays={true}
-                enableSwipeMonths={true}
-                onMonthChange={monthChange}
-                renderHeader={renderHeader}
-                hideArrows={false}
-                disableArrowLeft={false}
-                disableArrowRight={currentMonth >= today.substring(0, 7)}
-                markedDates={{
-                  [selectedDate]: {
-                    selected: true,
-                    selectedColor: COLORS.BLACK,
-                    selectedTextColor: COLORS.WHITE,
-                  },
-                }}
-                theme={{
-                  backgroundColor: COLORS.WHITE,
-                  calendarBackground: COLORS.BG_GRADIENT_2,
-                  textSectionTitleColor: COLORS.TITLE,
-                  selectedDayBackgroundColor: COLORS.WHITE,
-                  selectedDayTextColor: COLORS.WHITE,
-                  monthTextColor: COLORS.BLACK,
-                  textMonthFontSize: 16,
-                }}
-                renderArrow={renderArrow}
-              />
-              <View style={styles.buttonRow}>
-                <TouchableOpacity style={styles.cancelBtn} onPress={onClose}>
-                  <Text style={styles.cancelText}>
-                    {t(i18nKey.BUTTONS.CANCEL)}
-                  </Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={styles.selectBtn}
-                  onPress={handleSelect}
+        <TouchableWithoutFeedback>
+          <View style={styles.container}>
+            {showYearPicker ? (
+              <View style={styles.yearPickerContainer}>
+                <Text style={styles.yearPickerTitle}>
+                  {CONSTANTS.SELECT_YEAR}
+                </Text>
+                <ScrollView
+                  contentContainerStyle={styles.yearGrid}
+                  showsVerticalScrollIndicator={false}
                 >
-                  <Text style={styles.selectText}>
-                    {t(i18nKey.BUTTONS.SELECT)}
+                  {years.map(year => (
+                    <TouchableOpacity
+                      key={year}
+                      style={styles.yearButton}
+                      onPress={() => handleYearSelect(year)}
+                    >
+                      <Text style={styles.yearText}>{year}</Text>
+                    </TouchableOpacity>
+                  ))}
+                </ScrollView>
+                <TouchableOpacity
+                  style={styles.closeYearBtn}
+                  onPress={() => setShowYearPicker(false)}
+                >
+                  <Text style={styles.cancelText}>
+                    {t(i18nKey.BUTTONS.BACK)}
                   </Text>
                 </TouchableOpacity>
               </View>
-            </>
-          )}
-        </View>
+            ) : (
+              <>
+                <Calendar
+                  maxDate={today}
+                  current={currentMonth}
+                  onDayPress={day => setSelectedDate(day.dateString)}
+                  hideExtraDays={true}
+                  enableSwipeMonths={true}
+                  onMonthChange={monthChange}
+                  renderHeader={renderHeader}
+                  hideArrows={false}
+                  disableArrowLeft={false}
+                  disableArrowRight={currentMonth >= today.substring(0, 7)}
+                  markedDates={{
+                    [selectedDate]: {
+                      selected: true,
+                      selectedColor: COLORS.BLACK,
+                      selectedTextColor: COLORS.WHITE,
+                    },
+                  }}
+                  theme={{
+                    backgroundColor: COLORS.WHITE,
+                    calendarBackground: COLORS.BG_GRADIENT_2,
+                    textSectionTitleColor: COLORS.TITLE,
+                    selectedDayBackgroundColor: COLORS.WHITE,
+                    selectedDayTextColor: COLORS.WHITE,
+                    monthTextColor: COLORS.BLACK,
+                    textMonthFontSize: 16,
+                  }}
+                  renderArrow={renderArrow}
+                />
+                <View style={styles.buttonRow}>
+                  <TouchableOpacity style={styles.cancelBtn} onPress={onClose}>
+                    <Text style={styles.cancelText}>
+                      {t(i18nKey.BUTTONS.CANCEL)}
+                    </Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={styles.selectBtn}
+                    onPress={handleSelect}
+                  >
+                    <Text style={styles.selectText}>
+                      {t(i18nKey.BUTTONS.SELECT)}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              </>
+            )}
+          </View>
+        </TouchableWithoutFeedback>
       </TouchableOpacity>
     </Modal>
   );

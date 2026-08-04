@@ -33,7 +33,7 @@
     "verify": "Please enter OTP received via SMS on the mobile number you have provided.",
     "credential": "Enter your credentials to continue",
     "phoneVerify": "We will send you a verificaton code to verify your phone number",
-    "signUp": "Fill out all the required information to create an account"
+    "signUp": "Fill out all the required information\n to create an account"
 },
 
 "formPlaceholders": 

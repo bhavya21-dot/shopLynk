@@ -15,7 +15,7 @@ import { CONSTANTS } from '../../Config/Constants';
 import { CountryPicker } from 'react-native-country-codes-picker';
 import { i18nKey } from '../../i18n/locales/keys';
 import { useTranslation } from 'react-i18next';
-import { app_icons } from '../../Config/Icons';
+import { app_icons, app_svgs } from '../../Config/Icons';
 
 export const FormInput = memo(
   ({
@@ -53,6 +53,7 @@ export const FormInput = memo(
     const { t } = useTranslation();
     const [showPicker, setShowPicker] = useState(false);
     const [showHint, setShowHint] = useState(false);
+    const Ques = app_svgs.QUESTIONMARK;
     return (
       <View style={styles.inputContainer}>
         <View style={styles.labelRow}>
@@ -62,12 +63,9 @@ export const FormInput = memo(
               <TouchableOpacity
                 onPress={() => setShowHint(prev => !prev)}
                 style={styles.hintBtn}
+                hitSlop={styles.hitslop}
               >
-                <Image
-                  source={app_icons.QUESTIONMARK}
-                  resizeMode="cover"
-                  style={{ height: 14, width: 14, borderRadius: 7 }}
-                />
+                <Ques width={12} height={12} />
               </TouchableOpacity>
             )}
           </Text>
@@ -310,6 +308,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   hintBtn: {
+    backgroundColor: COLORS.BG_GRADIENT_1,
+    width: METRICS.moderateScale(14),
+    height: METRICS.moderateScale(14),
+    borderRadius: METRICS.moderateScale(7),
     marginLeft: METRICS.scale(6),
     justifyContent: 'center',
     alignSelf: 'center',
@@ -317,9 +319,9 @@ const styles = StyleSheet.create({
   hintBox: {
     position: 'absolute',
     left: METRICS.scale(0),
-    top: METRICS.verticalScale(-40),
+    top: METRICS.verticalScale(-35),
     width: '80%',
-    backgroundColor: COLORS.BLACK,
+    backgroundColor: COLORS.ICON_BLACK,
     paddingHorizontal: METRICS.scale(10),
     paddingVertical: METRICS.verticalScale(6),
     borderRadius: 6,
@@ -334,5 +336,11 @@ const styles = StyleSheet.create({
     color: COLORS.WHITE,
     fontSize: Typography.fontSizes.fs11,
     fontFamily: Typography.fontFamily.Primary.Medium,
+  },
+  hitslop: {
+    right: 10,
+    left: 10,
+    top: 10,
+    bottom: 10,
   },
 });

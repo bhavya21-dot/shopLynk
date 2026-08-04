@@ -286,7 +286,6 @@ const styles = StyleSheet.create({
     marginTop: METRICS.verticalScale(60),
   },
   emptyImage: {
-    //TODO: Implement flexbox layout instead of hardcoded pixels
     width: METRICS.scale(330),
     height: METRICS.verticalScale(300),
   },

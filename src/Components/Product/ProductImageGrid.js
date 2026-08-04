@@ -139,6 +139,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.WHITE,
     borderRadius: METRICS.moderateScale(12),
     zIndex: 3,
+    overflow: 'hidden',
   },
   gridContainer: {
     flexDirection: 'row',

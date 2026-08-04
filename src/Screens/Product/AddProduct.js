@@ -525,7 +525,7 @@ const AddProduct = ({ route }) => {
         setStatusVisible(true);
         setTimeout(() => {
           setStatusVisible(false);
-          replace(CONSTANTS.NAV.PRODUCTS);
+          popToTop();
         }, 3000);
       }
     } catch (error) {
@@ -729,6 +729,7 @@ const AddProduct = ({ route }) => {
               placeholder={t(i18nKey.FORMPLACEHOLDERS.OFFER)}
               value={offer.label || null}
               onPress={() => replace(CONSTANTS.NAV.PRODUCT_OFFERS)}
+              showError={showError && !productForm.offer}
             />
             {settings.map(item => {
               const showSubSelector = item.hasConditionalField && item.value;

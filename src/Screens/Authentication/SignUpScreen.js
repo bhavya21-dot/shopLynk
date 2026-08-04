@@ -237,6 +237,7 @@ const SignUpScreen = () => {
           backBtn={true}
           back={goBack}
           isLng={true}
+          styleForBottom={styles.headerBottom}
         />
         <View style={styles.mainContainer}>
           {/* Profile Container */}
@@ -259,8 +260,8 @@ const SignUpScreen = () => {
                   />
                 ) : (
                   <Placeholder
-                    height={160}
-                    width={160}
+                    height={170}
+                    width={170}
                     preserveAspectRatio="xMidYMid meet"
                     viewBox="-20 -18 163 163"
                   />
@@ -350,7 +351,8 @@ const SignUpScreen = () => {
             <Text style={styles.checkboxLabel}>
               {t(i18nKey.TEXTS.AGREE)}{' '}
               <Text style={styles.bold}>{t(i18nKey.TEXTS.PRIVACYPOLICY)}</Text>{' '}
-              {t(i18nKey.TEXTS.AND)}{' '}
+              {t(i18nKey.TEXTS.AND)}
+              {'\n'}
               <Text style={styles.bold}>
                 {t(i18nKey.TEXTS.TERMSCONDITIONS)}
               </Text>
@@ -371,9 +373,16 @@ const SignUpScreen = () => {
             <Text style={styles.checkboxLabel}>{t(i18nKey.TEXTS.OVER18)}</Text>
           </View>
 
-          <Button text={t(i18nKey.BUTTONS.CONTINUE)} onPress={handleRegister} />
+          <View style={styles.btnPadding}>
+            <Button
+              text={t(i18nKey.BUTTONS.CONTINUE)}
+              onPress={handleRegister}
+            />
+          </View>
           <Divider />
-          <SocialBtn onPress={handleGoogleSignUp} />
+          <View style={styles.socialContainer}>
+            <SocialBtn onPress={handleGoogleSignUp} />
+          </View>
           <LoaderModal
             visible={visible}
             message={t(i18nKey.LOADERMSG.SIGNUP)}
@@ -418,15 +427,15 @@ const styles = StyleSheet.create({
   },
   avatarWrapper: {
     position: 'relative',
-    width: METRICS.moderateScale(60),
-    height: METRICS.moderateScale(60),
+    width: METRICS.moderateScale(70),
+    height: METRICS.moderateScale(70),
     justifyContent: 'center',
     alignItems: 'center',
   },
   profileCircle: {
     width: '100%',
     height: '100%',
-    borderRadius: METRICS.moderateScale(30),
+    borderRadius: METRICS.moderateScale(35),
     backgroundColor: COLORS.PINK_0,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: COLORS.WHITE,
@@ -437,7 +446,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     shadowRadius: 4,
     elevation: 2,
-    //overflow: 'hidden',
+    overflow: 'hidden',
   },
   input: {
     fontFamily: Typography.fontFamily.Primary.Medium,
@@ -505,5 +514,17 @@ const styles = StyleSheet.create({
   },
   errorBottom: {
     marginBottom: METRICS.verticalScale(10),
+  },
+  headerBottom: {
+    marginBottom: METRICS.verticalScale(25),
+  },
+  btnPadding: {
+    paddingHorizontal: METRICS.scale(20),
+  },
+  socialContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: METRICS.moderateScale(20),
+    marginBottom: METRICS.verticalScale(20),
   },
 });
