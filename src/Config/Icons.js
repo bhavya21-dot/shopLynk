@@ -57,6 +57,7 @@ export const app_icons = {
   PROFILEPLACEHOLDER: require('../Assets/Icons/profileplaceholder.png'),
   QUESTIONMARK: require('../Assets/Icons/questionmarklist.png'),
   USER: require('../Assets/Icons/user.png'),
+  RETURN: require('../Assets/Icons/returnicon.png'),
 };
 export const app_images = {
   GUESTPLACEHOLDER: require('../Assets/Images/homeplaceholder.png'),
@@ -88,4 +89,10 @@ export const app_svgs = {
   PLACEHOLDER: require('../Assets/SVGs/fullimgplaceholder.svg').default,
   EDITADDRESS: require('../Assets/SVGs/addressedit.svg').default,
   NAVIGATEADDRESS: require('../Assets/SVGs/addressnavigate.svg').default,
+  SWITCHON: require('../Assets/SVGs/detailsswitchon.svg').default,
+  SWITCHOFF: require('../Assets/SVGs/detailsswitchoff.svg').default,
+  HORIZONTALSEPARATOR:
+    require('../Assets/SVGs/categorieshorizontalseprator.svg').default,
+  VERTICALSEPARATOR: require('../Assets/SVGs/categoriesverticalseprator.svg')
+    .default,
 };

@@ -29,6 +29,7 @@ export const COLORS = {
   BLUE: '#3265dd',
   BG_GRADIENT_1: '#fcede5',
   BG_GRADIENT_2: '#fceaf1',
+  BG_GRADIENT_2_OPAC: '#fcede580',
   BG_GRADIENT_3: '#edebf6',
   GRADIENT_1: '#ef6737',
   GRADIENT_2: '#ee5880',

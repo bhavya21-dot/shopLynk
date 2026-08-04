@@ -335,7 +335,6 @@ const SignUpScreen = () => {
             returnKeyType="done"
           />
 
-          {/* Checkbox */}
           <View style={styles.checkboxContainer}>
             <TouchableOpacity
               style={styles.checkbox}
@@ -358,7 +357,6 @@ const SignUpScreen = () => {
             </Text>
           </View>
 
-          {/* Over 18 checkbox */}
           <View style={styles.over18Container}>
             <TouchableOpacity
               style={styles.checkbox}

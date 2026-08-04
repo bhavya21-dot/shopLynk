@@ -1,0 +1,23 @@
+<svg width="44" height="44" viewBox="0 0 25 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="4.90039" y="14.5" width="18.2" height="8.4" rx="4.2" fill="url(#paint0_linear_2009_1424)"/>
+<g filter="url(#filter0_d_2009_1424)">
+<rect x="14" y="11" width="15.4" height="15.4" rx="7.7" fill="white"/>
+</g>
+<defs>
+<filter id="filter0_d_2009_1424" x="0" y="0" width="43.4004" height="43.4004" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="3"/>
+<feGaussianBlur stdDeviation="7"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.1125 0 0 0 0 0.1125 0 0 0 0 0.1125 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2009_1424"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2009_1424" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_2009_1424" x1="6.69056" y1="5.64348" x2="25.3646" y2="11.6208" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FE7103"/>
+<stop offset="0.475962" stop-color="#EC5493"/>
+<stop offset="1" stop-color="#4A58BC"/>
+</linearGradient>
+</defs>
+</svg>

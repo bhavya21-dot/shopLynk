@@ -23,7 +23,7 @@ import { GradientIcon } from '../../Components/Common';
 import { LoaderModal } from '../../Components/Modals';
 import { i18nKey } from '../../i18n/locales/keys';
 import { useTranslation } from 'react-i18next';
-import { app_icons } from '../../Config/Icons';
+import { app_svgs } from '../../Config/Icons';
 
 const CategoriesScreen = ({ route }) => {
   const { t } = useTranslation();
@@ -39,6 +39,9 @@ const CategoriesScreen = ({ route }) => {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(false);
   const [visible, setVisible] = useState(false);
+
+  const HORIZONTAL = app_svgs.HORIZONTALSEPARATOR;
+  const VERTCAL = app_svgs.VERTICALSEPARATOR;
 
   const handleSelectedCategory = useCallback(
     id => {
@@ -125,8 +128,11 @@ const CategoriesScreen = ({ route }) => {
         ? selectedCategoryId.includes(item.id)
         : item.id === selectedCategoryId;
 
-      const columnCount = METRICS.CATEGORY_COLUMN_COUNT || 3;
+      const columnCount = METRICS.CATEGORY_COLUMN_COUNT;
       const isLastColumn = (index + 1) % columnCount === 0;
+
+      const rowIndex = 2;
+      const isLastRow = index >= rowIndex;
 
       return (
         <View style={styles.cellWrapper}>
@@ -156,21 +162,18 @@ const CategoriesScreen = ({ route }) => {
               </Text>
             </View>
 
-            {/* Vertical Divider Image */}
             {!isLastColumn && (
-              <Image
-                source={app_icons.VERTICALSEPARATOR}
-                resizeMode="stretch"
-                style={styles.verticalSeparator}
-              />
+              <View style={styles.verticalSeparator}>
+                <VERTCAL width={10} height={100} />
+              </View>
             )}
           </TouchableOpacity>
 
-          <Image
-            source={app_icons.HORIZONTALSEPARATOR}
-            resizeMode="stretch"
-            style={styles.cellHorizontalSeparator}
-          />
+          {!isLastRow && (
+            <View style={styles.cellHorizontalSeparator}>
+              <HORIZONTAL width={100} height={10} />
+            </View>
+          )}
         </View>
       );
     },
@@ -321,7 +324,8 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   cellHorizontalSeparator: {
-    width: '100%',
-    height: 2,
+    width: '140%',
+    //height: 2,
+    alignItems: 'flex-end',
   },
 });

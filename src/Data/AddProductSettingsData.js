@@ -1,3 +1,5 @@
+import { app_icons } from '../Config/Icons';
+
 export const SETTINGS_DUMMY_DATA = [
   {
     id: 'out_of_stock',
@@ -17,8 +19,8 @@ export const SETTINGS_DUMMY_DATA = [
     id: 'can_return',
     label: 'User can return the order?',
     value: true,
-    icon: 'help-circle-outline',
-    hasConditionalField: true, 
+    icon: app_icons.RETURN,
+    hasConditionalField: true,
     conditionalLabel: '10 days from delivery',
   },
 ];

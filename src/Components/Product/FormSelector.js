@@ -12,6 +12,7 @@ const FormSelector = ({
   onPress,
   showError = false,
   isMandatory = true,
+  style,
 }) => {
   const { t } = useTranslation();
   return (
@@ -25,7 +26,7 @@ const FormSelector = ({
 
         <TouchableOpacity
           activeOpacity={0.7}
-          style={[styles.selector, showError && styles.errorLine]}
+          style={[styles.selector, style, showError && styles.errorLine]}
           onPress={onPress}
         >
           <Text style={[styles.text, !value && styles.placeholder]}>

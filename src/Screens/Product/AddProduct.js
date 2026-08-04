@@ -9,6 +9,7 @@ import {
   Keyboard,
   ScrollView,
   Image,
+  ImageBackground,
 } from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
@@ -21,9 +22,7 @@ import {
   RadioButton,
   SizeSelector,
 } from '../../Components/Product';
-import LinearGradient from 'react-native-linear-gradient';
 import ImageCropPicker from 'react-native-image-crop-picker';
-import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { SETTINGS_DUMMY_DATA } from '../../Data/AddProductSettingsData';
 import { useDispatch, useSelector } from 'react-redux';
 import { resetForm, updateForm } from '../../Redux/Slices/productSlice';
@@ -31,10 +30,10 @@ import { apiService } from '../../Helpers';
 import { COLORS, METRICS, Typography } from '../../Config/AppStyling';
 import { PickerModal, LoaderModal, StatusModal } from '../../Components/Modals';
 import { CONSTANTS } from '../../Config/Constants';
-import { popToTop, navigate, replace } from '../../Helpers/Navigation';
+import { popToTop, replace } from '../../Helpers/Navigation';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
-import { app_icons } from '../../Config/Icons';
+import { app_icons, app_images, app_svgs } from '../../Config/Icons';
 
 let persistedScroll = 0;
 
@@ -97,6 +96,11 @@ const AddProduct = ({ route }) => {
   const styleRef = useRef(null);
   const occassionRef = useRef(null);
   const instructionRef = useRef(null);
+
+  // --------------- SVGs ---------------
+
+  const ON = app_svgs.SWITCHON;
+  const OFF = app_svgs.SWITCHOFF;
 
   useEffect(() => {
     const updates = {};
@@ -196,22 +200,22 @@ const AddProduct = ({ route }) => {
     fetchColors();
   }, []);
 
-  // useEffect(() => {
-  //   const fetchSize = async () => {
-  //     try {
-  //       const response = await apiService.fetchMasterDetails();
-  //       //console.log('Colors from API: ', response.Master.product_size);
-  //       const receivedSizes = response.Master.product_size;
-  //       setSizes(receivedSizes);
-  //       return response?.Master.product_color;
-  //     } catch (error) {
-  //       Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.UNABLESIZE));
-  //       return;
-  //       //console.log('Sizes Error: ', error);
-  //     }
-  //   };
-  //   fetchSize();
-  // }, []);
+  useEffect(() => {
+    const fetchSize = async () => {
+      try {
+        const response = await apiService.fetchMasterDetails();
+        //console.log('Colors from API: ', response.Master.product_size);
+        const receivedSizes = response.Master.product_size;
+        setSizes(receivedSizes);
+        return response?.Master.product_color;
+      } catch (error) {
+        Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.UNABLESIZE));
+        return;
+        //console.log('Sizes Error: ', error);
+      }
+    };
+    fetchSize();
+  }, []);
 
   const handleNav = () => {
     replace(CONSTANTS.NAV.CATEGORIES, { from: 'Add' });
@@ -730,49 +734,52 @@ const AddProduct = ({ route }) => {
               const showSubSelector = item.hasConditionalField && item.value;
 
               return (
-                <LinearGradient
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 0 }}
-                  colors={[
-                    COLORS.BG_GRADIENT_1,
-                    COLORS.BG_GRADIENT_2,
-                    COLORS.BG_GRADIENT_3,
-                  ]}
+                <ImageBackground
+                  source={app_images.BACKGROUND}
+                  resizeMode="cover"
                   key={item.id}
                 >
                   <View style={styles.pillContainer}>
                     <View style={styles.mainRow}>
                       <View style={styles.leftContent}>
-                        <MCoIcon />
+                        <Image
+                          source={item.icon}
+                          resizeMode="cover"
+                          style={styles.iconPlaceholder}
+                        />
                         <Text style={styles.label}>{item.label}</Text>
                       </View>
                       <TouchableOpacity
                         activeOpacity={0.8}
                         onPress={() => handleToggleSwitch(item.id)}
+                        style={styles.toggleImage}
                       >
-                        <Image
-                          source={
-                            item.value
-                              ? app_icons.SWITCHON
-                              : app_icons.SWITCHOFF
-                          }
-                          resizeMode="contain"
-                          style={styles.toggle}
-                        />
+                        {item.value ? (
+                          <ON
+                            width={48}
+                            height={26}
+                            preserveAspectRatio="xMidYMid meet"
+                          />
+                        ) : (
+                          <OFF
+                            width={48}
+                            height={26}
+                            preserveAspectRatio="xMidYMid meet"
+                          />
+                        )}
                       </TouchableOpacity>
                     </View>
                     {showSubSelector && (
                       <View style={styles.conditionalWrapper}>
-                        <View style={styles.dividerLine} />
                         <FormSelector
                           label=""
                           placeholder={item.conditionalLabel}
-                          style={{ marginTop: 0 }}
+                          style={{ marginTop: -10 }}
                         />
                       </View>
                     )}
                   </View>
-                </LinearGradient>
+                </ImageBackground>
               );
             })}
             <View style={styles.top}>
@@ -845,16 +852,17 @@ const styles = StyleSheet.create({
     paddingBottom: METRICS.verticalScale(100),
   },
   pillContainer: {
+    backgroundColor: COLORS.BG_GRADIENT_2_OPAC,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: COLORS.BLUE_50,
-    borderRadius: METRICS.moderateScale(20),
+    borderColor: COLORS.GRADIENT_2,
+    borderRadius: METRICS.moderateScale(14),
     marginBottom: METRICS.verticalScale(16),
     paddingHorizontal: METRICS.scale(16),
-    paddingVertical: METRICS.verticalScale(14),
+    paddingTop: METRICS.verticalScale(2),
     shadowColor: '#A89A92',
-    shadowOffset: { width: 2, height: 6 },
-    shadowOpacity: 0.6,
-    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.4,
+    shadowRadius: 14,
     elevation: 0,
   },
   mainRow: {
@@ -864,19 +872,20 @@ const styles = StyleSheet.create({
   },
   leftContent: {
     flexDirection: 'row',
-    alignItems: 'center',
     flex: 1,
     paddingRight: METRICS.scale(12),
   },
   iconPlaceholder: {
-    fontSize: METRICS.moderateScale(18),
+    width: METRICS.scale(20),
+    height: METRICS.verticalScale(20),
+    alignSelf: 'center',
     marginRight: METRICS.scale(12),
+    marginBottom: METRICS.verticalScale(4),
   },
   label: {
     fontSize: Typography.fontSizes.fs13,
     fontFamily: Typography.fontFamily.Primary.Medium,
     color: COLORS.TITLE,
-    marginBottom: METRICS.verticalScale(20),
   },
   colorLabel: {
     marginBottom: METRICS.verticalScale(12),
@@ -885,7 +894,7 @@ const styles = StyleSheet.create({
     marginBottom: METRICS.verticalScale(1),
   },
   conditionalWrapper: {
-    marginTop: METRICS.verticalScale(8),
+    marginTop: METRICS.verticalScale(-2),
   },
   dividerLine: {
     height: 1,
@@ -894,31 +903,12 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   toggle: {
-    justifyContent: 'flex-end',
-    alignItems: 'flex-end',
-    gap: METRICS.moderateScale(4),
-  },
-  toggleContainer: {
-    width: METRICS.scale(30),
-    height: METRICS.scale(12),
-    borderRadius: METRICS.moderateScale(9),
-    backgroundColor: COLORS.GRAY_900,
     justifyContent: 'center',
-    alignItems: 'flex-start',
+    alignItems: 'center',
   },
-  toggleActive: {
-    backgroundColor: COLORS.GRADIENT_2,
-    alignItems: 'flex-start',
-  },
-  toggleCircle: {
-    width: METRICS.scale(18),
-    height: METRICS.scale(18),
-    borderRadius: METRICS.scale(9),
-    backgroundColor: COLORS.WHITE,
-    shadowColor: COLORS.BLACK,
-    shadowOpacity: 0.2,
-    shadowRadius: 2,
-    elevation: 0,
+  toggleImage: {
+    width: METRICS.scale(50),
+    height: METRICS.verticalScale(45),
   },
   submitBtn: {
     position: 'absolute',
