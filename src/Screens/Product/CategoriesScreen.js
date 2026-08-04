@@ -188,15 +188,6 @@ const CategoriesScreen = ({ route }) => {
           keyExtractor={item => item.id.toString()}
           renderItem={renderItem}
           numColumns={METRICS.CATEGORY_COLUMN_COUNT}
-          // ItemSeparatorComponent={() => (
-          //   <View style={styles.separator}>
-          //     <Image
-          //       source={app_icons.HORIZONTALSEPARATOR}
-          //       resizeMode="contain"
-          //       style={styles.separatorStyle}
-          //     />
-          //   </View>
-          // )}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.listContent}
         />

@@ -196,22 +196,22 @@ const AddProduct = ({ route }) => {
     fetchColors();
   }, []);
 
-  useEffect(() => {
-    const fetchSize = async () => {
-      try {
-        const response = await apiService.fetchMasterDetails();
-        //console.log('Colors from API: ', response.Master.product_size);
-        const receivedSizes = response.Master.product_size;
-        setSizes(receivedSizes);
-        return response?.Master.product_color;
-      } catch (error) {
-        Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.UNABLESIZE));
-        return;
-        //console.log('Sizes Error: ', error);
-      }
-    };
-    fetchSize();
-  }, []);
+  // useEffect(() => {
+  //   const fetchSize = async () => {
+  //     try {
+  //       const response = await apiService.fetchMasterDetails();
+  //       //console.log('Colors from API: ', response.Master.product_size);
+  //       const receivedSizes = response.Master.product_size;
+  //       setSizes(receivedSizes);
+  //       return response?.Master.product_color;
+  //     } catch (error) {
+  //       Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.UNABLESIZE));
+  //       return;
+  //       //console.log('Sizes Error: ', error);
+  //     }
+  //   };
+  //   fetchSize();
+  // }, []);
 
   const handleNav = () => {
     replace(CONSTANTS.NAV.CATEGORIES, { from: 'Add' });
@@ -894,7 +894,8 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   toggle: {
-    alignItems: 'center',
+    justifyContent: 'flex-end',
+    alignItems: 'flex-end',
     gap: METRICS.moderateScale(4),
   },
   toggleContainer: {
@@ -907,7 +908,7 @@ const styles = StyleSheet.create({
   },
   toggleActive: {
     backgroundColor: COLORS.GRADIENT_2,
-    alignItems: 'flex-end',
+    alignItems: 'flex-start',
   },
   toggleCircle: {
     width: METRICS.scale(18),

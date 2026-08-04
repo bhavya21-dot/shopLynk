@@ -18,7 +18,7 @@ export const SETTINGS_DUMMY_DATA = [
     label: 'User can return the order?',
     value: true,
     icon: 'help-circle-outline',
-    hasConditionalField: true, // 👈 Indicates a nested form selector exists
+    hasConditionalField: true, 
     conditionalLabel: '10 days from delivery',
   },
 ];
