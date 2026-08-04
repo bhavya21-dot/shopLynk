@@ -2,10 +2,12 @@ import i18next from '../../i18n/index';
 import { useDispatch, useSelector } from 'react-redux';
 import { setLng } from '../../Redux/Slices/authSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { global } from '../../Helpers/Global';
 
 export const useToggleLng = () => {
   const dispatch = useDispatch();
   const currentLng = useSelector(state => state.auth.lng);
+  global.language = currentLng;
   //console.log('Current Language: ', currentLng);
   const toggleLng = async () => {
     try {

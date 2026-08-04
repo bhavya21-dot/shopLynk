@@ -3,18 +3,20 @@ import React, { useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import { OtpStep } from './ForgotPassword';
 import { apiService } from '../../Helpers';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { CONSTANTS } from '../../Config/Constants';
 import { goBack, navigate, replace } from '../../Helpers/Navigation';
 import { LoaderModal } from '../../Components/Modals';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
+import { forgotPassRequest } from '../../Redux/Slices/authSlice';
 
 const OtpScreen = ({ route }) => {
   const { countryCode, contactNumber, userToken, userData, from } =
     route.params;
-  console.log('User Data in OTP : ', userData);
-  console.log('User Token in OTP: ', userToken);
+  // console.log('User Data in OTP : ', userData);
+  // console.log('User Token in OTP: ', userToken);
+  const dispatch = useDispatch();
   const { token } = useSelector(state => state.auth);
   console.log('Token in OTP screen: ', token);
   const [visible, setVisible] = useState(false);
@@ -34,11 +36,7 @@ const OtpScreen = ({ route }) => {
     try {
       setVisible(true);
       if (userToken) {
-        const response = await apiService.verifyOTP(
-          otpFormData,
-          userToken ? userToken : token,
-        );
-        console.log('OTP response: ', response);
+        dispatch(forgotPassRequest(otpFormData));
       }
       if (from === 'phone' && !userToken) {
         try {

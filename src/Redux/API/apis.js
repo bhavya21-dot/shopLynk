@@ -2,34 +2,29 @@ import { VARIABLES } from '../../Config/Variables';
 import axios from 'axios';
 import { global } from '../../Helpers/Global';
 import { Platform } from 'react-native';
+import { CONSTANTS } from '../../Config/Constants';
 
 const BASE_URL_DEV = VARIABLES.BASE_URL;
 const ACCESS_KEY = VARIABLES.ACCESS_KEY;
 const SECRET_KEY = VARIABLES.SECRET_KEY;
 
-const deviceType = Platform.OS === 'ios' ? '1' : '0';
-const userAgent = Platform.OS === 'ios' ? 'iOS' : 'android';
-
-const POST = 'Post',
-  GET = 'Get',
-  PATCH = 'patch',
-  PUT = 'Put';
-
 export const apiClient = axios.create({
   baseURL: BASE_URL_DEV,
-  timeout: 15000,
-  headers: {
-    'User-Agent': 'iOS',
-    devicetype: '1',
-    devicetoken: '12345',
-    istestdata: VARIABLES.is_testdata,
-    language: 'en',
-    accesskey: ACCESS_KEY,
-    secretkey: SECRET_KEY,
-  },
+  timeout: 10000,
 });
 
 apiClient.interceptors.request.use(config => {
+  const deviceType = Platform.OS === CONSTANTS.PLATFORMS.iOS ? '1' : '0';
+  const userAgent = Platform.OS === CONSTANTS.PLATFORMS.iOS ? 'iOS' : 'android';
+
+  config.headers['User-Agent'] = userAgent;
+  config.headers['devicetype'] = deviceType;
+  (config.headers['devicetoken'] = '12345'),
+    (config.headers['istestdata'] = VARIABLES.is_testdata),
+    (config.headers['language'] = global.language),
+    (config.headers['accesskey'] = ACCESS_KEY),
+    (config.headers['secretkey'] = SECRET_KEY);
+
   if (global.userToken) {
     config.headers['x-access-token'] = global.userToken;
   }
@@ -44,81 +39,53 @@ apiClient.interceptors.request.use(config => {
 });
 
 export const APIs = {
-  REGISTER: `${BASE_URL_DEV}auth/register`,
-  SOCIAL_LOGIN: `${BASE_URL_DEV}auth/socialLogin`,
-  LOGIN: `${BASE_URL_DEV}auth/login`,
-  FORGOT_PASSWORD: `${BASE_URL_DEV}auth/forgotPassword`,
-  CHANGE_PASSWORD: `${BASE_URL_DEV}user/changePassword`,
-  SEND_OTP: `${BASE_URL_DEV}verify/sendOtp`,
-  VERIFY_OTP: `${BASE_URL_DEV}verify/verifyOTP`,
-  GET_USER_DETAILS: `${BASE_URL_DEV}user/user`,
-  ADD_PRODUCT: `${BASE_URL_DEV}product/add`,
-  ADD_ADDRESS: `${BASE_URL_DEV}address/add`,
-  GET_ADDRESS: `${BASE_URL_DEV}address/addresses`,
-  SET_ADDRESS_DEFAULT: `${BASE_URL_DEV}address/defaultAddress`,
-  EDIT_ADDRESS: `${BASE_URL_DEV}address/edit`,
-  DELETE_ADDRESS: `${BASE_URL_DEV}address/delete`,
-  FETCH_CATEGORIES: `${BASE_URL_DEV}master/masterCategories`,
-  GET_MASTER_DETAILS: `${BASE_URL_DEV}master/details`,
-  GET_SELLER_PRODUCTS: `${BASE_URL_DEV}product/sellerProductList`,
-  GET_HOME_PRODUCTS: `${BASE_URL_DEV}product/homeProducts`,
-  DELETE_USER: `${BASE_URL_DEV}user/deleteAccount`,
+  REGISTER: `auth/register`,
+  SOCIAL_LOGIN: `auth/socialLogin`,
+  LOGIN: `auth/login`,
+  FORGOT_PASSWORD: `auth/forgotPassword`,
+  CHANGE_PASSWORD: `user/changePassword`,
+  SEND_OTP: `verify/sendOtp`,
+  VERIFY_OTP: `verify/verifyOTP`,
+  GET_USER_DETAILS: `user/user`,
+  ADD_PRODUCT: `product/add`,
+  ADD_ADDRESS: `address/add`,
+  GET_ADDRESS: `address/addresses`,
+  SET_ADDRESS_DEFAULT: `address/defaultAddress`,
+  EDIT_ADDRESS: `address/edit`,
+  DELETE_ADDRESS: `address/delete`,
+  FETCH_CATEGORIES: `master/masterCategories`,
+  GET_MASTER_DETAILS: `master/details`,
+  GET_SELLER_PRODUCTS: `product/sellerProductList`,
+  GET_HOME_PRODUCTS: `product/homeProducts`,
+  DELETE_USER: `user/deleteAccount`,
 };
-console.log('Login URL: ', APIs.LOGIN);
 
-const timeout = 1000 * 10;
-
-const abortSignal = (timeOutMs = timeout) => {
-  const abortController = new AbortController();
-  setTimeout(() => abortController.abort(), timeOutMs || 0);
-  return abortController.signal;
-};
 export const apiService = {
   login(params) {
-    console.log('Login params: ', JSON.stringify(params));
-    let config = {
-      method: POST,
-      url: APIs.LOGIN,
-      headers: {
-        'User-Agent': userAgent,
-        devicetype: deviceType,
-        devicetoken: global.devicetoken,
-        istestdata: VARIABLES.is_testdata,
-        language: 'en',
-        accesskey: ACCESS_KEY,
-        secretkey: SECRET_KEY,
-      },
-      signal: abortSignal(),
-      data: params,
-    };
-    return axios
-      .request(config)
+    return apiClient
+      .post(APIs.LOGIN, params)
       .then(response => response?.data)
       .catch(error => {
-        console.log('400 error: ', error?.response?.data);
+        console.log('Error while logging in: ', error);
+        throw error;
       });
   },
   signup(params) {
-    let config = {
-      method: POST,
-      url: APIs.LOGIN,
-      headers: {
-        'User-Agent': userAgent,
-        devicetype: deviceType,
-        devicetoken: global.devicetoken,
-        istestdata: VARIABLES.is_testdata,
-        language: 'en',
-        accesskey: ACCESS_KEY,
-        secretkey: SECRET_KEY,
-      },
-      signal: abortSignal(),
-      data: params,
-    };
-    return axios
-      .request(config)
+    return apiClient
+      .post(APIs.REGISTER, params)
       .then(response => response?.data)
       .catch(error => {
-        console.log('SignUp Error: ', error?.response?.data);
+        console.log('Error while registering: ', error);
+        throw error;
+      });
+  },
+  forgotpass(params) {
+    return apiClient
+      .post(APIs.FORGOT_PASSWORD, params)
+      .then(response => response?.data)
+      .catch(error => {
+        console.log('Error in forget password call: ', error);
+        throw error;
       });
   },
 };

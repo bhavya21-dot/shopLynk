@@ -14,14 +14,16 @@ import { withGradientBG } from '../../Components/HOC';
 import Icon from 'react-native-vector-icons/Ionicons';
 import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { Button } from '../../Components/Common';
-import { apiService } from '../../Helpers';
 import { formatTime } from '../../Helpers/DateTimeFormat';
 import { replace } from '../../Helpers/Navigation';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { LoaderModal } from '../../Components/Modals';
+import { useDispatch } from 'react-redux';
+import { forgotPassRequest } from '../../Redux/Slices/authSlice';
 
 export const EmailStep = ({ email, setEmail, onNext, back }) => {
+  const dispatch = useDispatch();
   const [visible, setVisible] = useState(false);
   const handleSend = async () => {
     const formData = new FormData();
@@ -30,12 +32,10 @@ export const EmailStep = ({ email, setEmail, onNext, back }) => {
 
     try {
       setVisible(true);
-      const response = await apiService.forgotPasscode(formData);
-      console.log('Response for Email in Forget Password: ', response);
-      if (response) {
-        setVisible(false);
-        onNext();
-      }
+      dispatch(forgotPassRequest(formData));
+
+      setVisible(false);
+      onNext();
     } catch (error) {
       setVisible(false);
       Alert.alert('Failed', error.message || 'Unable to find your mail');

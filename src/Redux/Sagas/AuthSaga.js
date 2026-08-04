@@ -1,4 +1,4 @@
-import { call, put, takeEvery } from 'redux-saga/effects';
+import { call, put, takeEvery, all } from 'redux-saga/effects';
 import {
   loginFailed,
   loginRequest,
@@ -6,6 +6,9 @@ import {
   signUpFailed,
   signUpRequest,
   signUpSuccess,
+  forgotPassFailed,
+  forgotPassSuccess,
+  forgotPassRequest,
 } from '../Slices/authSlice';
 import { apiService } from '../API/apis';
 import { global } from '../../Helpers/Global';
@@ -41,6 +44,23 @@ const userSignUpSaga = function* signUpWorkerSaga({ payload }) {
   }
 };
 
+const forgotPasswordSaga = function* forgotPassWorkerSaga({ payload }) {
+  try {
+    const response = yield call(apiService.forgotpass, payload);
+    if (response) {
+      yield put(forgotPassSuccess(response));
+    } else {
+      yield put(forgotPassFailed(response));
+    }
+  } catch (error) {
+    yield put(forgotPassFailed({ message: error?.message }));
+  }
+};
+
 export function* watchAuthSaga() {
-  yield takeEvery(loginRequest.toString(), userLoginSaga);
+  yield all([
+    takeEvery(loginRequest.type, userLoginSaga),
+    takeEvery(signUpRequest.type, userSignUpSaga),
+    takeEvery(forgotPassRequest.type, forgotPasswordSaga),
+  ]);
 }

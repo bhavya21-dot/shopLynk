@@ -17,6 +17,8 @@ const initialState = {
 };
 
 const authReducer = {
+  // --------------- Login ---------------
+
   loginRequest: state => {
     state.loginApiRes = { status: 'NULL', response: null };
   },
@@ -33,6 +35,8 @@ const authReducer = {
   loginFailed: (state, action) => {
     state.loginApiRes = { status: 'FAILED', response: action.payload };
   },
+
+  // --------------- SignUp ---------------
   signUpRequest: state => {
     state.signUpRes = { status: 'NULL', response: null };
   },
@@ -49,6 +53,21 @@ const authReducer = {
   signUpFailed: (state, action) => {
     state.signUpRes = { status: 'FAILED', response: action.payload };
   },
+
+  // --------------- Forgot Password ---------------
+
+  forgotPassRequest: state => {
+    state.forgotPassRes = { status: 'NULL', response: null };
+  },
+  forgotPassSuccess: (state, action) => {
+    state.forgotPassRes = { status: 'SUCCESS', response: action.payload };
+  },
+  forgotPassFailed: (state, action) => {
+    state.forgotPassRes = { status: 'FAILED', response: action.payload };
+  },
+
+  // --------------- Other Reducers ---------------
+
   setAuthData: (state, action) => {
     if (action.payload.token) {
       state.token = action.payload.token;

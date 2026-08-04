@@ -38,6 +38,9 @@ export const {
   signUpRequest,
   signUpSuccess,
   signUpFailed,
+  forgotPassSuccess,
+  forgotPassFailed,
+  forgotPassRequest,
 } = authSlice.actions;
 
 const authReducer = authSlice.reducer;
