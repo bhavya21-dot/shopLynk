@@ -124,4 +124,40 @@ export const apiService = {
         throw error;
       });
   },
+  fetchUserAddress() {
+    return apiClient
+      .get(APIs.GET_ADDRESS, { authType: 'tokenOnly' })
+      .then(response => response?.data)
+      .catch(error => {
+        console.log('Error getting user address: ', error);
+        throw error;
+      });
+  },
+  setDefaultAddress(params) {
+    return apiClient
+      .put(APIs.SET_ADDRESS_DEFAULT, params, { authType: 'tokenOnly' })
+      .then(response => response?.data)
+      .catch(error => {
+        console.log('Error setting address as default: ', error);
+        throw error;
+      });
+  },
+  addAddress(params) {
+    return apiClient
+      .post(APIs.ADD_ADDRESS, params, { authType: 'tokenOnly' })
+      .then(response => response?.data)
+      .catch(error => {
+        console.log('Error adding address: ', error);
+        throw error;
+      });
+  },
+  deleteAddress(params) {
+    return apiClient
+      .put(APIs.DELETE_ADDRESS, params, { authType: 'tokenOnly' })
+      .then(response => response?.data)
+      .catch(error => {
+        console.log('Error deleteing address: ', error);
+        throw error;
+      });
+  },
 };

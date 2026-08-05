@@ -1,3 +1,5 @@
+import { CONSTANTS } from '../../Config/Constants';
+
 const initialState = {
   addresses: [
     // id: '1',
@@ -16,10 +18,106 @@ const initialState = {
 };
 
 const addressReducer = {
-  addAddress: (state, action) => {
-    state.addresses.push(action.payload);
-    state.selectedAddressId = action.payload.id;
+  // -------------- Fetch User Address --------------
+  addressRequest: state => {
+    state.addressRes = {
+      status: CONSTANTS.RESPONSESTATUS.NULL,
+      response: null,
+    };
   },
+  addressSuccess: (state, action) => {
+    state.addressRes = {
+      status: CONSTANTS.RESPONSESTATUS.SUCCESS,
+      response: action.payload,
+    };
+    const list = Array.isArray(action.payload?.response)
+      ? action.payload.response
+      : action.payload?.response?.user_address || [];
+
+    state.addresses = list;
+
+    const defaultAddr = list.find(item => item.is_default === '1');
+    state.selectedAddressId = defaultAddr?.id;
+  },
+  addressFailed: (state, action) => {
+    state.addressRes = {
+      status: CONSTANTS.RESPONSESTATUS.FAILED,
+      response: action.payload,
+    };
+  },
+
+  // -------------- Set Default Address --------------
+
+  setDeafultRequest: state => {
+    state.defaultAddRes = {
+      status: CONSTANTS.RESPONSESTATUS.NULL,
+      response: null,
+    };
+  },
+  setDefaultSuccess: (state, action) => {
+    state.defaultAddRes = {
+      status: CONSTANTS.RESPONSESTATUS.SUCCESS,
+      response: action.payload,
+    };
+    state.selectedAddressId = action.payload;
+  },
+  setDefaultFailed: (state, action) => {
+    state.defaultAddRes = {
+      status: CONSTANTS.RESPONSESTATUS.FAILED,
+      response: action.payload,
+    };
+  },
+
+  // --------------- Add Address ---------------
+
+  addAddressRequest: state => {
+    state.addAddressRes = {
+      status: CONSTANTS.RESPONSESTATUS.NULL,
+      response: null,
+    };
+  },
+  addAddressSuccess: (state, action) => {
+    state.addAddressRes = {
+      status: CONSTANTS.RESPONSESTATUS.SUCCESS,
+      response: action.payload,
+    };
+    state.addresses.push(action.payload);
+  },
+  addAddressFailed: (state, action) => {
+    state.addAddressRes = {
+      status: CONSTANTS.RESPONSESTATUS.FAILED,
+      response: action.payload,
+    };
+  },
+
+  // --------------- Delete Address ---------------
+
+  deleteAddressRequest: state => {
+    state.deleteAddRes = {
+      status: CONSTANTS.RESPONSESTATUS.NULL,
+      response: null,
+    };
+  },
+  deleAddressSuccess: (state, action) => {
+    state.deleteAddRes = {
+      status: CONSTANTS.RESPONSESTATUS.SUCCESS,
+      response: action.payload,
+    };
+    state.addresses = state.addresses.filter(
+      item => item.id !== action.payload,
+    );
+    if (state.selectedAddressId === action.payload) {
+      state.selectedAddressId =
+        state.addresses.length > 0 ? state.addresses[0].id : null;
+    }
+  },
+  deleteAddressFailed: (state, action) => {
+    state.deleteAddRes = {
+      status: CONSTANTS.RESPONSESTATUS.FAILED,
+      response: action.payload,
+    };
+  },
+
   updateAddress: (state, action) => {
     const index = state.addresses.findIndex(
       item => item.id === action.payload.id,
@@ -29,15 +127,6 @@ const addressReducer = {
         ...state.addresses[index],
         ...action.payload,
       };
-    }
-  },
-  deleteAddress: (state, action) => {
-    state.addresses = state.addresses.filter(
-      item => item.id !== action.payload,
-    );
-    if (state.selectedAddressId === action.payload) {
-      state.selectedAddressId =
-        state.addresses.length > 0 ? state.addresses[0].id : null;
     }
   },
   selectDefaultAddress: (state, action) => {

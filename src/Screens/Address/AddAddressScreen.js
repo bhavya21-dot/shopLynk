@@ -15,7 +15,10 @@ import { Header, FormInput, Button } from '../../Components/Common';
 import { LoaderModal, StatusModal } from '../../Components/Modals';
 import MapView, { Marker, PROVIDER_DEFAULT } from 'react-native-maps';
 import { METRICS, COLORS } from '../../Config/AppStyling';
-import { addAddress, updateAddress } from '../../Redux/Slices/addressSlice';
+import {
+  addAddressRequest,
+  updateAddress,
+} from '../../Redux/Slices/addressSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { apiService } from '../../Helpers';
 import { CONSTANTS } from '../../Config/Constants';
@@ -76,6 +79,7 @@ const AddAddressScreen = ({ route }) => {
         zipCode,
         country,
         city,
+        state,
       } = route.params?.addressData;
 
       setFullname(full_name);
@@ -148,30 +152,13 @@ const AddAddressScreen = ({ route }) => {
           }, 800);
         }
       } else {
-        const response = await apiService.addAddress(formData, token);
-        if (response) {
-          setVisible(true);
-          dispatch(
-            addAddress({
-              id: response.address.id,
-              full_name: fullname,
-              house_number: houseNumber,
-              address: streetName,
-              landmark: landmark,
-              city: city,
-              state: state,
-              country: country,
-              zipCode: zipCode,
-              latitude: region.latitude,
-              longitude: region.longitude,
-            }),
-          );
-          setVisible(false);
-          setTimeout(() => {
-            setStatusVisible(true);
-            goBack();
-          }, 800);
-        }
+        setVisible(true);
+        dispatch(addAddressRequest(formData));
+        setVisible(false);
+        setTimeout(() => {
+          setStatusVisible(true);
+          goBack();
+        }, 800);
       }
     } catch (error) {
       setError(true);

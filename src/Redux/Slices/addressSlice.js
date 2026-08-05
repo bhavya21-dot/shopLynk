@@ -29,10 +29,20 @@ const addressSlice = createSlice({
 
 export const {
   selectDefaultAddress,
-  deleteAddress,
   updateAddress,
-  addAddress,
   setAddresses,
+  addressFailed,
+  addressRequest,
+  addressSuccess,
+  setDefaultFailed,
+  setDeafultRequest,
+  setDefaultSuccess,
+  addAddressFailed,
+  addAddressRequest,
+  addAddressSuccess,
+  deleAddressSuccess,
+  deleteAddressFailed,
+  deleteAddressRequest,
 } = addressSlice.actions;
 const addressReducer = addressSlice.reducer;
 export default addressReducer;

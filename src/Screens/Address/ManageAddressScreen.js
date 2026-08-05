@@ -7,14 +7,15 @@ import {
   Platform,
   Linking,
 } from 'react-native';
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import { Header, Button, LoadingIndicator } from '../../Components/Common';
 import { AddressPills } from '../../Components/RenderItems';
 import { useSelector, useDispatch } from 'react-redux';
 import {
-  deleteAddress,
+  deleteAddressRequest,
   selectDefaultAddress,
+  setDeafultRequest,
 } from '../../Redux/Slices/addressSlice';
 import { apiService } from '../../Helpers';
 import { COLORS, METRICS } from '../../Config/AppStyling';
@@ -40,16 +41,11 @@ const ManageAddressScreen = ({ navigation }) => {
   const handleAdd = () => {
     navigate(CONSTANTS.NAV.ADD_ADDRESS);
   };
-
   const handleSelectedAddress = useCallback(
     async id => {
       try {
-        const formData = new FormData();
-
-        formData.append('address_id', id);
-        const response = await apiService.setAddressAsDefault(formData, token);
+        dispatch(setDeafultRequest({ address_id: id }));
         dispatch(selectDefaultAddress(id));
-        return response.data;
       } catch (error) {
         Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.UNABLE_ADDRESS));
         console.log('Error while setting address as default: ', error.message);
@@ -77,22 +73,13 @@ const ManageAddressScreen = ({ navigation }) => {
             style: 'destructive',
             onPress: async () => {
               try {
-                const formData = new FormData();
-                formData.append('address_id', id);
-
-                const response = await apiService.deleteAddress(
-                  formData,
-                  token,
+                dispatch(deleteAddressRequest({ address_id: id }));
+                setLoading(true);
+                Alert.alert(
+                  t(i18nKey.ALERTS.REMOVE),
+                  t(i18nKey.ALERTS.REMOVED),
                 );
-                if (response) {
-                  dispatch(deleteAddress(selectedAddressId));
-                  setLoading(true);
-                  Alert.alert(
-                    t(i18nKey.ALERTS.REMOVE),
-                    t(i18nKey.ALERTS.REMOVED),
-                  );
-                  setLoading(false);
-                }
+                setLoading(false);
               } catch (error) {
                 Alert.alert(
                   'Delete Failed',

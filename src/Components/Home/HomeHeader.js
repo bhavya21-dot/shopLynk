@@ -3,15 +3,17 @@ import React, { useEffect, useState } from 'react';
 import LinearGradient from 'react-native-linear-gradient';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { useNavigation } from '@react-navigation/native';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { NoAddressModal } from '../Modals';
 import { METRICS, COLORS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { t } from 'i18next';
 import { i18nKey } from '../../i18n/locales/keys';
 import { useToggleLng } from '../Hooks/useToggleLng';
+import { addressRequest } from '../../Redux/Slices/addressSlice';
 
 const HomeHeader = ({ isGuest }) => {
+  const dispatch = useDispatch();
   const toggleLng = useToggleLng();
   const navigation = useNavigation();
   const { addresses, selectedAddressId } = useSelector(state => state.address);
@@ -19,6 +21,12 @@ const HomeHeader = ({ isGuest }) => {
   const currentAddress = addresses.find(item => item.id === selectedAddressId);
   const [visible, setVisible] = useState(false);
   const modalShow = addresses.length === 0;
+
+  useEffect(() => {
+    if (!isGuest && modalShow) {
+      dispatch(addressRequest());
+    }
+  }, [dispatch, isGuest]);
 
   const onClose = () => {
     setVisible(false);
