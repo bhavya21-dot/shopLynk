@@ -12,6 +12,7 @@ import { i18nKey } from '../../i18n/locales/keys';
 import { forgotPassRequest } from '../../Redux/Slices/authSlice';
 
 const OtpScreen = ({ route }) => {
+  const { t } = useTranslation();
   const { countryCode, contactNumber, userToken, userData, from } =
     route.params;
   // console.log('User Data in OTP : ', userData);

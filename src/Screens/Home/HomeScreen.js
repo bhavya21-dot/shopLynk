@@ -18,7 +18,7 @@ import {
 } from '../../Components/RenderItems';
 import { app_icons } from '../../Config/Icons';
 import { COLORS, METRICS } from '../../Config/AppStyling';
-import { apiService } from '../../Helpers';
+import { apiService, global } from '../../Helpers';
 import { useSelector, useDispatch } from 'react-redux';
 import { logout, setGuest } from '../../Redux/Slices/authSlice';
 import { VARIABLES } from '../../Config/Variables';
@@ -27,14 +27,16 @@ import { navigate, replace } from '../../Helpers/Navigation';
 import { StatusModal } from '../../Components/Modals';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
+import { categoryRequest, homeRequest } from '../../Redux/Slices/homeSlice';
 
 const HomeScreen = () => {
   const isGuest = useSelector(state => state.auth.isGuest);
   const lng = useSelector(state => state.auth.lng);
+  const { homeRes, categoryRes } = useSelector(state => state.home);
   //console.log('isGuest on Home: ', isGuest);
   const dispatch = useDispatch();
   const { t } = useTranslation();
-  console.log('Value of t: ', t(i18nKey.HEADER.CATEGORIES));
+  //console.log('Value of t: ', t(i18nKey.HEADER.CATEGORIES));
   const { token } = useSelector(state => state.auth);
   console.log('Token in Home Screen: ', token);
   const [trendingProducts, setTrendingProducts] = useState([]);
@@ -60,18 +62,7 @@ const HomeScreen = () => {
 
           formData.append('category_ids', '0');
 
-          const response = await apiService.fetchHomeProducts(formData, token);
-          console.log('Response for Home Products: ', response);
-          const trending = response.home.trending_products;
-          setTrendingProducts(trending);
-
-          const newly = response.home.newlyAdded_products;
-          setNewlyAdded(newly);
-
-          const user = response.home.post_user;
-          setUserPost(user);
-          setLoading(false);
-          return response;
+          dispatch(homeRequest({ category_ids: '0' }));
         } catch (error) {
           if (error.status === 401) {
             dispatch(logout());
@@ -92,28 +83,63 @@ const HomeScreen = () => {
   }, [token]);
 
   useEffect(() => {
-    const fetchCategories = async () => {
-      try {
-        const formData = new FormData();
-        formData.append('category_id', 0);
-        const response = await apiService.fetchCategories(formData);
-        console.log('Response for master category: ', response?.Category);
-        const categoryArray = response?.Category || [];
+    if (!homeRes) return;
 
-        const formattedCategories = categoryArray.map(item => ({
-          id: item.id,
-          name: item.title_en,
-          name_ar: item.title_ar,
-          image: `${VARIABLES.BASE_URL}${item.image}`,
-        }));
-        setCategories(formattedCategories);
-      } catch (error) {
-        Alert.alert('Error', 'Error getting categories from master API');
-        console.log('Error for master API: ', error.message);
-      }
-    };
-    fetchCategories();
-  }, []);
+    const { status, response } = homeRes;
+
+    if (status === CONSTANTS.RESPONSESTATUS.NULL) {
+      setLoading(true);
+    } else if (status === CONSTANTS.RESPONSESTATUS.SUCCESS) {
+      const trending = response.trending_products;
+      setTrendingProducts(trending);
+
+      const newly = response.newly_added;
+      setNewlyAdded(newly);
+
+      const user = response.user_post;
+      setUserPost(user);
+      setLoading(false);
+    } else if (status === CONSTANTS.RESPONSESTATUS.FAILED) {
+      Alert.alert('Failure', 'Unable to load home products');
+      console.log('Error on Home screen: ', response.message);
+      setVisible(false);
+    }
+  }, [homeRes]);
+
+  useEffect(() => {
+    if (!categoryRes) return;
+
+    const { status, response } = categoryRes;
+    console.log('Response: ', response);
+
+    if (status === CONSTANTS.RESPONSESTATUS.NULL) {
+      setLoading(true);
+    } else if (
+      status === CONSTANTS.RESPONSESTATUS.SUCCESS ||
+      CONSTANTS.STATUSCODES.SUCCESS
+    ) {
+      const categoryArray = response || [];
+      console.log('Category Array: ', categoryArray);
+
+      const formattedCategories = categoryArray.map(item => ({
+        id: item.id,
+        name: item.title_en,
+        name_ar: item.title_ar,
+        image: `${VARIABLES.BASE_URL}${item.image}`,
+      }));
+      console.log('Formatted Categories: ', formattedCategories);
+      setCategories(formattedCategories);
+      setLoading(false);
+    } else if (status === CONSTANTS.RESPONSESTATUS.FAILED) {
+      Alert.alert('Error', 'Error getting categories from master API');
+      console.log('Error for master API: ', response.message);
+      setLoading(false);
+    }
+  }, [categoryRes]);
+
+  useEffect(() => {
+    dispatch(categoryRequest({ category_id: '0' }));
+  }, [dispatch]);
 
   const handleFilter = () => {
     if (!isGuest) {

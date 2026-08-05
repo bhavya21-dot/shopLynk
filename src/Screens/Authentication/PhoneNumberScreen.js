@@ -1,14 +1,14 @@
 import { Alert, Keyboard, StyleSheet, View } from 'react-native';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import { Header, FormInput, Button } from '../../Components/Common';
-import { apiService } from '../../Helpers';
+import { apiService, global } from '../../Helpers';
 import { METRICS } from '../../Config/AppStyling';
 import { goBack, navigate } from '../../Helpers/Navigation';
 import { CONSTANTS } from '../../Config/Constants';
 import { LoaderModal } from '../../Components/Modals';
 import { useSelector, useDispatch } from 'react-redux';
-import { setAuthData } from '../../Redux/Slices/authSlice';
+import { sendOtpRequest, setAuthData } from '../../Redux/Slices/authSlice';
 import { validatePhone } from '../../Helpers/Validator';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
@@ -16,9 +16,10 @@ import { i18nKey } from '../../i18n/locales/keys';
 const PhoneNumberScreen = ({ route }) => {
   const dispatch = useDispatch();
   const { userToken } = route.params;
-  const { user } = useSelector(state => state.auth);
+  const { user, sendOtpRes } = useSelector(state => state.auth);
   console.log('User data in Phone number: ', user);
   console.log('User token in Phone screen: ', userToken);
+  global.userToken = userToken;
   const [countryCode, setCountryCode] = useState('+91');
   const [contactNumber, setContactNumber] = useState('');
 
@@ -42,25 +43,31 @@ const PhoneNumberScreen = ({ route }) => {
     phoneFormData.append('country_code', countryCode);
     phoneFormData.append('contact_number', contactNumber.trim());
 
-    try {
-      setVisible(true);
-      const response = await apiService.sendOTP(phoneFormData, userToken);
-      //console.log('Response on Phone Number screen: ', response);
-      dispatch(setAuthData({ phone: contactNumber }));
-      navigate(CONSTANTS.NAV.OTP, {
-        countryCode: countryCode.trim(),
-        contactNumber: contactNumber.trim(),
-        userToken: userToken,
-        userData: user,
-        from: 'phone',
-      });
-      setVisible(false);
-      return response.data;
-    } catch (error) {
-      Alert.alert('Error' || error.message, 'Failed to send OTP');
-      console.log('Error: ', error);
-    }
+    dispatch(sendOtpRequest(phoneFormData));
+    dispatch(setAuthData({ phone: contactNumber }));
+    navigate(CONSTANTS.NAV.OTP, {
+      countryCode: countryCode.trim(),
+      contactNumber: contactNumber.trim(),
+      userToken: userToken,
+      userData: user,
+      from: 'phone',
+    });
+    setVisible(false);
   };
+
+  useEffect(() => {
+    if (!sendOtpRes) return;
+
+    const { status, response } = sendOtpRes;
+
+    if (status === CONSTANTS.RESPONSESTATUS.NULL) {
+      setVisible(true);
+    } else if (status === CONSTANTS.RESPONSESTATUS.FAILED) {
+      Alert.alert('Error' || response.message, 'Failed to send OTP');
+      setVisible(false);
+      console.log('Error: ', response);
+    }
+  }, [sendOtpRes]);
   return (
     <>
       <Header

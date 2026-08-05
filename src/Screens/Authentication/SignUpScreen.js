@@ -9,7 +9,7 @@ import {
   Image,
   Keyboard,
 } from 'react-native';
-import React, { useState, useRef, useMemo } from 'react';
+import React, { useState, useRef, useMemo, useEffect } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
@@ -23,7 +23,11 @@ import {
 } from '../../Components/Common';
 import { googleAuth, apiService } from '../../Helpers';
 import { useDispatch, useSelector } from 'react-redux';
-import { setAuthData, setGuest } from '../../Redux/Slices/authSlice';
+import {
+  setAuthData,
+  setGuest,
+  signUpRequest,
+} from '../../Redux/Slices/authSlice';
 import ImageCropPicker from 'react-native-image-crop-picker';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
@@ -36,8 +40,9 @@ import { i18nKey } from '../../i18n/locales/keys';
 const SignUpScreen = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-  const { user, isGuest } = useSelector(state => state.auth);
-  //console.log('User Data in SignUp: ', user);
+  const { user, isGuest, signUpRes } = useSelector(state => state.auth);
+  console.log('User Data in SignUp: ', user);
+  console.log('Sign Up REs: ', signUpRes);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const emailRef = useRef(null);
@@ -164,30 +169,34 @@ const SignUpScreen = () => {
     const genderId = gender === 'Male' ? 1 : gender === 'Female' ? 2 : 3;
     signupFormdata.append('gender', genderId);
 
-    try {
-      setVisible(true);
-      const response = await apiService.register(signupFormdata);
+    dispatch(signUpRequest(signupFormdata));
+  };
 
-      if (response && response.token) {
-        console.log('Sign Up screen response: ', response);
-        dispatch(setAuthData({ user: user, token: response.token }));
-        setVisible(false);
-        navigate(CONSTANTS.NAV.PHONE, {
-          userToken: response.token,
-          userData: user,
-        });
-      }
-    } catch (error) {
+  useEffect(() => {
+    if (!signUpRes) return;
+
+    const { status, response } = signUpRes;
+
+    if (status === 'NULL') {
+      setVisible(true);
+    } else if (status === 'SUCCESS') {
+      dispatch(setAuthData({ user: user, token: response.token }));
+      setVisible(false);
+      navigate(CONSTANTS.NAV.PHONE, {
+        userToken: response.token,
+        userData: user,
+      });
+    } else if (status === 'FAILED') {
       setVisible(false);
       Alert.alert(
         'Registration Failed',
-        error.message || 'Something went wrong',
+        response.message || 'Something went wrong',
       );
-      console.log(JSON.stringify(error, null, 2)),
-        console.log('Error Message: ', error.message),
-        console.log('Code: ', error.code);
+      console.log(JSON.stringify(response, null, 2)),
+        console.log('Error Message: ', response.message),
+        console.log('Code: ', response.code);
     }
-  };
+  }, [signUpRes]);
 
   const handleGoogleSignUp = async () => {
     try {

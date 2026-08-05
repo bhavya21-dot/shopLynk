@@ -249,4 +249,12 @@ export const CONSTANTS = {
     LOGIN_ERROR: 'Login Failed',
     SUBMIT_FAILED: 'Submission Failed',
   },
+  RESPONSESTATUS: {
+    NULL: 'NULL',
+    SUCCESS: 'SUCCESS',
+    FAILED: 'FAILED',
+  },
+  STATUSCODES: {
+    SUCCESS: 200,
+  },
 };

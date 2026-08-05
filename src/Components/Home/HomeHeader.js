@@ -15,7 +15,7 @@ const HomeHeader = ({ isGuest }) => {
   const toggleLng = useToggleLng();
   const navigation = useNavigation();
   const { addresses, selectedAddressId } = useSelector(state => state.address);
-  console.log('Addresses: ', addresses);
+  //console.log('Addresses: ', addresses);
   const currentAddress = addresses.find(item => item.id === selectedAddressId);
   const [visible, setVisible] = useState(false);
   const modalShow = addresses.length === 0;

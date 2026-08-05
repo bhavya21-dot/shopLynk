@@ -1,3 +1,5 @@
+import { CONSTANTS } from '../../Config/Constants';
+
 const initialState = {
   user: {
     id: '',
@@ -13,17 +15,23 @@ const initialState = {
   token: null,
   isGuest: false,
   error: null,
-  loginApiRes: { status: 'NULL', response: null },
+  loginApiRes: { status: CONSTANTS.RESPONSESTATUS.NULL, response: null },
 };
 
 const authReducer = {
   // --------------- Login ---------------
 
   loginRequest: state => {
-    state.loginApiRes = { status: 'NULL', response: null };
+    state.loginApiRes = {
+      status: CONSTANTS.RESPONSESTATUS.NULL,
+      response: null,
+    };
   },
   loginSuccess: (state, action) => {
-    state.loginApiRes = { status: 'SUCCESS', response: action.payload };
+    state.loginApiRes = {
+      status: CONSTANTS.RESPONSESTATUS.SUCCESS,
+      response: action.payload,
+    };
 
     if (action.payload.token) {
       (state.token = action.payload.token), (state.isGuest = false);
@@ -33,15 +41,21 @@ const authReducer = {
     }
   },
   loginFailed: (state, action) => {
-    state.loginApiRes = { status: 'FAILED', response: action.payload };
+    state.loginApiRes = {
+      status: CONSTANTS.RESPONSESTATUS.FAILED,
+      response: action.payload,
+    };
   },
 
   // --------------- SignUp ---------------
   signUpRequest: state => {
-    state.signUpRes = { status: 'NULL', response: null };
+    state.signUpRes = { status: CONSTANTS.RESPONSESTATUS.NULL, response: null };
   },
   signUpSuccess: (state, action) => {
-    state.signUpRes = { status: 'SUCCESS', response: action.payload };
+    state.signUpRes = {
+      status: CONSTANTS.RESPONSESTATUS.SUCCESS,
+      response: action.payload,
+    };
 
     if (action.payload.token) {
       state.token = action.payload.token;
@@ -51,7 +65,31 @@ const authReducer = {
     }
   },
   signUpFailed: (state, action) => {
-    state.signUpRes = { status: 'FAILED', response: action.payload };
+    state.signUpRes = {
+      status: CONSTANTS.RESPONSESTATUS.FAILED,
+      response: action.payload,
+    };
+  },
+
+  // --------------- Send OTP ---------------
+
+  sendOtpRequest: state => {
+    state.sendOtpRes = {
+      status: CONSTANTS.RESPONSESTATUS.NULL,
+      response: null,
+    };
+  },
+  sendOtpSuccess: (state, action) => {
+    state.sendOtpRes = {
+      status: CONSTANTS.RESPONSESTATUS.SUCCESS,
+      response: action.payload,
+    };
+  },
+  sendOtpFailed: (state, action) => {
+    state.sendOtpRes = {
+      status: CONSTANTS.RESPONSESTATUS.FAILED,
+      response: action.payload,
+    };
   },
 
   // --------------- Forgot Password ---------------

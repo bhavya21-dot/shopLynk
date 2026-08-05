@@ -25,7 +25,7 @@ import { useEffect, useState } from 'react';
 
 import { useDispatch, useSelector } from 'react-redux';
 import { setAuthData, setLng } from './Redux/Slices/authSlice';
-import { apiService, StoreToken } from './Helpers';
+import { apiService, global, StoreToken } from './Helpers';
 import { setAddresses } from './Redux/Slices/addressSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LoadingIndicator } from './Components/Common';
@@ -90,6 +90,7 @@ const Routes = () => {
         }
         if (savedToken) {
           console.log('Token restored from storage', savedToken);
+          global.userToken = savedToken;
           dispatch(
             setAuthData({
               token: savedToken,

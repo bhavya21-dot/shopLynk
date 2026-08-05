@@ -19,10 +19,11 @@ import { replace } from '../../Helpers/Navigation';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { CONSTANTS } from '../../Config/Constants';
 import { LoaderModal } from '../../Components/Modals';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { forgotPassRequest } from '../../Redux/Slices/authSlice';
 
 export const EmailStep = ({ email, setEmail, onNext, back }) => {
+  const { forgotPassRes } = useSelector(state => state.auth);
   const dispatch = useDispatch();
   const [visible, setVisible] = useState(false);
   const handleSend = async () => {
@@ -30,18 +31,24 @@ export const EmailStep = ({ email, setEmail, onNext, back }) => {
 
     formData.append('email', email);
 
-    try {
-      setVisible(true);
-      dispatch(forgotPassRequest(formData));
+    dispatch(forgotPassRequest(formData));
 
-      setVisible(false);
-      onNext();
-    } catch (error) {
-      setVisible(false);
-      Alert.alert('Failed', error.message || 'Unable to find your mail');
-    }
+    useEffect(() => {
+      if (!forgotPassRes) return;
+
+      const { status, response } = forgotPassRes;
+
+      if (status === 'NULL') {
+        setVisible(true);
+      } else if (status === 'SUCCESS') {
+        setVisible(false);
+        onNext();
+      } else if (status === 'FAILED') {
+        setVisible(false);
+        Alert.alert('Failed', response.message || 'Unable to find your mail');
+      }
+    });
   };
-
   return (
     <KeyboardAvoidingView
       behavior={

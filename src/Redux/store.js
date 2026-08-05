@@ -4,6 +4,7 @@ import authReducer from './Slices/authSlice';
 import addressReducer from './Slices/addressSlice';
 import productReducer from './Slices/productSlice';
 import rootSaga from './Sagas/rootSaga';
+import homeReducer from './Slices/homeSlice';
 
 const sagaMiddleware = createSagaMiddleware();
 
@@ -12,6 +13,7 @@ export const store = configureStore({
     auth: authReducer,
     address: addressReducer,
     product: productReducer,
+    home: homeReducer,
   },
   middleware: getDefaultMiddleware =>
     getDefaultMiddleware({

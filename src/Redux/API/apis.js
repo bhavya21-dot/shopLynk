@@ -19,14 +19,21 @@ apiClient.interceptors.request.use(config => {
 
   config.headers['User-Agent'] = userAgent;
   config.headers['devicetype'] = deviceType;
-  (config.headers['devicetoken'] = '12345'),
-    (config.headers['istestdata'] = VARIABLES.is_testdata),
-    (config.headers['language'] = global.language),
-    (config.headers['accesskey'] = ACCESS_KEY),
-    (config.headers['secretkey'] = SECRET_KEY);
+  config.headers['devicetoken'] = '12345';
+  config.headers['istestdata'] = '1';
+  config.headers['language'] = 'en';
 
-  if (global.userToken) {
-    config.headers['x-access-token'] = global.userToken;
+  if (config.authType === 'tokenOnly') {
+    if (global.userToken) {
+      config.headers['x-access-token'] = global.userToken;
+    }
+  } else if (config.authType === 'keysOnly') {
+    config.headers['accesskey'] = ACCESS_KEY;
+    config.headers['secretkey'] = SECRET_KEY;
+  } else if (config.authType === 'none') {
+    delete config.headers['accesskey'];
+    delete config.headers['secretkey'];
+    delete config.headers['x-access-toke'];
   }
   if (config.data instanceof FormData) {
     console.log('Form Data is being sent');
@@ -63,7 +70,7 @@ export const APIs = {
 export const apiService = {
   login(params) {
     return apiClient
-      .post(APIs.LOGIN, params)
+      .post(APIs.LOGIN, params, { authType: 'keysOnly' })
       .then(response => response?.data)
       .catch(error => {
         console.log('Error while logging in: ', error);
@@ -72,19 +79,48 @@ export const apiService = {
   },
   signup(params) {
     return apiClient
-      .post(APIs.REGISTER, params)
+      .post(APIs.REGISTER, params, { authType: 'keysOnly' })
       .then(response => response?.data)
       .catch(error => {
         console.log('Error while registering: ', error);
         throw error;
       });
   },
+  sendOtp(params) {
+    return apiClient
+      .post(APIs.SEND_OTP, params, { authType: 'tokenOnly' })
+      .then(response => response?.data)
+      .catch(error => {
+        console.log('Error while sending OTP: ', error);
+        throw error;
+      });
+  },
   forgotpass(params) {
     return apiClient
-      .post(APIs.FORGOT_PASSWORD, params)
+      .post(APIs.FORGOT_PASSWORD, params, { authType: 'keysOnly' })
       .then(response => response?.data)
       .catch(error => {
         console.log('Error in forget password call: ', error);
+        throw error;
+      });
+  },
+  fetchHomeProducts(params) {
+    return apiClient
+      .post(APIs.GET_HOME_PRODUCTS, params, {
+        authType: 'tokenOnly',
+      })
+      .then(response => response?.data)
+      .catch(error => {
+        console.log('Error fetching home products: ', error);
+        throw error;
+      });
+  },
+  fetchCategories(params) {
+    return apiClient
+      .post(APIs.FETCH_CATEGORIES, params, { authType: 'none' })
+      .then(response => response?.data)
+      .catch(error => {
+        console.log('Error getting master categories: ', error);
         throw error;
       });
   },

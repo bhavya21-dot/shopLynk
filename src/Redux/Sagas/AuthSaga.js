@@ -9,6 +9,9 @@ import {
   forgotPassFailed,
   forgotPassSuccess,
   forgotPassRequest,
+  sendOtpSuccess,
+  sendOtpFailed,
+  sendOtpRequest,
 } from '../Slices/authSlice';
 import { apiService } from '../API/apis';
 import { global } from '../../Helpers/Global';
@@ -35,12 +38,26 @@ const userSignUpSaga = function* signUpWorkerSaga({ payload }) {
     const response = yield call(apiService.signup, payload);
 
     if (response) {
+      console.log('SignUp response: ', response);
       yield put(signUpSuccess(response));
     } else {
       yield put(signUpFailed(response));
     }
   } catch (error) {
     yield put(signUpFailed({ message: error?.message }));
+  }
+};
+
+const sendOtpSaga = function* sendOtpWorkerSaga({ payload }) {
+  try {
+    const response = yield call(apiService.sendOtp, payload);
+    if (response) {
+      yield put(sendOtpSuccess(response));
+    } else {
+      yield put(sendOtpFailed(response));
+    }
+  } catch (error) {
+    yield put(sendOtpFailed({ message: error?.message }));
   }
 };
 
@@ -62,5 +79,6 @@ export function* watchAuthSaga() {
     takeEvery(loginRequest.type, userLoginSaga),
     takeEvery(signUpRequest.type, userSignUpSaga),
     takeEvery(forgotPassRequest.type, forgotPasswordSaga),
+    takeEvery(sendOtpRequest.type, sendOtpSaga),
   ]);
 }

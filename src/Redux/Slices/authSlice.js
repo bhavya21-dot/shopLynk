@@ -41,6 +41,9 @@ export const {
   forgotPassSuccess,
   forgotPassFailed,
   forgotPassRequest,
+  sendOtpFailed,
+  sendOtpRequest,
+  sendOtpSuccess,
 } = authSlice.actions;
 
 const authReducer = authSlice.reducer;
