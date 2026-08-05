@@ -1,22 +1,5 @@
 import { CONSTANTS } from '../../Config/Constants';
-
-const initialState = {
-  user: {
-    id: '',
-    name: '',
-    email: '',
-    phone: '',
-    gender: '',
-    balance: '',
-    dob: '',
-    profile_picture: null,
-    lng: 'en',
-  },
-  token: null,
-  isGuest: false,
-  error: null,
-  loginApiRes: { status: CONSTANTS.RESPONSESTATUS.NULL, response: null },
-};
+import { initialState } from '../Slices/authSlice';
 
 const authReducer = {
   // --------------- Login ---------------
@@ -95,13 +78,70 @@ const authReducer = {
   // --------------- Forgot Password ---------------
 
   forgotPassRequest: state => {
-    state.forgotPassRes = { status: 'NULL', response: null };
+    state.forgotPassRes = {
+      status: CONSTANTS.RESPONSESTATUS.NULL,
+      response: null,
+    };
   },
   forgotPassSuccess: (state, action) => {
-    state.forgotPassRes = { status: 'SUCCESS', response: action.payload };
+    state.forgotPassRes = {
+      status: CONSTANTS.RESPONSESTATUS.SUCCESS,
+      response: action.payload,
+    };
   },
   forgotPassFailed: (state, action) => {
-    state.forgotPassRes = { status: 'FAILED', response: action.payload };
+    state.forgotPassRes = {
+      status: CONSTANTS.RESPONSESTATUS.FAILED,
+      response: action.payload,
+    };
+  },
+
+  // --------------- Get Profile Details ---------------
+
+  getProfileRequest: state => {
+    state.profileRes = {
+      status: CONSTANTS.RESPONSESTATUS.NULL,
+      response: null,
+    };
+  },
+  getProfileSuccess: (state, action) => {
+    state.profileRes = {
+      status: CONSTANTS.RESPONSESTATUS.SUCCESS,
+      response: action.payload,
+    };
+    if (action.payload?.user) {
+      state.user = { ...state.user, ...action.payload };
+    }
+  },
+  getProfileFailed: (state, action) => {
+    state.profileRes = {
+      status: CONSTANTS.RESPONSESTATUS.FAILED,
+      response: action.payload,
+    };
+  },
+
+  // --------------- Update Profile ---------------
+
+  updateProfileRequest: state => {
+    state.updateProfileRes = {
+      status: CONSTANTS.RESPONSESTATUS.NULL,
+      response: null,
+    };
+  },
+  updateProfileSuccess: (state, action) => {
+    state.updateProfileRes = {
+      status: CONSTANTS.RESPONSESTATUS.SUCCESS,
+      response: action.payload,
+    };
+  },
+  updateProfileFailed: (state, action) => {
+    state.updateProfileRes = {
+      status: CONSTANTS.RESPONSESTATUS.FAILED,
+      response: action.payload,
+    };
+  },
+  resetProfileState: state => {
+    state.updateProfileRes = null;
   },
 
   // --------------- Other Reducers ---------------

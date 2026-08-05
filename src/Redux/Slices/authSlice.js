@@ -1,8 +1,9 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { AuthReducer } from '../Reducers/authReducer';
 import { AUTH_REDUCER } from './SliceKey';
+import { CONSTANTS } from '../../Config/Constants';
 
-const initialState = {
+export const initialState = {
   user: {
     id: '',
     name: '',
@@ -17,6 +18,7 @@ const initialState = {
   token: null,
   isGuest: false,
   error: null,
+  loginApiRes: { status: CONSTANTS.RESPONSESTATUS.NULL, response: null },
 };
 
 const authSlice = createSlice({
@@ -44,6 +46,13 @@ export const {
   sendOtpFailed,
   sendOtpRequest,
   sendOtpSuccess,
+  getProfileFailed,
+  getProfileRequest,
+  getProfileSuccess,
+  updateProfileFailed,
+  updateProfileRequest,
+  updateProfileSuccess,
+  resetProfileState,
 } = authSlice.actions;
 
 const authReducer = authSlice.reducer;

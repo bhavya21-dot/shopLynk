@@ -9,7 +9,7 @@ import {
   Platform,
   ScrollView,
 } from 'react-native';
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { withGradientBG } from '../../Components/HOC';
 import { Header, FormInput, Button } from '../../Components/Common';
 import {
@@ -22,8 +22,11 @@ import { RadioButton } from '../../Components/Product';
 import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import LinearGradient from 'react-native-linear-gradient';
 import { useDispatch, useSelector } from 'react-redux';
-import { updateProfile } from '../../Redux/Slices/authSlice';
-import { apiService } from '../../Helpers';
+import {
+  resetProfileState,
+  updateProfile,
+  updateProfileRequest,
+} from '../../Redux/Slices/authSlice';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { VARIABLES } from '../../Config/Variables';
 import ImageCropPicker from 'react-native-image-crop-picker';
@@ -36,11 +39,11 @@ import { i18nKey } from '../../i18n/locales/keys';
 const UpdateProfile = ({ route }) => {
   const { t } = useTranslation();
   const { isEditing } = route.params;
-  console.log('Is Editing? ', isEditing);
+  //console.log('Is Editing? ', isEditing);
   const IMAGE_URI = `${VARIABLES.BASE_URL}upload/users/`;
   const dispatch = useDispatch();
-  const { user, token } = useSelector(state => state.auth);
-  console.log('User for update screen: ', user);
+  const { user, token, updateProfileRes } = useSelector(state => state.auth);
+  //console.log('User for update screen: ', user);
   const [selectedOption, setSelectedOption] = useState(
     t(i18nKey.RADIOOPTIONS.MALE),
   );
@@ -155,48 +158,65 @@ const UpdateProfile = ({ route }) => {
   }, [birthdate, name, email, phone, profilePhoto, gender]);
   //console.log('Has the data been changed? ', isDataChanged());
 
-  const handleSave = async () => {
+  const handleSave = () => {
     if (!isFormValid) {
       setShowError(true);
       return;
     }
-    const formData = new FormData();
 
+    const formData = new FormData();
     formData.append('name', name);
     formData.append('contact_number', phone);
     formData.append('birthdate', birthdate);
     formData.append('gender', gender);
     formData.append('is_new_phone', isNewPhone);
-    formData.append('country_code', +91);
+    formData.append('country_code', '+91');
 
     if (profilePhoto) {
-      setProfilePhoto({
-        uri: `${IMAGE_URI}${profilePhoto}`,
-        name: `${profilePhoto}`,
-        type: 'image/jpeg',
-      });
+      const photoObject =
+        typeof profilePhoto === 'object'
+          ? profilePhoto
+          : {
+              uri: profilePhoto.startsWith('http')
+                ? profilePhoto
+                : `${IMAGE_URI}${profilePhoto}`,
+              name: 'profile.jpg',
+              type: 'image/jpeg',
+            };
+      formData.append('profile_picture', photoObject);
     }
-    formData.append('profile_picture', profilePhoto);
-    console.log('Form Data: ', formData);
 
-    try {
-      setLoaderVisible(true);
-      const response = await apiService.updateProfileDetails(formData, token);
-      if (response && response.user) {
-        if (isNewPhone === 1) {
-          navigate(CONSTANTS.NAV.OTP, { userToken: token });
-        } else {
-          console.log('Response for Edit Profile: ', response.user);
+    setLoaderVisible(true);
+    dispatch(updateProfileRequest(formData));
+  };
+
+  useEffect(() => {
+    if (!updateProfileRes) return;
+
+    const { status, response } = updateProfileRes;
+    console.log('Response in Update: ', response);
+
+    if (
+      status === CONSTANTS.RESPONSESTATUS.SUCCESS ||
+      status === CONSTANTS.STATUSCODES.SUCCESS
+    ) {
+      setLoaderVisible(false);
+
+      if (isNewPhone === 1) {
+        navigate(CONSTANTS.NAV.OTP, { userToken: token });
+      } else {
+        console.log('Response for Edit Profile: ', response?.user);
+        if (response?.user) {
           dispatch(updateProfile(response.user));
-          setLoaderVisible(false);
-          goBack();
         }
+        goBack();
       }
-    } catch (error) {
-      if (error.status === 428 && error.Otp) {
-        setLoaderVisible(false);
+    } else if (status !== CONSTANTS.RESPONSESTATUS.SUCCESS) {
+      setLoaderVisible(false);
+
+      if (response?.message.includes('428')) {
         navigate(CONSTANTS.NAV.PROFILE_OTP, {
-          countryCode: error.Otp.country_code,
+          countryCode: code,
           contactNumber: phone,
           from: 'update',
         });
@@ -204,13 +224,20 @@ const UpdateProfile = ({ route }) => {
       }
 
       setErrorStatus(true);
-      setErrorMsg(error?.message);
+      setErrorMsg(
+        response?.message.includes('428') ? null : 'Failed to update profile.',
+      );
       setTimeout(() => {
         setStatusModal(true);
       }, 800);
-      console.log('Error while updating profile: ', error);
     }
-  };
+  }, [updateProfileRes]);
+
+  useEffect(() => {
+    return () => {
+      dispatch(resetProfileState());
+    };
+  }, [dispatch]);
 
   const handleBack = () => {
     if (isDataChanged) {

@@ -14,7 +14,11 @@ import IonIcon from 'react-native-vector-icons/Ionicons';
 import Entypo from 'react-native-vector-icons/Entypo';
 import LinearGradient from 'react-native-linear-gradient';
 import { useSelector, useDispatch } from 'react-redux';
-import { updateProfile, setGuest } from '../../Redux/Slices/authSlice';
+import {
+  updateProfile,
+  setGuest,
+  getProfileRequest,
+} from '../../Redux/Slices/authSlice';
 import { apiService, StoreToken } from '../../Helpers';
 import {
   Button,
@@ -71,48 +75,42 @@ const ProfileScreen = () => {
   const { t } = useTranslation();
   const IMAGE_URI = `${VARIABLES.BASE_URL}upload/users/`;
   const { lng, isGuest } = useSelector(state => state.auth);
+  const { user, token, profileRes } = useSelector(state => state.auth);
   const dispatch = useDispatch();
-  const { user, token } = useSelector(state => state.auth);
   const [loading, setLoading] = useState(false);
   const [loaderVisible, setLoaderVisible] = useState(false);
   const [message, setMessage] = useState(null);
   //console.log('Profile Screen Stack: ', navigation.getParent?.());
 
   useEffect(() => {
-    if (!isGuest) {
-      let isMounted = true;
+    if (!isGuest && token) {
       setLoading(true);
-
-      const fetchProfile = async () => {
-        if (!token) {
-          console.log('User token not found');
-          return;
-        }
-        try {
-          const response = await apiService.getProfileDetails(token);
-          if (response && response.user && isMounted) {
-            dispatch(updateProfile(response.user));
-            console.log('User in Redux: ', user);
-            setLoading(false);
-          }
-        } catch (error) {
-          console.log('Profile Sync Error Details:', error);
-          Alert.alert(
-            'Sync Error',
-            'Could not refresh account details from server.',
-          );
-        } finally {
-          if (isMounted);
-        }
-      };
-
-      fetchProfile();
-
-      return () => {
-        isMounted = false;
-      };
+      dispatch(getProfileRequest());
+    } else if (!token && !isGuest) {
+      console.log('User token not found');
+      setLoading(false);
     }
-  }, [dispatch, token]);
+  }, [dispatch, token, isGuest]);
+
+  useEffect(() => {
+    if (isGuest || !profileRes) return;
+
+    const { status, response, error } = profileRes;
+
+    if (status === 200 || status === CONSTANTS.RESPONSESTATUS.SUCCESS) {
+      setLoading(false);
+      if (response) {
+        dispatch(updateProfile(response));
+      }
+    } else if (status === CONSTANTS.RESPONSESTATUS.FAILED) {
+      setLoading(false);
+      console.log('Profile Sync Error Details:', error);
+      Alert.alert(
+        'Sync Error',
+        'Could not refresh account details from server.',
+      );
+    }
+  }, [profileRes, isGuest, dispatch]);
 
   const handleLogout = () => {
     Alert.alert('Logout', 'Are you sure you want to logout?', [

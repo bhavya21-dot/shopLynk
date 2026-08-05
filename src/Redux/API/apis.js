@@ -160,4 +160,22 @@ export const apiService = {
         throw error;
       });
   },
+  fetchProfile() {
+    return apiClient
+      .get(APIs.GET_USER_DETAILS, { authType: 'tokenOnly' })
+      .then(response => response?.data)
+      .catch(error => {
+        console.log('Error fetching profile: ', error);
+        throw error;
+      });
+  },
+  updateProfile(params) {
+    return apiClient
+      .put(APIs.GET_USER_DETAILS, params, { authType: 'tokenOnly' })
+      .then(response => response?.data)
+      .catch(error => {
+        console.log('Error updating profile: ', error);
+        throw error;
+      });
+  },
 };

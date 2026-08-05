@@ -7,7 +7,6 @@ import {
   setDeafultRequest,
   setDefaultSuccess,
   setDefaultFailed,
-  selectDefaultAddress,
   addAddressFailed,
   addAddressRequest,
   addAddressSuccess,

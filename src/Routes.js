@@ -130,8 +130,8 @@ const Routes = () => {
             setAddressLoaded(true);
             setLoading(false);
           } catch (error) {
-            console.log('Error fetching addresses:', error);
-            console.log('Error message:', error?.message);
+            //console.log('Error fetching addresses:', error);
+            //console.log('Error message:', error?.message);
             setAddressLoaded(true);
             setLoading(false);
           }

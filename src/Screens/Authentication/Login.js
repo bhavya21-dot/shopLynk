@@ -100,9 +100,7 @@ const LoginScreen = () => {
 
     const { status, response } = loginApiRes;
 
-    if (status === 'NULL') {
-      setVisible(true);
-    } else if (status === 'SUCCESS') {
+    if (status === 'SUCCESS') {
       setVisible(false);
 
       if (rememberMe == true && response?.token) {
@@ -162,7 +160,7 @@ const LoginScreen = () => {
             setPasswordVisible={setPasswordVisible}
             placeholder={t(i18nKey.FORMPLACEHOLDERS.PASSWORD)}
             onSubmitEditing={() => Keyboard.dismiss()}
-            showError={showError && !isFormValid()}
+            showError={showError && !isFormValid}
           />
         </View>
         <View style={styles.rowContainer}>

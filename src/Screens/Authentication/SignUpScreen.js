@@ -41,6 +41,8 @@ const SignUpScreen = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { user, isGuest, signUpRes } = useSelector(state => state.auth);
+  const authState = useSelector(state => state.auth);
+  console.log('Auth State: ', authState);
   console.log('User Data in SignUp: ', user);
   console.log('Sign Up REs: ', signUpRes);
   const [name, setName] = useState('');

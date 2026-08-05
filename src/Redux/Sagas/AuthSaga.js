@@ -12,6 +12,12 @@ import {
   sendOtpSuccess,
   sendOtpFailed,
   sendOtpRequest,
+  getProfileSuccess,
+  getProfileFailed,
+  getProfileRequest,
+  updateProfileSuccess,
+  updateProfileFailed,
+  updateProfileRequest,
 } from '../Slices/authSlice';
 import { apiService } from '../API/apis';
 import { global } from '../../Helpers/Global';
@@ -74,11 +80,39 @@ const forgotPasswordSaga = function* forgotPassWorkerSaga({ payload }) {
   }
 };
 
+const getProfileSaga = function* getProfileWorkerSaga() {
+  try {
+    const response = yield call(apiService.fetchProfile);
+    if (response) {
+      yield put(getProfileSuccess(response?.user));
+    } else {
+      yield put(getProfileFailed(response));
+    }
+  } catch (error) {
+    yield put(getProfileFailed({ message: error?.message }));
+  }
+};
+
+const updateProfileSaga = function* updateProfileWorkerSaga({ payload }) {
+  try {
+    const response = yield call(apiService.updateProfile, payload);
+    if (response) {
+      yield put(updateProfileSuccess(response));
+    } else {
+      yield put(updateProfileFailed(response));
+    }
+  } catch (error) {
+    yield put(updateProfileFailed({ message: error?.message }));
+  }
+};
+
 export function* watchAuthSaga() {
   yield all([
     takeEvery(loginRequest.type, userLoginSaga),
     takeEvery(signUpRequest.type, userSignUpSaga),
     takeEvery(forgotPassRequest.type, forgotPasswordSaga),
     takeEvery(sendOtpRequest.type, sendOtpSaga),
+    takeEvery(getProfileRequest.type, getProfileSaga),
+    takeEvery(updateProfileRequest.type, updateProfileSaga),
   ]);
 }

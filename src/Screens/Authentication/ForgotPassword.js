@@ -24,6 +24,7 @@ import { forgotPassRequest } from '../../Redux/Slices/authSlice';
 
 export const EmailStep = ({ email, setEmail, onNext, back }) => {
   const { forgotPassRes } = useSelector(state => state.auth);
+  console.log('Forgot Pass Res: ', forgotPassRes);
   const dispatch = useDispatch();
   const [visible, setVisible] = useState(false);
   const handleSend = async () => {
