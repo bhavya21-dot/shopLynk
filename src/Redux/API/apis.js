@@ -178,4 +178,31 @@ export const apiService = {
         throw error;
       });
   },
+  fetchUserProducts(params) {
+    return apiClient
+      .post(APIs.GET_SELLER_PRODUCTS, params, { authType: 'tokenOnly' })
+      .then(response => response?.data)
+      .catch(error => {
+        console.log('Error while fetching user products: ', error);
+        throw error;
+      });
+  },
+  fetchMasterDetails() {
+    return apiClient
+      .get(APIs.GET_MASTER_DETAILS, { authType: 'keysOnly' })
+      .then(response => response?.data)
+      .catch(error => {
+        console.log('Error fetching master details in form: ', error);
+        throw error;
+      });
+  },
+  addProduct(params) {
+    return apiClient
+      .post(APIs.ADD_PRODUCT, { authType: 'tokenOnly' })
+      .then(response => response?.data)
+      .catch(error => {
+        console.log('Error adding the user product: ', error);
+        throw error;
+      });
+  },
 };

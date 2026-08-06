@@ -38,6 +38,18 @@ const productSlice = createSlice({
   },
 });
 
-export const { updateForm, resetForm } = productSlice.actions;
+export const {
+  updateForm,
+  resetForm,
+  getProductsRequest,
+  getProductsSuccess,
+  getProductsFailed,
+  getSizeFailed,
+  getSizeRequest,
+  getSizeSuccess,
+  addProductRequest,
+  addProductFailed,
+  addProductSuccess,
+} = productSlice.actions;
 const productReducer = productSlice.reducer;
 export default productReducer;

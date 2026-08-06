@@ -256,5 +256,6 @@ export const CONSTANTS = {
   },
   STATUSCODES: {
     SUCCESS: 200,
+    NODATA: 404,
   },
 };

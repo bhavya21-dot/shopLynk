@@ -26,11 +26,13 @@ import { CONSTANTS } from '../../Config/Constants';
 import { navigate, replace } from '../../Helpers/Navigation';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
+import { getProductsRequest } from '../../Redux/Slices/productSlice';
 
 const Product = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { token, isGuest } = useSelector(state => state.auth);
+  const { productRes } = useSelector(state => state.product);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState(t(i18nKey.RADIOOPTIONS.ACTIVE));
@@ -43,32 +45,40 @@ const Product = () => {
   );
   useEffect(() => {
     if (!isGuest) {
-      const fetchProducts = async () => {
-        try {
-          const formData = new FormData();
+      const formData = new FormData();
 
-          formData.append('product_type', '0');
-          formData.append('page', '1');
-          const response = await apiService.fetchSellerProducts(
-            formData,
-            token,
-          );
-          //console.log('Seller Products: ', response.product);
-          setProducts(response.product);
-          setLoading(false);
-          return response.data;
-        } catch (error) {
-          if (error?.status == 404 && error?.message == 'No data was found.') {
-            setEmpty(true);
-            setLoading(false);
-          }
-          console.log('Error fetching seller list: ', error);
-          return;
-        }
-      };
-      fetchProducts();
+      formData.append('product_type', '0');
+      formData.append('page', '1');
+      dispatch(getProductsRequest(formData));
+      //console.log('Seller Products: ', response.product);
     }
   }, [token]);
+
+  useEffect(() => {
+    if (!productRes) return;
+
+    const { status, response } = productRes;
+
+    if (status === CONSTANTS.RESPONSESTATUS.NULL) {
+      setLoading(true);
+    } else if (
+      status === CONSTANTS.RESPONSESTATUS.SUCCESS ||
+      CONSTANTS.STATUSCODES.SUCCESS
+    ) {
+      setProducts(response.product);
+      setLoading(false);
+    } else if (status !== CONSTANTS.RESPONSESTATUS.SUCCESS) {
+      if (
+        status == CONSTANTS.STATUSCODES.NODATA &&
+        response?.message == 'No data was found.'
+      ) {
+        setEmpty(true);
+        setLoading(false);
+      }
+      console.log('Error fetching seller list: ', error);
+      return;
+    }
+  }, [productRes]);
 
   const handleNav = () => {
     navigate(CONSTANTS.NAV.ADD_PRODUCT);

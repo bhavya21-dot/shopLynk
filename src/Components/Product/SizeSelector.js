@@ -8,31 +8,38 @@ import {
 } from 'react-native';
 import React, { useCallback, useEffect, useState } from 'react';
 import LinearGradient from 'react-native-linear-gradient';
-import { apiService } from '../../Helpers';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { useTranslation } from 'react-i18next';
 import { i18nKey } from '../../i18n/locales/keys';
+import { useDispatch, useSelector } from 'react-redux';
+import { CONSTANTS } from '../../Config/Constants';
+import { getSizeRequest } from '../../Redux/Slices/productSlice';
 
 const SizeSelector = ({ selectedSize, onSizeChange }) => {
+  const dispatch = useDispatch();
+  const { sizeRes } = useSelector(state => state.product);
   const { t } = useTranslation();
   const [sizes, setSizes] = useState([]);
   //console.log('Sizes: ', sizes);
 
   useEffect(() => {
-    const fetchSize = async () => {
-      try {
-        const response = await apiService.fetchMasterDetails();
-        //console.log('Colors from API: ', response.Master.product_size);
-        const receivedSizes = response.Master.product_size;
-        setSizes(receivedSizes);
-        return response?.Master.product_color;
-      } catch (error) {
-        Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.UNABLESIZE));
-        //console.log('Sizes Error: ', error);
-      }
-    };
-    fetchSize();
+    dispatch(getSizeRequest());
   }, []);
+
+  useEffect(() => {
+    if (!sizeRes) return;
+
+    const { status, response } = sizeRes;
+    if (
+      status == CONSTANTS.RESPONSESTATUS.SUCCESS ||
+      status == CONSTANTS.STATUSCODES.SUCCESS
+    ) {
+      setSizes(response?.Master?.product_size);
+    } else {
+      //Alert.alert(t(i18nKey.ALERTS.ERROR), t(i18nKey.ALERTS.UNABLE_SIZE));
+      console.log('Sizes Error: ', response);
+    }
+  }, [sizeRes]);
 
   const renderSizeItem = useCallback(
     ({ item }) => {

@@ -25,7 +25,12 @@ import ImageCropPicker from 'react-native-image-crop-picker';
 import MCoIcon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { SETTINGS_DUMMY_DATA } from '../../Data/AddProductSettingsData';
 import { useDispatch, useSelector } from 'react-redux';
-import { resetForm, updateForm } from '../../Redux/Slices/productSlice';
+import {
+  addProductRequest,
+  getSizeRequest,
+  resetForm,
+  updateForm,
+} from '../../Redux/Slices/productSlice';
 import { apiService } from '../../Helpers';
 import { COLORS, METRICS } from '../../Config/AppStyling';
 import { PickerModal, LoaderModal, StatusModal } from '../../Components/Modals';
@@ -41,6 +46,7 @@ const AddProduct = ({ route }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const productForm = useSelector(state => state.product.form);
+  const { sizeRes, addProductRes } = useSelector(state => state.product);
   const { lng } = useSelector(state => state.auth);
   //console.log('Add Product Form: ', productForm);
   const updateField = field => value =>
@@ -172,17 +178,20 @@ const AddProduct = ({ route }) => {
   );
 
   useEffect(() => {
-    const fetchColors = async () => {
-      try {
-        const response = await apiService.fetchMasterDetails();
-        //console.log('Colors from API: ', response.Master.product_color);
-        const receivedColors = response.Master.product_color;
-        setColors(receivedColors);
-        return response?.Master.product_color;
-      } catch (error) {}
-    };
-    fetchColors();
+    dispatch(getSizeRequest());
   }, []);
+
+  useEffect(() => {
+    if (!sizeRes) return;
+
+    const { response } = sizeRes;
+    //console.log('Response for Colors: ', response);
+
+    if (response?.status === 200) {
+      //console.log('Inside the if statement');
+      setColors(response?.Master?.product_color);
+    }
+  }, [sizeRes]);
 
   const handleNav = () => {
     navigate(CONSTANTS.NAV.CATEGORIES, { from: 'Add' });
@@ -463,6 +472,31 @@ const AddProduct = ({ route }) => {
       'product_categories',
       `{"master_category_id": "${productForm.selectedCategory.id}"}`,
     );
+    setLoader(true);
+    dispatch(addProductRequest(formData));
+
+    useEffect(() => {
+      if (!addProductRes) return;
+
+      const { response, status } = addProductRes;
+
+      if (status === CONSTANTS.RESPONSESTATUS.NULL) {
+        setLoader(true);
+      }
+
+      if (
+        response?.status == CONSTANTS.RESPONSESTATUS.SUCCESS ||
+        response?.status == CONSTANTS.STATUSCODES.SUCCESS
+      ) {
+        setLoader(false);
+        setMessage(t(i18nKey.MODAL.ADD_PRODUCT));
+        setStatusVisible(true);
+        setTimeout(() => {
+          setStatusVisible(false);
+          goBack();
+        }, 3000);
+      }
+    });
 
     try {
       setLoader(true);
