@@ -263,13 +263,7 @@ const styles = StyleSheet.create({
   aboveBox: {
     marginBottom: -12,
   },
-  inputRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderBottomWidth: METRICS.scale(1),
-    borderBottomColor: COLORS.GRAY_350,
-    paddingBottom: METRICS.verticalScale(6),
-  },
+
   errorRow: {
     borderBottomColor: COLORS.RED,
   },
@@ -285,12 +279,6 @@ const styles = StyleSheet.create({
   checkboxContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-  },
-  checkboxGradient: {
-    width: METRICS.scale(20),
-    height: METRICS.verticalScale(20),
-    borderRadius: METRICS.scale(6),
-    marginRight: METRICS.scale(8),
   },
   checkboxLabel: {
     fontSize: Typography.fontSizes.fs14,
